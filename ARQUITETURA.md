@@ -25,6 +25,20 @@ O Hub é a camada que junta os dados da operação, entrega o contexto certo à 
 
 | O que garantir | Por que importa | Situação |
 |---|---|---|
+| Código versionado, com histórico de cada mudança | Permite voltar atrás e saber quem mudou o quê | **Ok** (repositório `hub-de-agentes-v4peretto`) |
+| Deploy com backup do código, checagem de sintaxe e de saúde, e retorno ao backup | Uma publicação ruim não derruba o Hub | **Ok** |
+| Documentação da arquitetura e do fluxo de dados | Reduz o risco de conhecimento concentrado | **Ok** (este documento) |
+| Servidor de aplicações gerenciado por painel (Dokploy) | Operação padronizada, sem ajuste manual solto | **Ok** |
+| Segunda pessoa treinada para operar e dar suporte | Se uma pessoa sai, o Hub continua | **Em andamento** |
+| Repositório sob a organização, com mais de um administrador | O repositório é o ativo; hoje o remoto está na conta do mantenedor | **Ação:** criar cópia/transferir para a organização |
+| Backup dos bancos com restauração testada | Backup sem teste de restauração não é backup | **Ação:** agendar e testar (RPO e RTO) |
+| Acessos de administração (servidor, bancos, DNS, gateway) com pelo menos duas pessoas | Se uma pessoa perde acesso, o Hub não pode parar | **Validar com a Tecnologia** |
+| Secrets em cofre, com rotação | Credencial de terceiros é risco de segurança | **Ação:** definir rotação (D3) |
+| Domínios e DNS na conta da empresa | Quem controla o endereço controla o acesso | **Validar com a Tecnologia** |
+
+> Leitura rápida: **Ok** é o que já existe e dá para demonstrar. **Ação** é trabalho com dono e prazo a definir. **Validar** é o que provavelmente já está certo, mas ninguém confirmou por escrito.
+
+---|---|---|
 | Acessos de administração (servidor, bancos, DNS, repositório, gateway de modelos) em nome da empresa e com pelo menos duas pessoas | Se uma pessoa sai ou perde acesso, o Hub não pode parar | A confirmar |
 | Repositório `hub-de-agentes-v4peretto` (Hub, 38 agentes, skills e documentação): dono da conta que o hospeda e cópia sob a organização | O repositório é o ativo; hoje o remoto está na conta do mantenedor, não na organização | A definir |
 | Cópia de segurança dos bancos e do estado do Hub, com restauração testada | Backup sem teste de restauração não é backup | A definir |
