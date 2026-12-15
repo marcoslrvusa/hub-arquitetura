@@ -26,7 +26,7 @@ O Hub é a camada que junta os dados da operação, entrega o contexto certo à 
 | O que garantir | Por que importa | Situação |
 |---|---|---|
 | Acessos de administração (servidor, bancos, DNS, repositório, gateway de modelos) em nome da empresa e com pelo menos duas pessoas | Se uma pessoa sai ou perde acesso, o Hub não pode parar | A confirmar |
-| Código-fonte em repositório da organização, não em conta pessoal | O código é o ativo; precisa pertencer à empresa | A migrar |
+| Repositório `hub-de-agentes-v4peretto` (Hub, 38 agentes, skills e documentação): dono da conta que o hospeda e cópia sob a organização | O repositório é o ativo; hoje o remoto está na conta do mantenedor, não na organização | A definir |
 | Cópia de segurança dos bancos e do estado do Hub, com restauração testada | Backup sem teste de restauração não é backup | A definir |
 | Documentação atualizada e uma segunda pessoa treinada | Reduz o risco de conhecimento concentrado | Em andamento (este documento) |
 | Secrets em cofre, com rotação | Credencial de terceiros é risco de segurança | A definir (D3) |
