@@ -6,6 +6,36 @@
 
 ---
 
+## 0. Para a liderança: o que é e o que proteger
+
+O Hub é a camada que junta os dados da operação, entrega o contexto certo à IA e deixa a decisão com a pessoa. Esta seção responde, em linguagem simples, o que uma liderança precisa saber para **proteger o ativo e não depender de uma única pessoa**.
+
+### 0.1 Seis perguntas que a liderança deve saber responder
+
+| Pergunta | Resposta hoje |
+|---|---|
+| Onde estão os dados dos clientes? | Em dois bancos (um de execução e memória, outro da operação) e no Ekyte. O Hub lê; a operação V4 continua sendo a origem do dado. |
+| Quem vê o quê? | Cada pessoa vê só a carteira dela, inclusive o admin. A IA herda exatamente o mesmo limite. |
+| O que a IA faz sozinha? | Ler e resumir. Tudo que sai é rascunho. Criar tarefa, gastar verba e falar com o cliente são sempre decisão humana. |
+| Para onde o dado vai fora da empresa? | O texto do dossiê do cliente vai ao provedor de modelo. A política de retenção desses provedores é uma decisão em aberto (D1). |
+| Como cada pessoa conecta suas ferramentas? | Conexão individual, com secret próprio gerado na ferramenta. A tecnologia pode pré-configurar acessos compartilhados e seguros. |
+| Dá para auditar? | Ações sensíveis ficam registradas. O prazo de guarda e a exclusão ainda precisam ser definidos (D2). |
+
+### 0.2 Continuidade: o que garantir para não depender de uma pessoa
+
+| O que garantir | Por que importa | Situação |
+|---|---|---|
+| Acessos de administração (servidor, bancos, DNS, repositório, gateway de modelos) em nome da empresa e com pelo menos duas pessoas | Se uma pessoa sai ou perde acesso, o Hub não pode parar | A confirmar |
+| Código-fonte em repositório da organização, não em conta pessoal | O código é o ativo; precisa pertencer à empresa | A migrar |
+| Cópia de segurança dos bancos e do estado do Hub, com restauração testada | Backup sem teste de restauração não é backup | A definir |
+| Documentação atualizada e uma segunda pessoa treinada | Reduz o risco de conhecimento concentrado | Em andamento (este documento) |
+| Secrets em cofre, com rotação | Credencial de terceiros é risco de segurança | A definir (D3) |
+| Domínios e DNS na conta da empresa | Quem controla o endereço controla o acesso | A confirmar |
+
+> Leitura rápida: o que está **a confirmar** ou **a definir** é trabalho para a tecnologia e a liderança decidirem juntas. Nada aqui é falha confirmada; é a lista do que precisa ter dono.
+
+---
+
 ## 1. Sumário executivo
 
 **Tese.** O Hub entrega o contexto certo ao agente certo, para a pessoa certa, e mantém o humano como decisor do que sai. A arquitetura se organiza em torno de uma ideia: **o contexto é produto, não prompt**. Cada resposta de agente nasce de fatos com fonte e data, recortados pela carteira de quem pergunta.
