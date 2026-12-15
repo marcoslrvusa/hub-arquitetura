@@ -38,16 +38,6 @@ O Hub é a camada que junta os dados da operação, entrega o contexto certo à 
 
 > Leitura rápida: **Ok** é o que já existe e dá para demonstrar. **Ação** é trabalho com dono e prazo a definir. **Validar** é o que provavelmente já está certo, mas ninguém confirmou por escrito.
 
----|---|---|
-| Acessos de administração (servidor, bancos, DNS, repositório, gateway de modelos) em nome da empresa e com pelo menos duas pessoas | Se uma pessoa sai ou perde acesso, o Hub não pode parar | A confirmar |
-| Repositório `hub-de-agentes-v4peretto` (Hub, 38 agentes, skills e documentação): dono da conta que o hospeda e cópia sob a organização | O repositório é o ativo; hoje o remoto está na conta do mantenedor, não na organização | A definir |
-| Cópia de segurança dos bancos e do estado do Hub, com restauração testada | Backup sem teste de restauração não é backup | A definir |
-| Documentação atualizada e uma segunda pessoa treinada | Reduz o risco de conhecimento concentrado | Em andamento (este documento) |
-| Secrets em cofre, com rotação | Credencial de terceiros é risco de segurança | A definir (D3) |
-| Domínios e DNS na conta da empresa | Quem controla o endereço controla o acesso | A confirmar |
-
-> Leitura rápida: o que está **a confirmar** ou **a definir** é trabalho para a tecnologia e a liderança decidirem juntas. Nada aqui é falha confirmada; é a lista do que precisa ter dono.
-
 ---
 
 ## 1. Sumário executivo
