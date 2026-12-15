@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arquitetura de dados e contexto do Hub</title>
+<meta name="description" content="Arquitetura de dados e contexto do Hub de agentes da Peretto &amp; Co (modelo C4).">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F4ED;color:#161515;font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:34px;letter-spacing:-.02em;margin:.2em 0}h2{font-size:24px;margin:2em 0 .5em;padding-top:.6em;border-top:1px solid #E3DDCF}h3{font-size:18px;margin:1.6em 0 .4em}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:4px solid #D4290F;background:#fff;border-radius:0 10px 10px 0;color:#4a463f}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:14px;background:#fff}th,td{border:1px solid #E3DDCF;padding:8px 10px;text-align:left;vertical-align:top}th{background:#EFEADF}
+code{background:#EFEADF;padding:1px 6px;border-radius:5px;font-size:.88em}
+.mermaid{background:#fff;border:1px solid #E3DDCF;border-radius:14px;padding:16px;margin:1em 0;overflow:auto;text-align:center}
+.fig{background:#fff;border:1px solid #E3DDCF;border-radius:16px;padding:12px;margin:20px 0}
+</style></head><body><div class="w">
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1900" style="width:100%;height:auto">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a746a"/></marker><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E63B1F"/><stop offset="1" stop-color="#9E1B07"/></linearGradient></defs>
+<rect style="width:100%;height:auto" fill="#F7F4ED"/>
+<text x="60" y="70" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="30" font-weight="800" fill="#111" text-anchor="start">Hub de Agentes · arquitetura atual</text>
+<text x="60" y="98" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="14" font-weight="500" fill="#6b665c" text-anchor="start">Peretto &amp; Co · Hub PIA 1.1.0 · dezembro de 2026</text>
+<rect x="250" y="140" width="230" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="365.0" y="171.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Time</text>
+<text x="365.0" y="190.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">gestor · account · CS · coordenador</text>
+<rect x="520" y="140" width="230" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="635.0" y="171.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Admin do Hub</text>
+<text x="635.0" y="190.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Ver como · usuários · custos</text>
+<rect x="790" y="140" width="300" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="940.0" y="171.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Agentes de terminal</text>
+<text x="940.0" y="190.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Claude Code · OpenCode · Cursor</text>
+<rect x="180" y="250" width="1000" height="150" rx="22" fill="#fbeeea" stroke="#D4290F" stroke-width="1.6" stroke-dasharray="9 6"/>
+<text x="202" y="280" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="#D4290F" text-anchor="start">ENTRADA E IDENTIDADE</text>
+<rect x="220" y="290" width="200" height="80" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="320.0" y="326.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Cloudflare</text>
+<text x="320.0" y="345.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">DNS + proxy</text>
+<text x="320.0" y="361.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">1 CNAME por serviço</text>
+<rect x="470" y="290" width="250" height="80" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="595.0" y="326.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Gateway de entrada</text>
+<text x="595.0" y="345.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">autenticação por sessão</text>
+<text x="595.0" y="361.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">identidade entregue ao Hub</text>
+<rect x="770" y="290" width="200" height="80" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="870.0" y="326.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Serviço de login</text>
+<text x="870.0" y="345.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">login · cadastro · senha</text>
+<rect x="1000" y="290" width="150" height="80" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="1075.0" y="326.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">/mcp · /api/v1</text>
+<text x="1075.0" y="345.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">token pessoal</text>
+<path d="M365 210 L330 290" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M635 210 L595 290" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M940 210 L1075 290" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M420 330 L470 330" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M720 330 L770 330" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<rect x="60" y="450" width="1130" height="520" rx="22" fill="#fff" stroke="#111" stroke-width="1.6" stroke-dasharray="9 6"/>
+<text x="82" y="480" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="#111" text-anchor="start">HUB · pia-dashboard (Node, porta 8080)</text>
+<rect x="90" y="495" width="300" height="100" rx="14" fill="#fff" stroke="#D4290F" stroke-width="1.6"/>
+<text x="240.0" y="541.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">1 · Identidade e carteira</text>
+<text x="240.0" y="560.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">identidade.js · acl-cliente.js</text>
+<text x="240.0" y="576.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">nega por padrão · falha = lista vazia</text>
+<rect x="430" y="495" width="360" height="100" rx="14" fill="#fff" stroke="#D4290F" stroke-width="1.6"/>
+<text x="610.0" y="541.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">2 · Contexto</text>
+<text x="610.0" y="560.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">dossiê do cliente (check-in × combinado × Ekyte)</text>
+<text x="610.0" y="576.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">acervo · memória por cliente · cache 10 min</text>
+<rect x="830" y="495" width="330" height="100" rx="14" fill="#fff" stroke="#D4290F" stroke-width="1.6"/>
+<text x="995.0" y="541.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">5 · Saída validada</text>
+<text x="995.0" y="560.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">rascunho → aprovação humana</text>
+<text x="995.0" y="576.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">patches só em campos permitidos</text>
+<rect x="90" y="640" width="330" height="110" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="255.0" y="691.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">3 · Agentes e fluxos</text>
+<text x="255.0" y="710.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Sentinela · Ata · Check-in ROPRE</text>
+<text x="255.0" y="726.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Estúdio em conversa · Tráfego · Sofia</text>
+<text x="255.0" y="742.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Ro Peritto · Sherlock Rank</text>
+<rect x="460" y="640" width="330" height="110" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="625.0" y="691.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">4 · Modelos (jev.js)</text>
+<text x="625.0" y="710.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">cadeia sem modelos free</text>
+<text x="625.0" y="726.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">20 req/min por usuário</text>
+<text x="625.0" y="742.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">JEV: roteador preferido</text>
+<rect x="830" y="640" width="330" height="110" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="995.0" y="691.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Livro de FCAs · Fila única</text>
+<text x="995.0" y="710.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">registro imutável · compartilhado</text>
+<text x="995.0" y="726.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">aprovações · atas · marcações</text>
+<rect x="90" y="790" width="1070" height="80" rx="14" fill="#faf8f2" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="625.0" y="826.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Telas (www/ · PWA)</text>
+<text x="625.0" y="845.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Home em grade · Decisões · Minha Função · Atas · Agentes · Estúdio · Tráfego · Terminal</text>
+<text x="125" y="935" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="13" font-weight="600" fill="#D4290F" text-anchor="start">Regras: nada vai ao ar sem decisão humana · agente nunca cria/altera tarefa no Ekyte · Memória aprende com a decisão</text>
+<path d="M600 400 L600 450" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M1000 370 L1000 450" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M240 595 L240 640" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M610 595 L610 640" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M990 595 L990 640" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M420 570 L430 570" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M790 570 L830 570" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<rect x="1230" y="450" width="330" height="520" rx="22" fill="#f1efe7" stroke="#6b665c" stroke-width="1.6" stroke-dasharray="9 6"/>
+<text x="1252" y="480" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="#6b665c" text-anchor="start">OPENCODE WEB</text>
+<rect x="1260" y="495" width="270" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="1395.0" y="526.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Sessão por pessoa</text>
+<text x="1395.0" y="545.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">1 ambiente OpenCode cada</text>
+<rect x="1260" y="590" width="270" height="70" rx="14" fill="#f7e9e7" stroke="#cfc9bb" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="1395.0" y="621.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">ENTRYPOINT</text>
+<text x="1395.0" y="640.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">clona repositório de agentes</text>
+<text x="1395.0" y="656.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">skills · agentes · subagentes</text>
+<rect x="1260" y="690" width="270" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="1395.0" y="721.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">GitHub</text>
+<text x="1395.0" y="740.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">repositório de agentes e skills</text>
+<text x="1395" y="800" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#6b665c" text-anchor="middle">Invoca agente manualmente</text>
+<path d="M1395 660 L1395 690" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M1395 565 L1395 590" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M1190 520 L1230 520" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<rect x="1230" y="150" width="330" height="260" rx="22" fill="#e9f4ef" stroke="#0E8420" stroke-width="1.6" stroke-dasharray="9 6"/>
+<text x="1252" y="180" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="#0E8420" text-anchor="start">GATEWAY DE MODELOS</text>
+<rect x="1255" y="190" width="130" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="1320.0" y="221.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">LiteLLM</text>
+<text x="1320.0" y="240.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">gateway único</text>
+<rect x="1405" y="190" width="130" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="1470.0" y="221.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">JEV</text>
+<text x="1470.0" y="240.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">roteador</text>
+<rect x="1255" y="285" width="130" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="1320.0" y="316.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Chave/usuário</text>
+<text x="1320.0" y="335.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">limites · custo</text>
+<rect x="1405" y="285" width="130" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="1470.0" y="316.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Modelos LLM</text>
+<text x="1470.0" y="335.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">DeepSeek · GPT</text>
+<path d="M1190 900 L1210 900 L1210 330 L1230 330" stroke="#0E8420" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<text x="1100" y="893" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#6b665c" text-anchor="start">prompt do dossiê</text>
+<path d="M1395 450 L1395 410" stroke="#0E8420" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<rect x="60" y="1010" width="1500" height="330" rx="22" fill="#eef1f8" stroke="#2d4aa3" stroke-width="1.6" stroke-dasharray="9 6"/>
+<text x="82" y="1040" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="#2d4aa3" text-anchor="start">DADOS E CONTEXTO</text>
+<rect x="90" y="1055" width="300" height="115" rx="14" fill="#fff" stroke="#2d4aa3" stroke-width="1.6"/>
+<text x="240.0" y="1108.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Supabase PROD = Memória</text>
+<text x="240.0" y="1127.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">execução e memória</text>
+<text x="240.0" y="1143.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">rotinas e aprovações</text>
+<text x="240.0" y="1159.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">memória vetorial dos agentes</text>
+<rect x="420" y="1055" width="300" height="115" rx="14" fill="#fff" stroke="#2d4aa3" stroke-width="1.6"/>
+<text x="570.0" y="1108.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Supabase DADOS</text>
+<text x="570.0" y="1127.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">operação</text>
+<text x="570.0" y="1143.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">catálogo de clientes e serviços</text>
+<text x="570.0" y="1159.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">check-ins · atas · auditoria</text>
+<rect x="750" y="1055" width="260" height="115" rx="14" fill="#fff" stroke="#2d4aa3" stroke-width="1.6"/>
+<text x="880.0" y="1108.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Dados de Tráfego</text>
+<text x="880.0" y="1127.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Tráfego: clientes · metas</text>
+<text x="880.0" y="1143.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">orçamentos · contas de anúncio</text>
+<rect x="1040" y="1055" width="240" height="115" rx="14" fill="#fff" stroke="#2d4aa3" stroke-width="1.6"/>
+<text x="1160.0" y="1108.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Volumes do Hub</text>
+<text x="1160.0" y="1127.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">estado · </text>
+<text x="1160.0" y="1143.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">FCAs · workflows · tokens (hash)</text>
+<text x="1160.0" y="1159.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">acervo · digest</text>
+<rect x="1310" y="1055" width="220" height="115" rx="14" fill="#fff" stroke="#2d4aa3" stroke-width="1.6"/>
+<text x="1420.0" y="1108.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Ekyte (API)</text>
+<text x="1420.0" y="1127.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">tarefas · executado</text>
+<text x="1420.0" y="1143.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">workspaces · token por workspace</text>
+<rect x="90" y="1200" width="300" height="100" rx="14" fill="#fff" stroke="#2d4aa3" stroke-width="1.6"/>
+<text x="240.0" y="1246.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Camada semântica · carteira</text>
+<text x="240.0" y="1265.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">clientes atribuídos ∪ serviços da pessoa</text>
+<text x="240.0" y="1281.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">escopo por pessoa (cache 3 min)</text>
+<rect x="420" y="1200" width="330" height="100" rx="14" fill="#fff" stroke="#0E8420" stroke-width="1.6"/>
+<text x="585.0" y="1246.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Cofre de conexões</text>
+<text x="585.0" y="1265.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">1 por usuário · isolado</text>
+<text x="585.0" y="1281.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">secret gerado no painel de API de cada ferramenta</text>
+<rect x="780" y="1200" width="470" height="100" rx="14" fill="#fff" stroke="#0E8420" stroke-width="1.6"/>
+<text x="1015.0" y="1246.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Conectores MCP (cliente de rede)</text>
+<text x="1015.0" y="1265.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Google Drive · Ekyte · Meta · Google Ads · GA4</text>
+<text x="1015.0" y="1281.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">HubSpot · Kommo · Shopify · Tray · outros</text>
+<rect x="1280" y="1200" width="250" height="100" rx="14" fill="#fff7e6" stroke="#b86e00" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="1405.0" y="1246.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Subir campanhas</text>
+<text x="1405.0" y="1265.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">módulo em desenvolvimento</text>
+<text x="1405.0" y="1281.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">aprovação humana</text>
+<path d="M750 1250 L780 1250" stroke="#0E8420" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M1250 1250 L1280 1250" stroke="#b86e00" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M240 970 L240 1055" stroke="#2d4aa3" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M570 970 L570 1055" stroke="#2d4aa3" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M1160 970 L1160 1055" stroke="#2d4aa3" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M1020 870 L1020 1010" stroke="#2d4aa3" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<rect x="60" y="1380" width="740" height="200" rx="22" fill="#fdf3e3" stroke="#b86e00" stroke-width="1.6" stroke-dasharray="9 6"/>
+<text x="82" y="1410" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="#b86e00" text-anchor="start">ROTINAS E AUTOMAÇÃO</text>
+<rect x="90" y="1425" width="200" height="100" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="190.0" y="1471.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Rotinas dos agentes</text>
+<text x="190.0" y="1490.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Sentinela · check-in</text>
+<text x="190.0" y="1506.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">workflows retomáveis</text>
+<rect x="320" y="1425" width="200" height="100" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="420.0" y="1471.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">n8n</text>
+<text x="420.0" y="1490.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">aprovação → tarefa</text>
+<text x="420.0" y="1506.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">automações legadas</text>
+<rect x="550" y="1425" width="220" height="100" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="660.0" y="1471.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Python cronjobs</text>
+<text x="660.0" y="1490.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">consultas agendadas</text>
+<text x="660.0" y="1506.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">no banco</text>
+<path d="M290 1475 L320 1475" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M520 1475 L550 1475" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<path d="M270 1340 L270 1425" stroke="#b86e00" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<rect x="840" y="1380" width="720" height="200" rx="22" fill="#f3eaf6" stroke="#7b2d8e" stroke-width="1.6" stroke-dasharray="9 6"/>
+<text x="862" y="1410" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="#7b2d8e" text-anchor="start">SAÍDAS</text>
+<rect x="870" y="1425" width="180" height="100" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="960.0" y="1471.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Entregas</text>
+<text x="960.0" y="1490.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">portal do Hub</text>
+<text x="960.0" y="1506.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">download</text>
+<rect x="1070" y="1425" width="200" height="100" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="1170.0" y="1471.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Peretto Pages</text>
+<text x="1170.0" y="1490.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">páginas publicadas</text>
+<text x="1170.0" y="1506.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle"></text>
+<rect x="1290" y="1425" width="240" height="100" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
+<text x="1410.0" y="1471.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Drive · MCP · Chat</text>
+<text x="1410.0" y="1490.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">envio por MCP</text>
+<text x="1410.0" y="1506.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Google Chat (digest)</text>
+<text x="1200" y="1560" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#7b2d8e" text-anchor="middle">DOC · PDF · PPTX · HTML · CSV · JSON</text>
+<path d="M1020 1340 L1020 1380" stroke="#7b2d8e" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<rect x="60" y="1620" width="1500" height="230" rx="22" fill="#111"/>
+<text x="90" y="1662" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="14" font-weight="800" fill="#fff" text-anchor="start">GOVERNANÇA QUE ATRAVESSA TUDO</text>
+<rect x="90" y="1685" width="270" height="130" rx="14" fill="#1f1d1d" stroke="#3a3636"/>
+<text x="225" y="1725" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">Identidade</text>
+<text x="225" y="1755" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">identidade obrigatória</text>
+<text x="225" y="1775" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">tokens só com hash</text>
+<rect x="385" y="1685" width="270" height="130" rx="14" fill="#1f1d1d" stroke="#3a3636"/>
+<text x="520" y="1725" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">Carteira</text>
+<text x="520" y="1755" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">só clientes atribuídos</text>
+<text x="520" y="1775" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">falha = vazio, nunca todos</text>
+<rect x="680" y="1685" width="270" height="130" rx="14" fill="#1f1d1d" stroke="#3a3636"/>
+<text x="815" y="1725" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">Humano no loop</text>
+<text x="815" y="1755" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">IA propõe · pessoa decide</text>
+<text x="815" y="1775" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">aprovação vira regra</text>
+<rect x="975" y="1685" width="270" height="130" rx="14" fill="#1f1d1d" stroke="#3a3636"/>
+<text x="1110" y="1725" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">Auditoria</text>
+<text x="1110" y="1755" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">hub_auditoria · logs</text>
+<text x="1110" y="1775" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">"via agente" marcado</text>
+<rect x="1270" y="1685" width="270" height="130" rx="14" fill="#1f1d1d" stroke="#3a3636"/>
+<text x="1405" y="1725" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">Sem modelo free</text>
+<text x="1405" y="1755" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">cadeia paga no gateway</text>
+<text x="1405" y="1775" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">limite por usuário</text>
+</svg></div><div id="doc"></div></div>
+<script type="text/plain" id="md"># Arquitetura de dados e contexto do Hub (PIA)
+
+**Versão do documento:** 1.0 · **Data:** dezembro de 2026 · **Produto:** Hub 1.1.0 (linha Current)
+**Método:** modelo C4 (contexto → contêineres → componentes), catálogo de dados, fluxos de sequência e registro de decisões (ADR). Diagrama visual: `arquitetura-hub-2026-12.svg`.
+
+> Arquitetura de dados e contexto do Hub de agentes da Peretto & Co. Versão para leitura externa: descreve o desenho e os princípios, sem detalhes de infraestrutura interna.
+
+---
+
+## 1. Em uma página
+
+O Hub é **um sistema que dá contexto certo ao agente certo, para a pessoa certa, e deixa o humano decidir o que sai.** Três ideias organizam tudo:
+
+1. **Identidade e carteira primeiro.** Antes de qualquer dado ser lido, o Hub resolve *quem é a pessoa* e *quais clientes são dela*. Todo agente, rotina ou ferramenta herda esse recorte.
+2. **Duas fontes de verdade, um modelo de contexto.** O estado operacional vive em dois bancos Supabase (PROD/Memória e DADOS) mais o Ekyte. O Hub monta, por cliente, um *dossiê* (fatos com fonte e data) e é só esse dossiê que o modelo lê.
+3. **A IA propõe, o humano aprova, a aprovação ensina.** Saídas entram como rascunho. O que é aprovado ou ajustado volta como memória do cliente.
+
+---
+
+## 2. Nível 1 — Contexto do sistema
+
+Quem usa o Hub e com quais sistemas externos ele conversa.
+
+```mermaid
+flowchart LR
+  subgraph Pessoas
+    GT[Gestor / Account / CS]
+    CO[Coordenador]
+    AD[Admin do Hub]
+    DEV[Agente de terminal<br/>Claude Code, OpenCode, Cursor]
+  end
+  HUB((Hub PIA))
+  GT --> HUB
+  CO --> HUB
+  AD --> HUB
+  DEV -- "MCP /mcp e REST /api/v1<br/>token pessoal" --> HUB
+  HUB -- "tarefas, workspaces" --> EKYTE[(Ekyte)]
+  HUB -- "modelos de linguagem" --> LLM[Gateway de modelos<br/>LiteLLM + JEV]
+  HUB -- "estado operacional" --> SB[(Supabase<br/>PROD e DADOS)]
+  HUB -- "automação" --> N8N[n8n]
+  HUB -- "campanhas (leitura)" --> ADS[Meta Ads / Google Ads]
+  HUB -- "avisos" --> CHAT[Google Chat / e-mail]
+  HUB -- "imagem, pesquisa web" --> EXT[OpenRouter, busca web]
+  HUB -- "páginas publicadas" --> PAG[Peretto Pages<br/>domínio de páginas]
+```
+
+| Ator ou sistema | Relação | Selo |
+|---|---|---|
+| Pessoas do time (gestor, account, CS, coordenador, admin) | Navegador, cookie de sessão | |
+| Agentes de terminal | Servidor MCP e API REST com token pessoal, só leitura e **rascunho** de ata | |
+| Ekyte | Origem das tarefas e do "executado"; o Hub **lê**. Criação de tarefa só com aprovação humana | |
+| LiteLLM + JEV | Único caminho de modelo (cadeia sem modelos *free*) | JEV é o roteador preferido; até o registro, um modelo pago responde |
+| Supabase PROD e DADOS | Estado operacional (seção 5) | |
+| n8n | Automações antigas (aprovação e criação de tarefas); **não** é dependência dos agentes novos |  |
+| Meta e Google Ads | Leitura de performance para o Tráfego | leitura; escrita em desenvolvimento |
+| Google Chat e e-mail | Resumo diário e avisos (opt-in) | chat |
+
+---
+
+## 3. Nível 2 — Contêineres
+
+O núcleo continua sendo um ambiente OpenCode por pessoa, que clona o repositório de agentes e skills; sobre ele há uma camada de produto (o Hub) entre a pessoa e os agentes.
+
+```mermaid
+flowchart TB
+  U[Pessoa no navegador] --> CF[Cloudflare<br/>DNS + proxy]
+  CF --> GW[Gateway de entrada<br/>autenticação por sessão]
+  GW --> AUTH[Serviço de login<br/>cadastro e senha]
+  GW --> PIA[Hub PIA<br/>API + telas]
+  GW --> OC[OpenCode Web<br/>1 ambiente por pessoa]
+  PIA --> LLM[Gateway de modelos]
+  OC --> LLM
+  PIA --> PROD[(Banco PROD<br/>execução e memória)]
+  PIA --> DADOS[(Banco DADOS<br/>operação)]
+  PIA --> VOL[(Estado do Hub<br/>FCAs, workflows, acervo)]
+  PIA --> EK[Ekyte API]
+  PIA --> N8N[n8n]
+  PIA --> AIS[Auditoria<br/>AI Search]
+  PIA --> PG[Peretto Pages]
+  OC -- "clone na entrada" --> GH[Repositório de<br/>agentes e skills]
+```
+
+| Contêiner | Responsabilidade |
+|---|---|
+| **Entrada (DNS e proxy)** | Entrada pública única por serviço |
+| **Gateway** | Autentica a sessão e entrega a identidade ao Hub; rotas de integração validam token próprio |
+| **Serviço de login** | Login, cadastro com aprovação e redefinição de senha |
+| **Hub (PIA)** | Todas as telas, as rotas de API, os agentes e os fluxos |
+| **Ambiente OpenCode (por pessoa)** | Sessões de agente para quem trabalha no terminal ou no navegador; clona o repositório de agentes e skills na entrada |
+| **Gateway de modelos** | Chave por usuário, cadeia de modelos, limites e custo |
+| **Automação (n8n e cronjobs)** | Rotinas legadas e consultas agendadas |
+| **Auditoria de AI Search** | Gera relatório em PDF para o agente de SEO |
+| **Páginas publicadas** | Publica páginas criadas no Hub |
+
+---
+
+## 4. Nível 3 — Componentes do Hub (dentro do Hub)
+
+| Camada | O que faz |
+|---|---|
+| **Identidade e acesso** | Resolve o usuário; a carteira é formada pelos clientes atribuídos e pelos serviços em que a pessoa atua; nega por padrão. Admin também só vê a própria carteira ("Ver como" para exceção) |
+| **Contexto** | Monta o dossiê do cliente (check-in × combinado × execução), guarda o acervo (notas e imagens) e a memória por cliente |
+| **Agentes e fluxos** | Agentes com objetivo, ferramentas só de leitura, nível de autonomia, revisão humana e histórico (Sentinela, Ata, Check-in, Estúdio, Tráfego, Sofia) |
+| **Modelos** | Chamada ao gateway (cadeia sem modelos gratuitos), busca na web e conectores MCP que a própria pessoa liga (isolados entre usuários) |
+| **Produção** | Criativos, páginas e auditorias; texto e logo sempre pelo nosso renderizador |
+| **Colaboração** | Livro de FCAs (registro imutável e compartilhado) e repositórios de trabalho |
+| **Superfície externa** | Servidor MCP e API REST para agentes de terminal, com a mesma regra de acesso nas duas portas |
+
+### 4.1 Camada de integrações (MCP e conectores)
+
+O Hub conversa com sistemas externos por **conectores**. A regra de ouro: **a conexão é individual**. Cada pessoa usa as próprias credenciais, então o Hub nunca enxerga mais do que a pessoa enxergaria direto na ferramenta.
+
+```mermaid
+flowchart LR
+  P[Pessoa] --> HUB[Hub]
+  HUB --> COFRE[(Cofre de conexões<br/>1 por usuário, isolado)]
+  COFRE --> MCP[Cliente MCP<br/>HTTP, sem stdio, anti-SSRF]
+  MCP --> DRIVE[Google Drive]
+  MCP --> EK[Ekyte]
+  MCP --> ADS[Meta Ads · Google Ads · TikTok · LinkedIn]
+  MCP --> AN[GA4 · Search Console]
+  MCP --> CRM[HubSpot · Kommo]
+  MCP --> EC[Shopify · Tray]
+  MCP --> COL[Calendar · Meet · Chat]
+  MCP --> OUT[Outros MCPs de rede]
+```
+
+**Como a pessoa conecta hoje.** Cada pessoa gera um **secret (token de API) no painel de API da própria ferramenta** e cadastra no Hub; o time de tecnologia pode deixar pré-configurado quando for um acesso compartilhado e seguro. A conexão fica ligada ao usuário: ferramentas de MCP de outra pessoa são bloqueadas no turno do agente.
+
+| Conector | Papel | Situação hoje |
+|---|---|---|
+| **Ekyte** | Tarefas e "executado"; token por workspace | em uso (leitura; criar tarefa só com aprovação) |
+| **Google Drive** | Ler e guardar arquivos; envio de saídas por MCP | previsto como conexão individual (MCP de Drive da pessoa) |
+| **Meta Ads, Google Ads** | Performance de campanhas | leitura via dados do Tráfego; **escrita em desenvolvimento** |
+| **GA4, Search Console** | Analytics e busca orgânica | previstos, mesma regra individual |
+| **TikTok Ads, LinkedIn Ads** | Mídia paga | previstos |
+| **HubSpot, Kommo** | CRM e comercial | previstos |
+| **Shopify, Tray** | E-commerce | previstos |
+| **Google Calendar, Meet, Chat** | Agenda, reuniões, avisos | Chat em uso (resumo diário); demais previstos |
+| **Outros MCPs de rede** | Qualquer servidor MCP via HTTP | suportado; a própria pessoa adiciona |
+
+**Em desenvolvimento: módulo de integração e subida direta de campanhas.** Hoje o Hub **lê** mídia e **propõe**; a subida direta (criar e ajustar campanha nas plataformas) é o próximo módulo e entrará no nível "sempre humano": o agente prepara, a pessoa aprova, só então a ação sai com a credencial dela.
+
+**Limites de segurança já valem:** só servidores de rede (sem executar comando local), bloqueio de endereços internos (anti-SSRF), tamanho máximo de resposta e tempo limite por chamada.
+
+---
+
+## 5. Catálogo de dados
+
+### 5.1 Fontes de verdade
+
+| Dado | Onde fica | Quem escreve | Quem lê | Sensibilidade |
+|---|---|---|---|---|
+| Clientes (catálogo canônico) | DADOS | sistema operacional V4 (origem) | todo o Hub, via carteira | média |
+| Serviços e pessoas por cliente | DADOS | sistema operacional V4 (origem) | escopo de carteira | média |
+| Check-ins (ROPRE) | DADOS | Hub (workflow de check-in) | dossiê da ata, Sentinela | alta |
+| Atas e auditoria | DADOS | Hub e agentes (só rascunho) | quem tem o cliente | alta |
+| Tráfego (clientes, metas, orçamentos) | banco do Tráfego | GT Commander | painel de Tráfego | alta |
+| Execuções, aprovações, templates | PROD | Hub, n8n | fila única, painel de agentes | média |
+| Memória vetorial dos agentes | PROD | Hub | agentes | alta |
+| Tarefas e "executado" | Ekyte (externo) | Ekyte | Hub (somente leitura) | média |
+
+### 5.2 Estado do Hub fora dos bancos
+
+| Conteúdo | Observação |
+|---|---|
+| Livro de FCAs | um registro imutável por FCA; acesso por lista explícita |
+| Estado dos workflows de agente | retomáveis |
+| Tokens pessoais de agentes | só o hash fica guardado; limite de 10 ativos por pessoa |
+| Caixa de entrada, foco, adiadas, resumo diário, acervo | notas e imagens por cliente |
+
+### 5.3 O que **não** é armazenado
+Senhas em texto, chaves de modelo (ficam no ambiente do contêiner ou no LiteLLM), tokens de API em claro, e dados pessoais de clientes finais além do que os check-ins e atas já contêm.
+
+---
+
+## 6. Como o contexto chega ao agente (o "framework")
+
+Esta é a resposta curta para "como funciona o contexto". Seis passos, sempre nesta ordem:
+
+```mermaid
+flowchart LR
+  A[1 Identidade<br/>quem é] --> B[2 Carteira<br/>quais clientes]
+  B --> C[3 Coleta<br/>fatos com fonte e data]
+  C --> D[4 Montagem<br/>dossiê com limites]
+  D --> E[5 Modelo<br/>cadeia sem free]
+  E --> F[6 Saída validada<br/>rascunho + aprovação]
+  F -->|decisão e motivo| M[(Memória do cliente)]
+  M --> C
+```
+
+1. **Identidade.** O gateway entrega a identidade da sessão; sem ela a API responde 401. Tokens pessoais valem só para o servidor MCP e a API de agentes.
+2. **Carteira.** Só clientes atribuídos à pessoa. Se o escopo falhar, a lista vem **vazia**, nunca "todos".
+3. **Coleta.** Cada fato vem com fonte e data: check-in, combinados, tarefas do Ekyte, tráfego, acervo. Regra de honestidade: "combinado sem tarefa" é "sem evidência", nunca "não foi feito". Erro de fonte aparece como erro, não como "sem dados" .
+4. **Montagem.** Dossiê por cliente, cache de 10 min, no máximo 8 clientes por consulta, tetos de tamanho por campo. Só esse texto entra no prompt.
+5. **Modelo.** Cadeia fixa no gateway (`gpt-6.1-terra` → `deepseek-v4-flash-0731` → …), com 20 requisições por minuto por usuário. **Nenhum modelo gratuito** em lugar nenhum do Hub. Resposta de modelo gratuito é recusada.
+6. **Saída validada.** A IA propõe; o Hub valida o formato (patches de peça passam por uma lista fixa de campos), grava como **rascunho**, e a pessoa aprova, ajusta ou descarta. Motivo de reprovação vira memória "evitar" daquele cliente e volta ao passo 3.
+
+### Níveis de autonomia
+
+| Nível | Exemplos hoje | Regra |
+|---|---|---|
+| **Sozinho** | Ler, resumir, alertar (Sentinela, dossiê) | só leitura, com fonte |
+| **Rascunho** | Ata, copy, arte, plano de sprint | nada vai ao ar sem aprovação |
+| **Sempre humano** | Criar ou alterar tarefa no Ekyte, gastar verba, falar com o cliente | fora do alcance dos agentes |
+
+---
+
+## 7. Fluxos de sequência
+
+### 7.1 Municiar a ata
+
+```mermaid
+sequenceDiagram
+  participant P as Pessoa
+  participant H as Hub
+  participant D as DADOS
+  participant E as Ekyte
+  participant M as Modelo
+  P->>H: pede dossiê (clientes, período)
+  H->>H: identidade + carteira (nega o que não é dela)
+  H->>D: check-ins, combinados, auditoria
+  H->>E: tarefas executadas
+  H->>M: fatos com fonte e data (cruzamento)
+  M-->>H: "combinado × executado × atenção"
+  H-->>P: dossiê; a pessoa seleciona item a item
+  P->>H: insere na ata (rascunho)
+```
+
+### 7.2 Estúdio em conversa (agente com ferramentas)
+
+```mermaid
+sequenceDiagram
+  participant P as Pessoa
+  participant C as Chat
+  participant A as Agente
+  participant R as Renderizador
+  P->>C: "anúncio para a clínica"
+  C->>A: mensagem + peça atual + cliente
+  A->>A: kit_marca, contexto_cliente, pesquisar, gerar_imagem
+  A-->>C: passos visíveis e patch
+  C->>R: patch validado (lista de campos permitidos)
+  R-->>P: arte atualizada; Desfazer disponível
+```
+
+---
+
+## 8. Decisões de arquitetura (ADR resumidos)
+
+| # | Decisão | Motivo | Consequência |
+|---|---|---|---|
+| ADR-1 | Um processo Node sem framework, front estático | Velocidade de entrega com um desenvolvedor | Código concentrado; exige mapa e testes |
+| ADR-2 | Dois bancos: PROD (execução e memória) e DADOS (operação) | Separar o que o Hub gera do que a operação V4 já tem | Glossário obrigatório (seção 9) |
+| ADR-3 | Carteira por serviço, não por card comercial | O card histórico não recebe mudanças feitas depois | Medição: muitas pessoas tinham clientes ativos que o desenho antigo não mostrava |
+| ADR-4 | Nega por padrão; falha de escopo = lista vazia | Preferir esconder a vazar | Pode parecer "sem dados"; logs mostram o motivo |
+| ADR-5 | Agente só escreve rascunho; sem criar tarefa no Ekyte | Confiança: IA que entrega resultado direto sem revisão falha | Mais um clique, risco menor |
+| ADR-6 | Gateway único de modelos, sem *free* | Custo, previsibilidade e qualidade | Cadeia precisa de chaves válidas; teste antes de confiar no modelo |
+| ADR-7 | Texto e logo sempre pelo nosso renderizador | Modelo de imagem erra texto | Imagem só para fundo |
+| ADR-8 | Memória por cliente a partir das decisões | Cada aprovação deve ensinar | Taxa de aceite só aparece com 5+ decisões |
+| ADR-9 | Mesma função serve REST e MCP | Uma regra de acesso, duas portas | Ferramenta nova nasce com as duas portas |
+
+---
+
+## 9. Glossário
+
+| Termo | Significado |
+|---|---|
+| **PROD** = **Memória** | Projeto Supabase `memória`; execuções, aprovações, memória vetorial |
+| **DADOS** | Projeto Supabase Ops (Ops); clientes, check-ins, atas, auditoria |
+| **Carteira** | Clientes atribuídos a uma pessoa; recorte de tudo que ela vê |
+| **Dossiê** | Fatos de um cliente com fonte e data, montados antes de chamar o modelo |
+| **JEV** | Modelo roteador preferido; hoje DeepSeek responde até o registro no gateway |
+| **Rascunho** | Qualquer saída de agente; só vira definitiva com decisão humana |
+| **Fila única** | Lista do coordenador: aprovações, atas, planning, entregas e marcações |
+</script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+document.getElementById("doc").innerHTML=marked.parse(document.getElementById("md").textContent);
+document.querySelectorAll("code.language-mermaid").forEach(function(c){var d=document.createElement("div");d.className="mermaid";d.textContent=c.textContent;c.parentElement.replaceWith(d);});
+try{mermaid.initialize({startOnLoad:false,theme:"neutral",securityLevel:"strict"});mermaid.run({querySelector:".mermaid"});}catch(e){}
+</script></body></html>
