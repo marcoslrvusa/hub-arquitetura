@@ -225,24 +225,54 @@ code{background:#EFEADF;padding:1px 6px;border-radius:5px;font-size:.88em}
 </svg></div><div id="doc"></div></div>
 <script type="text/plain" id="md"># Arquitetura de dados e contexto do Hub (PIA)
 
-**Versão do documento:** 1.0 · **Data:** dezembro de 2026 · **Produto:** Hub 1.1.0 (linha Current)
-**Método:** modelo C4 (contexto → contêineres → componentes), catálogo de dados, fluxos de sequência e registro de decisões (ADR). Diagrama visual: `arquitetura-hub-2026-12.svg`.
+**Versão:** 1.1 · **Data:** dezembro de 2026 · **Produto:** Hub 1.1.0 · **Método:** C4 (contexto, contêineres, componentes), catálogo e classificação de dados, fronteiras de confiança e ameaças, atributos de qualidade, registro de decisões (ADR) e roteiro com critérios de saída. Diagrama: `arquitetura-hub-2026-12.svg`.
 
-> Arquitetura de dados e contexto do Hub de agentes da Peretto & Co. Versão para leitura externa: descreve o desenho e os princípios, sem detalhes de infraestrutura interna.
-
----
-
-## 1. Em uma página
-
-O Hub é **um sistema que dá contexto certo ao agente certo, para a pessoa certa, e deixa o humano decidir o que sai.** Três ideias organizam tudo:
-
-1. **Identidade e carteira primeiro.** Antes de qualquer dado ser lido, o Hub resolve *quem é a pessoa* e *quais clientes são dela*. Todo agente, rotina ou ferramenta herda esse recorte.
-2. **Duas fontes de verdade, um modelo de contexto.** O estado operacional vive em dois bancos Supabase (PROD/Memória e DADOS) mais o Ekyte. O Hub monta, por cliente, um *dossiê* (fatos com fonte e data) e é só esse dossiê que o modelo lê.
-3. **A IA propõe, o humano aprova, a aprovação ensina.** Saídas entram como rascunho. O que é aprovado ou ajustado volta como memória do cliente.
+> **Convenção.** Onde o texto diz *"a definir"*, a decisão ou a medição ainda não existe. Metas são **propostas**, não compromissos. Nada neste documento é promessa sobre o que está em desenvolvimento.
 
 ---
 
-## 2. Nível 1 — Contexto do sistema
+## 1. Sumário executivo
+
+**Tese.** O Hub entrega o contexto certo ao agente certo, para a pessoa certa, e mantém o humano como decisor do que sai. A arquitetura se organiza em torno de uma ideia: **o contexto é produto, não prompt**. Cada resposta de agente nasce de fatos com fonte e data, recortados pela carteira de quem pergunta.
+
+**Como funciona, em três linhas.**
+1. *Identidade e carteira primeiro:* ninguém lê dado de cliente que não é seu, nem por agente.
+2. *Duas fontes de verdade operacionais* (PROD e DADOS) mais o Ekyte; o Hub só monta, por cliente, um **dossiê** e é isso que o modelo lê.
+3. *A IA propõe; o humano aprova; a aprovação ensina:* toda saída é rascunho e cada decisão vira memória do cliente.
+
+**Estado.** Em produção: dossiê, atas, check-in, Estúdio em conversa, Livro de FCAs, API e MCP para agentes de terminal, carteira por serviço. Em desenvolvimento: tela única com chat e alertas, regras aprendidas, cofre de conexões individuais, subida direta de campanhas.
+
+**O que precisa de decisão** (seção 12): provedores de modelo e dados de cliente, retenção e exclusão, proteção dos secrets de conexão, credencial individual versus compartilhada em ações que gastam verba, e a fonte única para consolidação (IPO e aquisições).
+
+---
+
+## 2. Contexto, objetivos e atributos de qualidade
+
+**Problema.** A operação gera dado em muitos lugares (Ekyte, check-ins, mídia, CRM, atas). Quem coordena precisa **tocar muitas carteiras e saber o que acontece** sem abrir dez telas; o time precisa de IA que ajude sem inventar.
+
+**Objetivos.**
+- Um ponto de entrada (chat e alertas) que responde e guia.
+- Dado operacional centralizado e rastreável, preparado para consolidação (IPO e aquisições).
+- IA com autonomia proporcional ao risco.
+
+**Não objetivos.** Substituir o Ekyte; criar ou alterar tarefas sozinho; gastar verba sem aprovação; ser um produto genérico de IA.
+
+**Atributos de qualidade, em ordem de prioridade.**
+
+| # | Atributo | Por que vem aqui |
+|---|---|---|
+| 1 | **Segurança e isolamento por cliente** | Vazamento entre carteiras é o pior erro possível |
+| 2 | **Confiabilidade da informação** | Um número inventado desfaz a confiança no Hub |
+| 3 | **Rastreabilidade** | Auditoria e due diligence pedem "quem fez o quê, com que dado" |
+| 4 | **Custo previsível** | Modelo pago, limite por usuário e por imagem |
+| 5 | **Simplicidade de uso** | A pessoa só interage; sem "um milhão de botões" |
+| 6 | **Evolutividade** | Conectores e agentes novos sem reescrever o núcleo |
+
+---
+
+## 3. Visão arquitetural
+
+### 3.1 Nível 1 — Contexto do sistema
 
 Quem usa o Hub e com quais sistemas externos ele conversa.
 
@@ -280,9 +310,7 @@ flowchart LR
 | Meta e Google Ads | Leitura de performance para o Tráfego | leitura; escrita em desenvolvimento |
 | Google Chat e e-mail | Resumo diário e avisos (opt-in) | chat |
 
----
-
-## 3. Nível 2 — Contêineres
+### 3.2 Nível 2 — Contêineres
 
 O núcleo continua sendo um ambiente OpenCode por pessoa, que clona o repositório de agentes e skills; sobre ele há uma camada de produto (o Hub) entre a pessoa e os agentes.
 
@@ -317,9 +345,7 @@ flowchart TB
 | **Auditoria de AI Search** | Gera relatório em PDF para o agente de SEO |
 | **Páginas publicadas** | Publica páginas criadas no Hub |
 
----
-
-## 4. Nível 3 — Componentes do Hub (dentro do Hub)
+### 3.3 Nível 3 — Componentes do Hub
 
 | Camada | O que faz |
 |---|---|
@@ -331,7 +357,7 @@ flowchart TB
 | **Colaboração** | Livro de FCAs (registro imutável e compartilhado) e repositórios de trabalho |
 | **Superfície externa** | Servidor MCP e API REST para agentes de terminal, com a mesma regra de acesso nas duas portas |
 
-### 4.1 Camada de integrações (MCP e conectores)
+### 3.4 Camada de integrações (MCP e conectores)
 
 O Hub conversa com sistemas externos por **conectores**. A regra de ouro: **a conexão é individual**. Cada pessoa usa as próprias credenciais, então o Hub nunca enxerga mais do que a pessoa enxergaria direto na ferramenta.
 
@@ -370,9 +396,9 @@ flowchart LR
 
 ---
 
-## 5. Catálogo de dados
+## 4. Dados e contexto
 
-### 5.1 Fontes de verdade
+### 4.1 Fontes de verdade
 
 | Dado | Onde fica | Quem escreve | Quem lê | Sensibilidade |
 |---|---|---|---|---|
@@ -385,7 +411,7 @@ flowchart LR
 | Memória vetorial dos agentes | PROD | Hub | agentes | alta |
 | Tarefas e "executado" | Ekyte (externo) | Ekyte | Hub (somente leitura) | média |
 
-### 5.2 Estado do Hub fora dos bancos
+### 4.2 Estado do Hub fora dos bancos
 
 | Conteúdo | Observação |
 |---|---|
@@ -394,12 +420,18 @@ flowchart LR
 | Tokens pessoais de agentes | só o hash fica guardado; limite de 10 ativos por pessoa |
 | Caixa de entrada, foco, adiadas, resumo diário, acervo | notas e imagens por cliente |
 
-### 5.3 O que **não** é armazenado
+### 4.3 O que não é armazenado
 Senhas em texto, chaves de modelo (ficam no ambiente do contêiner ou no LiteLLM), tokens de API em claro, e dados pessoais de clientes finais além do que os check-ins e atas já contêm.
 
----
+### 4.4 Classificação dos dados
 
-## 6. Como o contexto chega ao agente (o "framework")
+| Classe | Exemplos | Regra |
+|---|---|---|
+| **Restrito** | Check-ins, atas, números de performance, tokens e secrets | Só quem tem o cliente; nunca em log em claro |
+| **Interno** | Rotinas, aprovações, memória por cliente, auditoria | Time e admin conforme o papel |
+| **Público** | Páginas publicadas, relatórios entregues ao cliente | Após aprovação humana |
+
+### 4.5 Como o contexto chega ao agente (o framework)
 
 Esta é a resposta curta para "como funciona o contexto". Seis passos, sempre nesta ordem:
 
@@ -421,7 +453,7 @@ flowchart LR
 5. **Modelo.** Cadeia fixa no gateway (`gpt-6.1-terra` → `deepseek-v4-flash-0731` → …), com 20 requisições por minuto por usuário. **Nenhum modelo gratuito** em lugar nenhum do Hub. Resposta de modelo gratuito é recusada.
 6. **Saída validada.** A IA propõe; o Hub valida o formato (patches de peça passam por uma lista fixa de campos), grava como **rascunho**, e a pessoa aprova, ajusta ou descarta. Motivo de reprovação vira memória "evitar" daquele cliente e volta ao passo 3.
 
-### Níveis de autonomia
+### 4.6 Níveis de autonomia
 
 | Nível | Exemplos hoje | Regra |
 |---|---|---|
@@ -431,9 +463,9 @@ flowchart LR
 
 ---
 
-## 7. Fluxos de sequência
+## 5. Fluxos de sequência
 
-### 7.1 Municiar a ata
+### 5.1 Municiar a ata
 
 ```mermaid
 sequenceDiagram
@@ -448,11 +480,11 @@ sequenceDiagram
   H->>E: tarefas executadas
   H->>M: fatos com fonte e data (cruzamento)
   M-->>H: "combinado × executado × atenção"
-  H-->>P: dossiê; a pessoa seleciona item a item
+  H-->>P: dossiê, a pessoa seleciona item a item
   P->>H: insere na ata (rascunho)
 ```
 
-### 7.2 Estúdio em conversa (agente com ferramentas)
+### 5.2 Estúdio em conversa (agente com ferramentas)
 
 ```mermaid
 sequenceDiagram
@@ -465,38 +497,126 @@ sequenceDiagram
   A->>A: kit_marca, contexto_cliente, pesquisar, gerar_imagem
   A-->>C: passos visíveis e patch
   C->>R: patch validado (lista de campos permitidos)
-  R-->>P: arte atualizada; Desfazer disponível
+  R-->>P: arte atualizada, Desfazer disponível
 ```
 
 ---
 
-## 8. Decisões de arquitetura (ADR resumidos)
+## 6. Fronteiras de confiança e modelo de ameaças
 
-| # | Decisão | Motivo | Consequência |
+**Fronteiras.** (a) navegador ↔ Hub; (b) Hub ↔ bancos e Ekyte; (c) Hub ↔ gateway de modelos e provedores externos; (d) Hub ↔ conectores MCP de cada pessoa; (e) agente de terminal ↔ Hub (token pessoal).
+
+| Ameaça | Cenário | Controle existente | Risco residual |
 |---|---|---|---|
-| ADR-1 | Um processo Node sem framework, front estático | Velocidade de entrega com um desenvolvedor | Código concentrado; exige mapa e testes |
-| ADR-2 | Dois bancos: PROD (execução e memória) e DADOS (operação) | Separar o que o Hub gera do que a operação V4 já tem | Glossário obrigatório (seção 9) |
-| ADR-3 | Carteira por serviço, não por card comercial | O card histórico não recebe mudanças feitas depois | Medição: muitas pessoas tinham clientes ativos que o desenho antigo não mostrava |
-| ADR-4 | Nega por padrão; falha de escopo = lista vazia | Preferir esconder a vazar | Pode parecer "sem dados"; logs mostram o motivo |
-| ADR-5 | Agente só escreve rascunho; sem criar tarefa no Ekyte | Confiança: IA que entrega resultado direto sem revisão falha | Mais um clique, risco menor |
-| ADR-6 | Gateway único de modelos, sem *free* | Custo, previsibilidade e qualidade | Cadeia precisa de chaves válidas; teste antes de confiar no modelo |
-| ADR-7 | Texto e logo sempre pelo nosso renderizador | Modelo de imagem erra texto | Imagem só para fundo |
-| ADR-8 | Memória por cliente a partir das decisões | Cada aprovação deve ensinar | Taxa de aceite só aparece com 5+ decisões |
-| ADR-9 | Mesma função serve REST e MCP | Uma regra de acesso, duas portas | Ferramenta nova nasce com as duas portas |
+| **Vazamento entre clientes** | Pessoa ou agente lê carteira alheia | Carteira por serviço; nega por padrão; falha de escopo = lista vazia; admin também só vê a própria carteira ("Ver como" para exceção) | Baixo; depende da qualidade da base de atribuição |
+| **Injeção de prompt por dado** | Texto de check-in ou de site tenta comandar o agente | Agentes com ferramentas só de leitura; saída em rascunho; patches de peça só em campos permitidos; revisão humana | Médio: o rascunho pode conter texto indevido; por isso a aprovação é obrigatória |
+| **Token de agente roubado** | Token pessoal vazado | Só o hash é guardado; validade máxima; limite de ativos por pessoa e de chamadas por minuto; permissões iguais às do dono | Baixo a médio; revogação imediata pela pessoa |
+| **SSRF por conector** | MCP aponta para endereço interno | Só servidores de rede; bloqueio de IP interno, redirecionamentos e DNS fixado; limite de tamanho e tempo | Baixo |
+| **Ação indevida do agente** | Agente cria tarefa ou gasta verba | Agentes não escrevem no Ekyte; subida de campanhas fica no nível "sempre humano" | Baixo |
+| **Dado de cliente sai para provedor de modelo** | O dossiê textual é enviado ao modelo da cadeia | Gateway único; cadeia paga; limite por usuário | **A decidir** (D1): contratos e política de retenção dos provedores |
+| **Credencial de conector exposta** | Secret de MCP de uma pessoa vaza | Conexão individual e isolada entre usuários | **A decidir** (D3): proteção do secret em repouso e rotação |
 
 ---
 
-## 9. Glossário
+## 7. Atributos de qualidade: estado, lacuna e meta proposta
+
+| Atributo | Estado hoje | Lacuna | Meta proposta |
+|---|---|---|---|
+| **Segurança** | Identidade por sessão; carteira nega por padrão; tokens com hash; sem modelo gratuito | Proteção e rotação de secrets de conexão a definir | Revisão trimestral de acessos; rotação definida |
+| **Confiabilidade da informação** | Fato com fonte e data; "sem evidência" ≠ "não foi feito"; erro de fonte aparece como erro | Verificação ponta a ponta em produção com dado real | Toda afirmação numérica tem fonte exibível |
+| **Disponibilidade** | Deploy com backup, checagem de sintaxe e de saúde, retorno ao backup | Metas de recuperação e restore testado a definir | RPO e RTO acordados e testados |
+| **Observabilidade** | Auditoria de ações; painel de custo por usuário; taxa de aceite dos agentes | Métricas de latência e erro, alertas | Painel único de saúde e custo |
+| **Custo** | Cadeia paga; 20 requisições por minuto por usuário; teto de imagens | Orçamento mensal por unidade | Alerta a 80% do orçamento |
+| **Privacidade** | Acesso por carteira | Retenção, exclusão e base legal a definir (seção 8) | Política publicada e aplicada |
+| **Desempenho** | Cache do dossiê (10 min) e do escopo (3 min) | Travadas percebidas, ainda sem medição | Interação de menu abaixo de 200 ms (medida) |
+| **Evolutividade** | Mesma regra de acesso para API e MCP; módulos isolados | Núcleo concentrado em um arquivo grande, testes parciais | Núcleo dividido por domínio, testes nos fluxos críticos |
+
+---
+
+## 8. Dados de uso, retenção e saída de dados
+
+**O que o Hub registra sobre o uso** (e onde):
+
+| Dado de uso | Destino | Quem vê | Retenção |
+|---|---|---|---|
+| Ações sensíveis (criar, alterar, aprovar) | Registro de auditoria (banco DADOS) | Admin | **A definir** |
+| Execuções e aprovações de rotinas | Banco PROD | Dono da rotina, coordenador, admin | **A definir** |
+| Decisões sobre saídas de agente (aceitar, ajustar, motivo) | Memória do cliente (PROD) | Quem tem o cliente | Enquanto o cliente for ativo (proposta) |
+| Custo e volume por modelo e usuário | Gateway de modelos | Admin | Definido no gateway; **a confirmar** |
+| Prompts e respostas completos | **A confirmar** se são gravados e onde | — | — |
+| Navegação (cliques, telas) | **A confirmar** se existe telemetria | — | — |
+
+**Saída de dados.** O Hub envia ao provedor de modelo o **dossiê textual** do cliente consultado. Não envia senhas nem tokens. Enviar ou não nome do cliente, e usar ou não dados sensíveis, é decisão a tomar (D1).
+
+**Princípios propostos.** Minimização (só o necessário ao pedido), finalidade (uso operacional), exclusão a pedido por cliente e por pessoa, e registro do que saiu para fora.
+
+---
+
+## 9. Decisões de arquitetura (ADR)
+
+| # | Decisão | Alternativas consideradas | Motivo | Consequência e custo |
+|---|---|---|---|---|
+| 1 | Um núcleo de aplicação, sem framework, front estático | Microsserviços; framework completo | Um desenvolvedor, velocidade de entrega | Concentração de código; exige mapa e testes. Revisitar quando houver mais pessoas no núcleo |
+| 2 | Dois bancos: PROD (execução e memória) e DADOS (operação) | Banco único | Separar o que o Hub gera do que a operação V4 já tem | Glossário obrigatório; duas conexões |
+| 3 | Carteira por serviço, não pelo card comercial | Manter o card histórico | O card não recebe mudanças posteriores | Depende da qualidade da base de serviços |
+| 4 | Nega por padrão; falha de escopo = lista vazia | Falhar aberto | Esconder é mais barato que vazar | Pode parecer "sem dados"; o log explica |
+| 5 | Agente escreve só rascunho; nunca cria tarefa | Autonomia total | IA que entrega resultado sem revisão falha | Um clique a mais por decisão |
+| 6 | Gateway único de modelos, sem modelo gratuito | Chamada direta por módulo; modelos gratuitos | Custo, previsibilidade, qualidade e troca de provedor num ponto | Depende de chaves válidas no gateway |
+| 7 | Texto e logo sempre no nosso renderizador | Texto gerado pelo modelo de imagem | Modelo de imagem erra texto | Imagem só para fundo |
+| 8 | Memória por cliente alimentada pelas decisões | Prompt fixo por agente | Cada aprovação ensina | Taxa de aceite só com 5 ou mais decisões |
+| 9 | Mesma função serve API REST e MCP | Duas implementações | Uma regra de acesso, duas portas | Ferramenta nova nasce com as duas |
+| 10 | **Conexão individual a conectores** (secret por usuário) | Conta de serviço compartilhada | Menor privilégio e trilha de auditoria por pessoa | Onboarding por pessoa; tecnologia pode pré-configurar acessos compartilhados e seguros |
+
+---
+
+## 10. Operação e responsabilidades
+
+| Área | Responsável (proposta) | Observação |
+|---|---|---|
+| Produto e direção | Liderança do Hub | Define fluxo e prioridades |
+| Plataforma, deploy, banco, gateway | Tecnologia | Hoje concentrada em uma pessoa |
+| Dado de clientes e serviços (origem) | Operação V4 | O Hub lê; não é dono do dado de origem |
+| Acessos e credenciais de conectores | Cada pessoa (individual) ou Tecnologia (compartilhado) | Quem rotaciona: **a definir** |
+| Aprovação de saídas de agente | Dono da carteira | Coordenador para exceções |
+| Decisões de privacidade e retenção | **A definir** | D2 |
+
+**Mudança segura.** Todo deploy: conferência do que está no ar, backup, envio, checagem de sintaxe e de saúde, e retorno ao backup se falhar.
+
+---
+
+## 11. Roteiro, com critérios de saída
+
+| Horizonte | Entrega | Critério de saída |
+|---|---|---|
+| **Hoje (em produção)** | Dossiê, atas, check-in, Estúdio em conversa, Livro de FCAs, API e MCP, carteira por serviço | Uso real por mais de uma pessoa |
+| **Até janeiro de 2027 (proposta)** | Tela única com chat e alertas; regras aprendidas; cofre de conexões individuais; política de dados de uso validada | O coordenador acompanha a carteira e decide sem abrir outra tela; toda ação de agente tem registro de auditoria |
+| **Depois** | Subida direta de campanhas (aprovação humana, credencial individual); conectores previstos | Ação preparada pelo agente, aprovada por pessoa e executada com a credencial dela, com registro |
+
+---
+
+## 12. Decisões em aberto
+
+| # | Decisão | Por que importa | Dono |
+|---|---|---|---|
+| D1 | Provedores de modelo: o que pode ser enviado, contratos, retenção | Dado de cliente sai da empresa | A definir |
+| D2 | Retenção e exclusão (auditoria, memória, prompts) | Privacidade e due diligence | A definir |
+| D3 | Proteção e rotação dos secrets de conexão | Credencial de terceiros | Tecnologia |
+| D4 | Credencial individual ou compartilhada para ações que gastam verba | Responsabilidade e trilha | A definir |
+| D5 | Fonte única de verdade para consolidação (IPO e aquisições) | Evita dado duplicado e divergente | A definir |
+
+---
+
+## 13. Glossário
 
 | Termo | Significado |
 |---|---|
-| **PROD** = **Memória** | Projeto Supabase `memória`; execuções, aprovações, memória vetorial |
-| **DADOS** | Projeto Supabase Ops (Ops); clientes, check-ins, atas, auditoria |
+| **PROD** | Banco de execução e memória do Hub (rotinas, aprovações, memória vetorial) |
+| **DADOS** | Banco da operação (clientes, check-ins, atas, auditoria) |
 | **Carteira** | Clientes atribuídos a uma pessoa; recorte de tudo que ela vê |
-| **Dossiê** | Fatos de um cliente com fonte e data, montados antes de chamar o modelo |
-| **JEV** | Modelo roteador preferido; hoje DeepSeek responde até o registro no gateway |
+| **Dossiê** | Fatos de um cliente, com fonte e data, montados antes de chamar o modelo |
 | **Rascunho** | Qualquer saída de agente; só vira definitiva com decisão humana |
 | **Fila única** | Lista do coordenador: aprovações, atas, planning, entregas e marcações |
+| **JEV** | Roteador de modelos preferido |
 </script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
