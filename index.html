@@ -59,7 +59,7 @@ footer{padding:60px 0 80px;color:var(--mute);font-size:13px;text-align:center}
 .lb{position:fixed;inset:0;background:rgba(5,5,5,.86);z-index:100;display:none;overflow:auto;padding:30px}.lb.on{display:block}
 .lb .c{background:var(--bg);border-radius:14px;padding:14px;width:1700px}.lb .x{position:fixed;right:22px;top:16px;background:#fff;border:0;border-radius:99px;width:40px;height:40px;font-size:20px;cursor:pointer;z-index:101}
 /* visão Drawflow */
-#flow{display:none}body.flow #flow{display:block}body.flow #docv{display:none}
+#flow,#api{display:none}body.flow #flow{display:block}body.flow #docv,body.api #docv{display:none}body.api #api{display:block}body.flow nav,body.api nav{display:none}#api iframe{width:100%;height:calc(100vh - 65px);border:0;background:#fff;display:block}
 .fv{position:relative;height:calc(100vh - 65px);min-height:560px}
 .fcv{position:absolute;inset:0;background:#fff;background-image:radial-gradient(#dcdcdc 1px,transparent 1px);background-size:22px 22px;overflow:hidden}
 #df{position:absolute;inset:0}
@@ -83,10 +83,10 @@ footer{padding:60px 0 80px;color:var(--mute);font-size:13px;text-align:center}
 .drawflow .connection .main-path{stroke:#9aa0a5;stroke-width:2px}.drawflow .connection .main-path:hover{stroke:var(--gold)}
 @media(max-width:900px){.pn{position:static;max-height:none;width:auto;margin:10px}.body{padding-left:0}.kpis,.agenda{grid-template-columns:repeat(2,1fr)}.sh{grid-template-columns:1fr}.sh p{grid-column:1}nav{display:none}.fv{height:auto}.fcv{position:relative;height:70vh}}
 @media print{.top,#flow,.cta{display:none}}
-</style></head><body>
+</style></head><body class="flow">
 <header class="top"><div class="wrap"><div class="lock"><img src="logo-peretto-red.png" alt="Peretto &amp; Co."></div>
 <nav id="nav"></nav>
-<div class="modo" id="modo"><button class="on" data-m="doc">Documento</button><button data-m="flow">Ver framework em Drawflow</button></div></div></header>
+<div class="modo" id="modo"><button class="on" data-m="flow">Framework visual (Drawflow)</button><button data-m="doc">Documentação</button><button data-m="api">API &amp; MCP</button></div></div></header>
 <div id="docv">
 <div class="hero"><div class="wrap">
 <svg class="chev" viewBox="0 0 300 220" fill="none" stroke="#E50914" stroke-width="1.3" aria-hidden="true"><path d="M10 30 L80 110 L10 190"/><path d="M60 30 L130 110 L60 190" opacity=".7"/><path d="M110 30 L180 110 L110 190" opacity=".45"/><path d="M160 30 L230 110 L160 190" opacity=".25"/></svg>
@@ -94,7 +94,7 @@ footer{padding:60px 0 80px;color:var(--mute);font-size:13px;text-align:center}
 <h1>Arquitetura de dados e <em>contexto</em> do Hub.</h1>
 <p class="lead">Como o contexto chega ao agente, para onde vão os dados e quem decide o quê. Sempre com as permissões de quem pergunta, e com o humano como decisor do que sai.</p>
 <div class="meta"><span><b>Peretto &amp; Co.</b> · Hub PIA 1.1.0</span><span>Método: <b>C4</b>, ameaças, qualidade e decisões (ADR)</span><span>Metas aqui são <b>propostas</b></span></div>
-<button class="cta" id="cta">Ver framework em Drawflow →</button> <a class="cta2" href="#s0">Para a liderança: o que proteger ↓</a>
+<button class="cta" id="cta">Ver framework visual →</button> <a class="cta2" href="#s0">Para a liderança: o que proteger ↓</a>
 <div class="kpis"><div class="kpi"><div class="num">6</div><p>passos do contexto até a saída</p><span>identidade → carteira → coleta → dossiê → modelo → rascunho</span></div><div class="kpi"><div class="num">2<small>+1</small></div><p>bancos operacionais, mais o Ekyte</p><span>PROD (execução e memória) e DADOS (operação)</span></div><div class="kpi"><div class="num">3</div><p>níveis de autonomia do agente</p><span>sozinho · rascunho · sempre humano</span></div><div class="kpi"><div class="num">5</div><p>decisões em aberto, com dono a definir</p><span>modelos, retenção, secrets, verba, fonte única</span></div></div>
 <div class="thesis"><span class="qm">“</span><p>O contexto é produto, não prompt: cada resposta do agente nasce de fatos com fonte e data, recortados pela carteira de quem pergunta.</p></div>
 <div class="note" style="margin-top:16px;font-size:14px;color:var(--ink2)"><b>Sobre este documento.</b> Onde o texto diz <i>"a definir"</i>, a decisão ou a medição ainda não existe. Metas são <b>propostas</b>, não compromissos. Nada neste documento é promessa sobre o que está em desenvolvimento.</div>
@@ -314,6 +314,7 @@ footer{padding:60px 0 80px;color:var(--mute);font-size:13px;text-align:center}
 <div id="flow"><div class="fv"><div class="fcv" id="fcv"><div class="fct"><button id="zi" title="Mais zoom">+</button><button id="zo" title="Menos zoom">−</button><button id="zf" title="Ajustar" style="width:auto;padding:0 12px;font-size:13px">Ajustar</button>
 <div class="leg"><span><i style="background:#E50914"></i>etapa do contexto</span><span><i style="background:#cfcfcf"></i>fonte de dados</span><span><i style="background:#1E2124"></i>humano decide</span><span><i style="background:#0E8420"></i>conexão individual</span><span><i style="background:#FBF1E3;border:1px dashed #B26A00"></i>em desenvolvimento</span></div></div><div id="df"></div></div>
 <aside class="pn" id="pn"><div class="k">Framework</div><h3>Clique em uma caixa</h3><p>Leia da esquerda para a direita: quem pergunta, quais clientes são dela, de onde vêm os fatos, o que o modelo recebe e quem decide o que sai. A linha de volta mostra a aprovação virando memória do cliente.</p></aside></div></div>
+<div id="api"><iframe id="apif" title="API e MCP do Hub" loading="lazy"></iframe></div>
 <div class="lb" id="lb"><button class="x" id="lbx" aria-label="Fechar">×</button><div class="c" id="lbc"></div></div>
 <script type="text/plain" id="md">---
 
@@ -737,7 +738,8 @@ var doc=document.getElementById("doc"),cur=null,short={0:"Liderança",1:"Sumári
  else if(el.tagName==="PRE"&&el.querySelector("code.language-mermaid")){var c2=document.createElement("div");c2.className="card";var d=document.createElement("div");d.className="mermaid";d.textContent=el.textContent;c2.appendChild(d);b.appendChild(c2);}
  else if(el.nodeType===1){b.appendChild(el);} });
 document.getElementById("nav").innerHTML=nav;
-try{mermaid.initialize({startOnLoad:false,theme:"base",securityLevel:"strict",themeVariables:{fontFamily:"IBM Plex Sans, sans-serif",primaryColor:"#FDECEC",primaryBorderColor:"#E50914",primaryTextColor:"#1E2124",lineColor:"#4B5054",secondaryColor:"#F7F7F7",tertiaryColor:"#fff"}});mermaid.run({querySelector:".mermaid"})}catch(e){}
+try{mermaid.initialize({startOnLoad:false,theme:"base",securityLevel:"strict",themeVariables:{fontFamily:"IBM Plex Sans, sans-serif",primaryColor:"#FDECEC",primaryBorderColor:"#E50914",primaryTextColor:"#1E2124",lineColor:"#4B5054",secondaryColor:"#F7F7F7",tertiaryColor:"#fff"}});}catch(e){}
+var mmDone=false;function renderMm(){if(mmDone)return;mmDone=true;try{mermaid.run({querySelector:".mermaid"}).catch(function(){})}catch(e){}}
 var lb=document.getElementById("lb");document.getElementById("fig").onclick=function(){document.getElementById("lbc").innerHTML=document.getElementById("fig").innerHTML;lb.classList.add("on")};
 document.getElementById("lbx").onclick=function(){lb.classList.remove("on")};lb.onclick=function(e){if(e.target===lb)lb.classList.remove("on")};
 /* ---------- Drawflow ---------- */
@@ -774,9 +776,13 @@ function initFlow(){if(ed)return;var el=document.getElementById("df");ed=new Dra
  fit();}
 function fit(){var w=document.getElementById("df").clientWidth||1000,z=Math.max(.35,Math.min(.9,(w-36)/1880));ed.zoom=z;ed.zoom_last_value=z;ed.canvas_x=18;ed.canvas_y=76;ed.precanvas.style.transformOrigin="0 0";ed.precanvas.style.transform="translate(18px,76px) scale("+z+")"}
 function show(k){var d=INFO[k];if(!d)return;document.getElementById("pn").innerHTML='<div class="k">'+d.k+'</div><h3>'+d.t+'</h3><p>'+d.p+'</p><ul>'+d.l.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul><span class="est '+d.e+'">'+({ok:"no ar",dev:"em desenvolvimento",ind:"conexão individual"}[d.e])+'</span>'}
-function modo(m){document.body.classList.toggle("flow",m==="flow");document.querySelectorAll("#modo button").forEach(function(b){b.classList.toggle("on",b.dataset.m===m)});if(m==="flow"){initFlow();setTimeout(fit,60);window.scrollTo(0,0)}}
+function modo(m){document.body.classList.remove("flow","api");if(m!=="doc")document.body.classList.add(m);document.querySelectorAll("#modo button").forEach(function(b){b.classList.toggle("on",b.dataset.m===m)});
+ if(m==="doc"){setTimeout(renderMm,50)}
+ if(m==="flow"){initFlow();setTimeout(fit,60)}
+ if(m==="api"){var f=document.getElementById("apif");if(!f.getAttribute("src"))f.setAttribute("src","https://marcoslrvusa.github.io/v4perettoco/pia-api-2026/")}
+ window.scrollTo(0,0);try{history.replaceState(null,"","#"+({flow:"visual",doc:"documentacao",api:"api"}[m]))}catch(e){}}
 document.getElementById("modo").onclick=function(e){var b=e.target.closest("button");if(b)modo(b.dataset.m)};document.getElementById("cta").onclick=function(){modo("flow")};
 function zz(d){var z=Math.max(.3,Math.min(1.4,ed.zoom+d));ed.zoom=z;ed.zoom_last_value=z;ed.precanvas.style.transformOrigin="0 0";ed.precanvas.style.transform="translate("+ed.canvas_x+"px,"+ed.canvas_y+"px) scale("+z+")"}document.getElementById("zi").onclick=function(){zz(.1)};document.getElementById("zo").onclick=function(){zz(-.1)};document.getElementById("zf").onclick=function(){fit()};
 window.addEventListener("resize",function(){if(ed&&document.body.classList.contains("flow"))fit()});
-if(location.hash==="#drawflow")modo("flow");
+var hh=location.hash;modo(hh==="#api"?"api":(hh==="#documentacao"||hh==="#doc"||/^#s\d/.test(hh))?"doc":"flow");if(/^#s\d/.test(hh))setTimeout(function(){var e=document.querySelector(hh);if(e)e.scrollIntoView()},300);
 </script></body></html>
