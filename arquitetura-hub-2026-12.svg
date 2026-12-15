@@ -1,70 +1,70 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1900" width="1600" height="1900">
 <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a746a"/></marker><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E63B1F"/><stop offset="1" stop-color="#9E1B07"/></linearGradient></defs>
-<rect width="1600" height="1900" fill="#F7F4ED"/>
-<text x="60" y="70" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="30" font-weight="800" fill="#111" text-anchor="start">Hub de Agentes · arquitetura atual</text>
-<text x="60" y="98" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="14" font-weight="500" fill="#6b665c" text-anchor="start">Peretto &amp; Co · Hub PIA 1.1.0 · dezembro de 2026</text>
+<rect width="1600" height="1900" fill="#F7F7F7"/>
+<text x="60" y="70" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="30" font-weight="800" fill="#111" text-anchor="start">Hub de Agentes · arquitetura atual</text>
+<text x="60" y="98" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="14" font-weight="500" fill="#6b665c" text-anchor="start">Peretto &amp; Co · Hub PIA 1.1.0 · dezembro de 2026</text>
 <rect x="250" y="140" width="230" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="365.0" y="171.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Time</text>
-<text x="365.0" y="190.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">gestor · account · CS · coordenador</text>
+<text x="365.0" y="171.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Time</text>
+<text x="365.0" y="190.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">gestor · account · CS · coordenador</text>
 <rect x="520" y="140" width="230" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="635.0" y="171.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Admin do Hub</text>
-<text x="635.0" y="190.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Ver como · usuários · custos</text>
+<text x="635.0" y="171.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Admin do Hub</text>
+<text x="635.0" y="190.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Ver como · usuários · custos</text>
 <rect x="790" y="140" width="300" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="940.0" y="171.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Agentes de terminal</text>
-<text x="940.0" y="190.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Claude Code · OpenCode · Cursor</text>
-<rect x="180" y="250" width="1000" height="150" rx="22" fill="#fbeeea" stroke="#D4290F" stroke-width="1.6" stroke-dasharray="9 6"/>
-<text x="202" y="280" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="#D4290F" text-anchor="start">ENTRADA E IDENTIDADE</text>
+<text x="940.0" y="171.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Agentes de terminal</text>
+<text x="940.0" y="190.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Claude Code · OpenCode · Cursor</text>
+<rect x="180" y="250" width="1000" height="150" rx="22" fill="#FDECEC" stroke="#E50914" stroke-width="1.6" stroke-dasharray="9 6"/>
+<text x="202" y="280" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="13" font-weight="800" fill="#E50914" text-anchor="start">ENTRADA E IDENTIDADE</text>
 <rect x="220" y="290" width="200" height="80" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="320.0" y="326.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Cloudflare</text>
-<text x="320.0" y="345.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">DNS + proxy</text>
-<text x="320.0" y="361.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">1 CNAME por serviço</text>
+<text x="320.0" y="326.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Cloudflare</text>
+<text x="320.0" y="345.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">DNS + proxy</text>
+<text x="320.0" y="361.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">1 CNAME por serviço</text>
 <rect x="470" y="290" width="250" height="80" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="595.0" y="326.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Gateway de entrada</text>
-<text x="595.0" y="345.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">autenticação por sessão</text>
-<text x="595.0" y="361.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">identidade entregue ao Hub</text>
+<text x="595.0" y="326.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Gateway de entrada</text>
+<text x="595.0" y="345.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">autenticação por sessão</text>
+<text x="595.0" y="361.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">identidade entregue ao Hub</text>
 <rect x="770" y="290" width="200" height="80" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="870.0" y="326.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Serviço de login</text>
-<text x="870.0" y="345.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">login · cadastro · senha</text>
+<text x="870.0" y="326.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Serviço de login</text>
+<text x="870.0" y="345.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">login · cadastro · senha</text>
 <rect x="1000" y="290" width="150" height="80" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="1075.0" y="326.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">/mcp · /api/v1</text>
-<text x="1075.0" y="345.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">token pessoal</text>
+<text x="1075.0" y="326.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">/mcp · /api/v1</text>
+<text x="1075.0" y="345.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">token pessoal</text>
 <path d="M365 210 L330 290" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <path d="M635 210 L595 290" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <path d="M940 210 L1075 290" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <path d="M420 330 L470 330" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <path d="M720 330 L770 330" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <rect x="60" y="450" width="1130" height="520" rx="22" fill="#fff" stroke="#111" stroke-width="1.6" stroke-dasharray="9 6"/>
-<text x="82" y="480" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="#111" text-anchor="start">HUB · pia-dashboard (Node, porta 8080)</text>
-<rect x="90" y="495" width="300" height="100" rx="14" fill="#fff" stroke="#D4290F" stroke-width="1.6"/>
-<text x="240.0" y="541.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">1 · Identidade e carteira</text>
-<text x="240.0" y="560.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">identidade.js · acl-cliente.js</text>
-<text x="240.0" y="576.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">nega por padrão · falha = lista vazia</text>
-<rect x="430" y="495" width="360" height="100" rx="14" fill="#fff" stroke="#D4290F" stroke-width="1.6"/>
-<text x="610.0" y="541.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">2 · Contexto</text>
-<text x="610.0" y="560.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">dossiê do cliente (check-in × combinado × Ekyte)</text>
-<text x="610.0" y="576.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">acervo · memória por cliente · cache 10 min</text>
-<rect x="830" y="495" width="330" height="100" rx="14" fill="#fff" stroke="#D4290F" stroke-width="1.6"/>
-<text x="995.0" y="541.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">5 · Saída validada</text>
-<text x="995.0" y="560.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">rascunho → aprovação humana</text>
-<text x="995.0" y="576.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">patches só em campos permitidos</text>
+<text x="82" y="480" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="13" font-weight="800" fill="#111" text-anchor="start">HUB · pia-dashboard (Node, porta 8080)</text>
+<rect x="90" y="495" width="300" height="100" rx="14" fill="#fff" stroke="#E50914" stroke-width="1.6"/>
+<text x="240.0" y="541.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">1 · Identidade e carteira</text>
+<text x="240.0" y="560.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">identidade.js · acl-cliente.js</text>
+<text x="240.0" y="576.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">nega por padrão · falha = lista vazia</text>
+<rect x="430" y="495" width="360" height="100" rx="14" fill="#fff" stroke="#E50914" stroke-width="1.6"/>
+<text x="610.0" y="541.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">2 · Contexto</text>
+<text x="610.0" y="560.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">dossiê do cliente (check-in × combinado × Ekyte)</text>
+<text x="610.0" y="576.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">acervo · memória por cliente · cache 10 min</text>
+<rect x="830" y="495" width="330" height="100" rx="14" fill="#fff" stroke="#E50914" stroke-width="1.6"/>
+<text x="995.0" y="541.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">5 · Saída validada</text>
+<text x="995.0" y="560.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">rascunho → aprovação humana</text>
+<text x="995.0" y="576.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">patches só em campos permitidos</text>
 <rect x="90" y="640" width="330" height="110" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="255.0" y="691.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">3 · Agentes e fluxos</text>
-<text x="255.0" y="710.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Sentinela · Ata · Check-in ROPRE</text>
-<text x="255.0" y="726.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Estúdio em conversa · Tráfego · Sofia</text>
-<text x="255.0" y="742.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Ro Peritto · Sherlock Rank</text>
+<text x="255.0" y="691.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">3 · Agentes e fluxos</text>
+<text x="255.0" y="710.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Sentinela · Ata · Check-in ROPRE</text>
+<text x="255.0" y="726.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Estúdio em conversa · Tráfego · Sofia</text>
+<text x="255.0" y="742.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Ro Peritto · Sherlock Rank</text>
 <rect x="460" y="640" width="330" height="110" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="625.0" y="691.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">4 · Modelos (jev.js)</text>
-<text x="625.0" y="710.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">cadeia sem modelos free</text>
-<text x="625.0" y="726.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">20 req/min por usuário</text>
-<text x="625.0" y="742.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">JEV: roteador preferido</text>
+<text x="625.0" y="691.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">4 · Modelos (jev.js)</text>
+<text x="625.0" y="710.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">cadeia sem modelos free</text>
+<text x="625.0" y="726.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">20 req/min por usuário</text>
+<text x="625.0" y="742.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">JEV: roteador preferido</text>
 <rect x="830" y="640" width="330" height="110" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="995.0" y="691.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Livro de FCAs · Fila única</text>
-<text x="995.0" y="710.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">registro imutável · compartilhado</text>
-<text x="995.0" y="726.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">aprovações · atas · marcações</text>
+<text x="995.0" y="691.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Livro de FCAs · Fila única</text>
+<text x="995.0" y="710.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">registro imutável · compartilhado</text>
+<text x="995.0" y="726.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">aprovações · atas · marcações</text>
 <rect x="90" y="790" width="1070" height="80" rx="14" fill="#faf8f2" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="625.0" y="826.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Telas (www/ · PWA)</text>
-<text x="625.0" y="845.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Home em grade · Decisões · Minha Função · Atas · Agentes · Estúdio · Tráfego · Terminal</text>
-<text x="125" y="935" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="13" font-weight="600" fill="#D4290F" text-anchor="start">Regras: nada vai ao ar sem decisão humana · agente nunca cria/altera tarefa no Ekyte · Memória aprende com a decisão</text>
+<text x="625.0" y="826.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Telas (www/ · PWA)</text>
+<text x="625.0" y="845.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Home em grade · Decisões · Minha Função · Atas · Agentes · Estúdio · Tráfego · Terminal</text>
+<text x="125" y="935" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="13" font-weight="600" fill="#E50914" text-anchor="start">Regras: nada vai ao ar sem decisão humana · agente nunca cria/altera tarefa no Ekyte · Memória aprende com a decisão</text>
 <path d="M600 400 L600 450" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <path d="M1000 370 L1000 450" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <path d="M240 595 L240 640" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
@@ -73,79 +73,79 @@
 <path d="M420 570 L430 570" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <path d="M790 570 L830 570" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <rect x="1230" y="450" width="330" height="520" rx="22" fill="#f1efe7" stroke="#6b665c" stroke-width="1.6" stroke-dasharray="9 6"/>
-<text x="1252" y="480" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="#6b665c" text-anchor="start">OPENCODE WEB</text>
+<text x="1252" y="480" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="13" font-weight="800" fill="#6b665c" text-anchor="start">OPENCODE WEB</text>
 <rect x="1260" y="495" width="270" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="1395.0" y="526.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Sessão por pessoa</text>
-<text x="1395.0" y="545.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">1 ambiente OpenCode cada</text>
+<text x="1395.0" y="526.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Sessão por pessoa</text>
+<text x="1395.0" y="545.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">1 ambiente OpenCode cada</text>
 <rect x="1260" y="590" width="270" height="70" rx="14" fill="#f7e9e7" stroke="#cfc9bb" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="1395.0" y="621.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">ENTRYPOINT</text>
-<text x="1395.0" y="640.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">clona repositório de agentes</text>
-<text x="1395.0" y="656.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">skills · agentes · subagentes</text>
+<text x="1395.0" y="621.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">ENTRYPOINT</text>
+<text x="1395.0" y="640.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">clona repositório de agentes</text>
+<text x="1395.0" y="656.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">skills · agentes · subagentes</text>
 <rect x="1260" y="690" width="270" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="1395.0" y="721.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">GitHub</text>
-<text x="1395.0" y="740.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">repositório de agentes e skills</text>
-<text x="1395" y="800" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#6b665c" text-anchor="middle">Invoca agente manualmente</text>
+<text x="1395.0" y="721.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">GitHub</text>
+<text x="1395.0" y="740.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">repositório de agentes e skills</text>
+<text x="1395" y="800" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#6b665c" text-anchor="middle">Invoca agente manualmente</text>
 <path d="M1395 660 L1395 690" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <path d="M1395 565 L1395 590" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <path d="M1190 520 L1230 520" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <rect x="1230" y="150" width="330" height="260" rx="22" fill="#e9f4ef" stroke="#0E8420" stroke-width="1.6" stroke-dasharray="9 6"/>
-<text x="1252" y="180" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="#0E8420" text-anchor="start">GATEWAY DE MODELOS</text>
+<text x="1252" y="180" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="13" font-weight="800" fill="#0E8420" text-anchor="start">GATEWAY DE MODELOS</text>
 <rect x="1255" y="190" width="130" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="1320.0" y="221.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">LiteLLM</text>
-<text x="1320.0" y="240.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">gateway único</text>
+<text x="1320.0" y="221.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">LiteLLM</text>
+<text x="1320.0" y="240.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">gateway único</text>
 <rect x="1405" y="190" width="130" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="1470.0" y="221.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">JEV</text>
-<text x="1470.0" y="240.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">roteador</text>
+<text x="1470.0" y="221.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">JEV</text>
+<text x="1470.0" y="240.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">roteador</text>
 <rect x="1255" y="285" width="130" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="1320.0" y="316.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Chave/usuário</text>
-<text x="1320.0" y="335.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">limites · custo</text>
+<text x="1320.0" y="316.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Chave/usuário</text>
+<text x="1320.0" y="335.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">limites · custo</text>
 <rect x="1405" y="285" width="130" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="1470.0" y="316.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Modelos LLM</text>
-<text x="1470.0" y="335.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">DeepSeek · GPT</text>
+<text x="1470.0" y="316.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Modelos LLM</text>
+<text x="1470.0" y="335.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">DeepSeek · GPT</text>
 <path d="M1190 900 L1210 900 L1210 330 L1230 330" stroke="#0E8420" stroke-width="2" fill="none" marker-end="url(#m)"/>
-<text x="1100" y="893" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#6b665c" text-anchor="start">prompt do dossiê</text>
+<text x="1100" y="893" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="11.5" font-weight="600" fill="#6b665c" text-anchor="start">prompt do dossiê</text>
 <path d="M1395 450 L1395 410" stroke="#0E8420" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <rect x="60" y="1010" width="1500" height="330" rx="22" fill="#eef1f8" stroke="#2d4aa3" stroke-width="1.6" stroke-dasharray="9 6"/>
-<text x="82" y="1040" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="#2d4aa3" text-anchor="start">DADOS E CONTEXTO</text>
+<text x="82" y="1040" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="13" font-weight="800" fill="#2d4aa3" text-anchor="start">DADOS E CONTEXTO</text>
 <rect x="90" y="1055" width="300" height="115" rx="14" fill="#fff" stroke="#2d4aa3" stroke-width="1.6"/>
-<text x="240.0" y="1108.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Supabase PROD = Memória</text>
-<text x="240.0" y="1127.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">execução e memória</text>
-<text x="240.0" y="1143.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">rotinas e aprovações</text>
-<text x="240.0" y="1159.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">memória vetorial dos agentes</text>
+<text x="240.0" y="1108.5" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Supabase PROD = Memória</text>
+<text x="240.0" y="1127.5" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">execução e memória</text>
+<text x="240.0" y="1143.5" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">rotinas e aprovações</text>
+<text x="240.0" y="1159.5" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">memória vetorial dos agentes</text>
 <rect x="420" y="1055" width="300" height="115" rx="14" fill="#fff" stroke="#2d4aa3" stroke-width="1.6"/>
-<text x="570.0" y="1108.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Supabase DADOS</text>
-<text x="570.0" y="1127.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">operação</text>
-<text x="570.0" y="1143.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">catálogo de clientes e serviços</text>
-<text x="570.0" y="1159.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">check-ins · atas · auditoria</text>
+<text x="570.0" y="1108.5" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Supabase DADOS</text>
+<text x="570.0" y="1127.5" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">operação</text>
+<text x="570.0" y="1143.5" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">catálogo de clientes e serviços</text>
+<text x="570.0" y="1159.5" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">check-ins · atas · auditoria</text>
 <rect x="750" y="1055" width="260" height="115" rx="14" fill="#fff" stroke="#2d4aa3" stroke-width="1.6"/>
-<text x="880.0" y="1108.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Dados de Tráfego</text>
-<text x="880.0" y="1127.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Tráfego: clientes · metas</text>
-<text x="880.0" y="1143.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">orçamentos · contas de anúncio</text>
+<text x="880.0" y="1108.5" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Dados de Tráfego</text>
+<text x="880.0" y="1127.5" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Tráfego: clientes · metas</text>
+<text x="880.0" y="1143.5" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">orçamentos · contas de anúncio</text>
 <rect x="1040" y="1055" width="240" height="115" rx="14" fill="#fff" stroke="#2d4aa3" stroke-width="1.6"/>
-<text x="1160.0" y="1108.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Volumes do Hub</text>
-<text x="1160.0" y="1127.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">estado · </text>
-<text x="1160.0" y="1143.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">FCAs · workflows · tokens (hash)</text>
-<text x="1160.0" y="1159.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">acervo · digest</text>
+<text x="1160.0" y="1108.5" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Volumes do Hub</text>
+<text x="1160.0" y="1127.5" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">estado · </text>
+<text x="1160.0" y="1143.5" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">FCAs · workflows · tokens (hash)</text>
+<text x="1160.0" y="1159.5" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">acervo · digest</text>
 <rect x="1310" y="1055" width="220" height="115" rx="14" fill="#fff" stroke="#2d4aa3" stroke-width="1.6"/>
-<text x="1420.0" y="1108.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Ekyte (API)</text>
-<text x="1420.0" y="1127.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">tarefas · executado</text>
-<text x="1420.0" y="1143.5" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">workspaces · token por workspace</text>
+<text x="1420.0" y="1108.5" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Ekyte (API)</text>
+<text x="1420.0" y="1127.5" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">tarefas · executado</text>
+<text x="1420.0" y="1143.5" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">workspaces · token por workspace</text>
 <rect x="90" y="1200" width="300" height="100" rx="14" fill="#fff" stroke="#2d4aa3" stroke-width="1.6"/>
-<text x="240.0" y="1246.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Camada semântica · carteira</text>
-<text x="240.0" y="1265.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">clientes atribuídos ∪ serviços da pessoa</text>
-<text x="240.0" y="1281.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">escopo por pessoa (cache 3 min)</text>
+<text x="240.0" y="1246.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Camada semântica · carteira</text>
+<text x="240.0" y="1265.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">clientes atribuídos ∪ serviços da pessoa</text>
+<text x="240.0" y="1281.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">escopo por pessoa (cache 3 min)</text>
 <rect x="420" y="1200" width="330" height="100" rx="14" fill="#fff" stroke="#0E8420" stroke-width="1.6"/>
-<text x="585.0" y="1246.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Cofre de conexões</text>
-<text x="585.0" y="1265.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">1 por usuário · isolado</text>
-<text x="585.0" y="1281.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">secret gerado no painel de API de cada ferramenta</text>
+<text x="585.0" y="1246.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Cofre de conexões</text>
+<text x="585.0" y="1265.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">1 por usuário · isolado</text>
+<text x="585.0" y="1281.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">secret gerado no painel de API de cada ferramenta</text>
 <rect x="780" y="1200" width="470" height="100" rx="14" fill="#fff" stroke="#0E8420" stroke-width="1.6"/>
-<text x="1015.0" y="1246.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Conectores MCP (cliente de rede)</text>
-<text x="1015.0" y="1265.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Google Drive · Ekyte · Meta · Google Ads · GA4</text>
-<text x="1015.0" y="1281.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">HubSpot · Kommo · Shopify · Tray · outros</text>
+<text x="1015.0" y="1246.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Conectores MCP (cliente de rede)</text>
+<text x="1015.0" y="1265.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Google Drive · Ekyte · Meta · Google Ads · GA4</text>
+<text x="1015.0" y="1281.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">HubSpot · Kommo · Shopify · Tray · outros</text>
 <rect x="1280" y="1200" width="250" height="100" rx="14" fill="#fff7e6" stroke="#b86e00" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="1405.0" y="1246.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Subir campanhas</text>
-<text x="1405.0" y="1265.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">módulo em desenvolvimento</text>
-<text x="1405.0" y="1281.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">aprovação humana</text>
+<text x="1405.0" y="1246.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Subir campanhas</text>
+<text x="1405.0" y="1265.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">módulo em desenvolvimento</text>
+<text x="1405.0" y="1281.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">aprovação humana</text>
 <path d="M750 1250 L780 1250" stroke="#0E8420" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <path d="M1250 1250 L1280 1250" stroke="#b86e00" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <path d="M240 970 L240 1055" stroke="#2d4aa3" stroke-width="2" fill="none" marker-end="url(#m)"/>
@@ -153,58 +153,58 @@
 <path d="M1160 970 L1160 1055" stroke="#2d4aa3" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <path d="M1020 870 L1020 1010" stroke="#2d4aa3" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <rect x="60" y="1380" width="740" height="200" rx="22" fill="#fdf3e3" stroke="#b86e00" stroke-width="1.6" stroke-dasharray="9 6"/>
-<text x="82" y="1410" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="#b86e00" text-anchor="start">ROTINAS E AUTOMAÇÃO</text>
+<text x="82" y="1410" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="13" font-weight="800" fill="#b86e00" text-anchor="start">ROTINAS E AUTOMAÇÃO</text>
 <rect x="90" y="1425" width="200" height="100" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="190.0" y="1471.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Rotinas dos agentes</text>
-<text x="190.0" y="1490.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Sentinela · check-in</text>
-<text x="190.0" y="1506.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">workflows retomáveis</text>
+<text x="190.0" y="1471.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Rotinas dos agentes</text>
+<text x="190.0" y="1490.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Sentinela · check-in</text>
+<text x="190.0" y="1506.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">workflows retomáveis</text>
 <rect x="320" y="1425" width="200" height="100" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="420.0" y="1471.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">n8n</text>
-<text x="420.0" y="1490.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">aprovação → tarefa</text>
-<text x="420.0" y="1506.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">automações legadas</text>
+<text x="420.0" y="1471.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">n8n</text>
+<text x="420.0" y="1490.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">aprovação → tarefa</text>
+<text x="420.0" y="1506.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">automações legadas</text>
 <rect x="550" y="1425" width="220" height="100" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="660.0" y="1471.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Python cronjobs</text>
-<text x="660.0" y="1490.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">consultas agendadas</text>
-<text x="660.0" y="1506.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">no banco</text>
+<text x="660.0" y="1471.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Python cronjobs</text>
+<text x="660.0" y="1490.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">consultas agendadas</text>
+<text x="660.0" y="1506.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">no banco</text>
 <path d="M290 1475 L320 1475" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <path d="M520 1475 L550 1475" stroke="#7a746a" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <path d="M270 1340 L270 1425" stroke="#b86e00" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <rect x="840" y="1380" width="720" height="200" rx="22" fill="#f3eaf6" stroke="#7b2d8e" stroke-width="1.6" stroke-dasharray="9 6"/>
-<text x="862" y="1410" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="#7b2d8e" text-anchor="start">SAÍDAS</text>
+<text x="862" y="1410" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="13" font-weight="800" fill="#7b2d8e" text-anchor="start">SAÍDAS</text>
 <rect x="870" y="1425" width="180" height="100" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="960.0" y="1471.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Entregas</text>
-<text x="960.0" y="1490.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">portal do Hub</text>
-<text x="960.0" y="1506.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">download</text>
+<text x="960.0" y="1471.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Entregas</text>
+<text x="960.0" y="1490.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">portal do Hub</text>
+<text x="960.0" y="1506.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">download</text>
 <rect x="1070" y="1425" width="200" height="100" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="1170.0" y="1471.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Peretto Pages</text>
-<text x="1170.0" y="1490.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">páginas publicadas</text>
-<text x="1170.0" y="1506.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle"></text>
+<text x="1170.0" y="1471.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Peretto Pages</text>
+<text x="1170.0" y="1490.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">páginas publicadas</text>
+<text x="1170.0" y="1506.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle"></text>
 <rect x="1290" y="1425" width="240" height="100" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="1410.0" y="1471.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Drive · MCP · Chat</text>
-<text x="1410.0" y="1490.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">envio por MCP</text>
-<text x="1410.0" y="1506.0" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Google Chat (digest)</text>
-<text x="1200" y="1560" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#7b2d8e" text-anchor="middle">DOC · PDF · PPTX · HTML · CSV · JSON</text>
+<text x="1410.0" y="1471.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Drive · MCP · Chat</text>
+<text x="1410.0" y="1490.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">envio por MCP</text>
+<text x="1410.0" y="1506.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">Google Chat (digest)</text>
+<text x="1200" y="1560" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#7b2d8e" text-anchor="middle">DOC · PDF · PPTX · HTML · CSV · JSON</text>
 <path d="M1020 1340 L1020 1380" stroke="#7b2d8e" stroke-width="2" fill="none" marker-end="url(#m)"/>
 <rect x="60" y="1620" width="1500" height="230" rx="22" fill="#111"/>
-<text x="90" y="1662" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="14" font-weight="800" fill="#fff" text-anchor="start">GOVERNANÇA QUE ATRAVESSA TUDO</text>
+<text x="90" y="1662" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="14" font-weight="800" fill="#fff" text-anchor="start">GOVERNANÇA QUE ATRAVESSA TUDO</text>
 <rect x="90" y="1685" width="270" height="130" rx="14" fill="#1f1d1d" stroke="#3a3636"/>
-<text x="225" y="1725" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">Identidade</text>
-<text x="225" y="1755" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">identidade obrigatória</text>
-<text x="225" y="1775" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">tokens só com hash</text>
+<text x="225" y="1725" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">Identidade</text>
+<text x="225" y="1755" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">identidade obrigatória</text>
+<text x="225" y="1775" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">tokens só com hash</text>
 <rect x="385" y="1685" width="270" height="130" rx="14" fill="#1f1d1d" stroke="#3a3636"/>
-<text x="520" y="1725" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">Carteira</text>
-<text x="520" y="1755" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">só clientes atribuídos</text>
-<text x="520" y="1775" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">falha = vazio, nunca todos</text>
+<text x="520" y="1725" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">Carteira</text>
+<text x="520" y="1755" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">só clientes atribuídos</text>
+<text x="520" y="1775" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">falha = vazio, nunca todos</text>
 <rect x="680" y="1685" width="270" height="130" rx="14" fill="#1f1d1d" stroke="#3a3636"/>
-<text x="815" y="1725" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">Humano no loop</text>
-<text x="815" y="1755" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">IA propõe · pessoa decide</text>
-<text x="815" y="1775" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">aprovação vira regra</text>
+<text x="815" y="1725" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">Humano no loop</text>
+<text x="815" y="1755" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">IA propõe · pessoa decide</text>
+<text x="815" y="1775" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">aprovação vira regra</text>
 <rect x="975" y="1685" width="270" height="130" rx="14" fill="#1f1d1d" stroke="#3a3636"/>
-<text x="1110" y="1725" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">Auditoria</text>
-<text x="1110" y="1755" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">hub_auditoria · logs</text>
-<text x="1110" y="1775" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">"via agente" marcado</text>
+<text x="1110" y="1725" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">Auditoria</text>
+<text x="1110" y="1755" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">hub_auditoria · logs</text>
+<text x="1110" y="1775" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">"via agente" marcado</text>
 <rect x="1270" y="1685" width="270" height="130" rx="14" fill="#1f1d1d" stroke="#3a3636"/>
-<text x="1405" y="1725" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">Sem modelo free</text>
-<text x="1405" y="1755" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">cadeia paga no gateway</text>
-<text x="1405" y="1775" font-family="'Plus Jakarta Sans',Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">limite por usuário</text>
+<text x="1405" y="1725" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">Sem modelo free</text>
+<text x="1405" y="1755" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">cadeia paga no gateway</text>
+<text x="1405" y="1775" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#c9c3b8" text-anchor="middle">limite por usuário</text>
 </svg>
