@@ -121,7 +121,7 @@ flowchart LR
 
 ### 3.2 Nível 2 — Contêineres
 
-O núcleo continua sendo um ambiente OpenCode por pessoa, que clona o repositório de agentes e skills; sobre ele há uma camada de produto (o Hub) entre a pessoa e os agentes.
+Hoje o núcleo é um serviço OpenCode compartilhado, que clona o repositório de agentes e skills e puxa o modelo do gateway; o Hub usa esse serviço para rodar os agentes de todas as pessoas, cada uma com a sua identidade e a sua carteira. Ambientes individuais por pessoa estão configurados, mas desligados.
 
 ```mermaid
 flowchart TB
@@ -129,7 +129,7 @@ flowchart TB
   CF --> GW[Gateway de entrada<br/>autenticação por sessão]
   GW --> AUTH[Serviço de login<br/>cadastro e senha]
   GW --> PIA[Hub PIA<br/>API + telas]
-  GW --> OC[OpenCode Web<br/>1 ambiente por pessoa]
+  GW --> OC[OpenCode<br/>serviço compartilhado]
   PIA --> LLM[Gateway de modelos]
   OC --> LLM
   PIA --> PROD[(Banco PROD<br/>execução e memória)]
@@ -148,7 +148,7 @@ flowchart TB
 | **Gateway** | Autentica a sessão e entrega a identidade ao Hub; rotas de integração validam token próprio |
 | **Serviço de login** | Login, cadastro com aprovação e redefinição de senha |
 | **Hub (PIA)** | Todas as telas, as rotas de API, os agentes e os fluxos |
-| **Ambiente OpenCode (por pessoa)** | Sessões de agente para quem trabalha no terminal ou no navegador; clona o repositório de agentes e skills na entrada |
+| **Serviço OpenCode (compartilhado)** | Executa os agentes e skills para o Hub, com o modelo vindo do gateway; clona o repositório de agentes e skills na entrada. Ambientes individuais por pessoa existem na configuração, desligados |
 | **Gateway de modelos** | Chave por usuário, cadeia de modelos, limites e custo |
 | **Automação (n8n e cronjobs)** | Rotinas legadas e consultas agendadas |
 | **Auditoria de AI Search** | Gera relatório em PDF para o agente de SEO |

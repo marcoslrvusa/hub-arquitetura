@@ -206,8 +206,8 @@ body.flow .pn.on~.x{display:none}
 <rect x="1230" y="450" width="330" height="520" rx="22" fill="#f1efe7" stroke="#6b665c" stroke-width="1.6" stroke-dasharray="9 6"/>
 <text x="1252" y="480" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="13" font-weight="800" fill="#6b665c" text-anchor="start">OPENCODE WEB</text>
 <rect x="1260" y="495" width="270" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="1395.0" y="526.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Sessão por pessoa</text>
-<text x="1395.0" y="545.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">1 ambiente OpenCode cada</text>
+<text x="1395.0" y="526.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">OpenCode compartilhado</text>
+<text x="1395.0" y="545.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">1 serviço · modelo via gateway</text>
 <rect x="1260" y="590" width="270" height="70" rx="14" fill="#f7e9e7" stroke="#cfc9bb" stroke-width="1.6" stroke-dasharray="7 5"/>
 <text x="1395.0" y="621.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">ENTRYPOINT</text>
 <text x="1395.0" y="640.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">clona repositório de agentes</text>
@@ -459,7 +459,7 @@ flowchart LR
 
 ### 3.2 Nível 2 — Contêineres
 
-O núcleo continua sendo um ambiente OpenCode por pessoa, que clona o repositório de agentes e skills; sobre ele há uma camada de produto (o Hub) entre a pessoa e os agentes.
+Hoje o núcleo é um serviço OpenCode compartilhado, que clona o repositório de agentes e skills e puxa o modelo do gateway; o Hub usa esse serviço para rodar os agentes de todas as pessoas, cada uma com a sua identidade e a sua carteira. Ambientes individuais por pessoa estão configurados, mas desligados.
 
 ```mermaid
 flowchart TB
@@ -467,7 +467,7 @@ flowchart TB
   CF --> GW[Gateway de entrada<br/>autenticação por sessão]
   GW --> AUTH[Serviço de login<br/>cadastro e senha]
   GW --> PIA[Hub PIA<br/>API + telas]
-  GW --> OC[OpenCode Web<br/>1 ambiente por pessoa]
+  GW --> OC[OpenCode<br/>serviço compartilhado]
   PIA --> LLM[Gateway de modelos]
   OC --> LLM
   PIA --> PROD[(Banco PROD<br/>execução e memória)]
@@ -486,7 +486,7 @@ flowchart TB
 | **Gateway** | Autentica a sessão e entrega a identidade ao Hub; rotas de integração validam token próprio |
 | **Serviço de login** | Login, cadastro com aprovação e redefinição de senha |
 | **Hub (PIA)** | Todas as telas, as rotas de API, os agentes e os fluxos |
-| **Ambiente OpenCode (por pessoa)** | Sessões de agente para quem trabalha no terminal ou no navegador; clona o repositório de agentes e skills na entrada |
+| **Serviço OpenCode (compartilhado)** | Executa os agentes e skills para o Hub, com o modelo vindo do gateway; clona o repositório de agentes e skills na entrada. Ambientes individuais por pessoa existem na configuração, desligados |
 | **Gateway de modelos** | Chave por usuário, cadeia de modelos, limites e custo |
 | **Automação (n8n e cronjobs)** | Rotinas legadas e consultas agendadas |
 | **Auditoria de AI Search** | Gera relatório em PDF para o agente de SEO |

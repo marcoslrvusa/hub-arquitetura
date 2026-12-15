@@ -75,8 +75,8 @@
 <rect x="1230" y="450" width="330" height="520" rx="22" fill="#f1efe7" stroke="#6b665c" stroke-width="1.6" stroke-dasharray="9 6"/>
 <text x="1252" y="480" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="13" font-weight="800" fill="#6b665c" text-anchor="start">OPENCODE WEB</text>
 <rect x="1260" y="495" width="270" height="70" rx="14" fill="#fff" stroke="#cfc9bb" stroke-width="1.6"/>
-<text x="1395.0" y="526.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">Sessão por pessoa</text>
-<text x="1395.0" y="545.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">1 ambiente OpenCode cada</text>
+<text x="1395.0" y="526.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">OpenCode compartilhado</text>
+<text x="1395.0" y="545.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">1 serviço · modelo via gateway</text>
 <rect x="1260" y="590" width="270" height="70" rx="14" fill="#f7e9e7" stroke="#cfc9bb" stroke-width="1.6" stroke-dasharray="7 5"/>
 <text x="1395.0" y="621.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="15" font-weight="700" fill="#111" text-anchor="middle">ENTRYPOINT</text>
 <text x="1395.0" y="640.0" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="12" font-weight="500" fill="#6b665c" text-anchor="middle">clona repositório de agentes</text>
