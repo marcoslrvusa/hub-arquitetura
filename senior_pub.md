@@ -32,11 +32,11 @@ O Hub é a camada que junta os dados da operação, entrega o contexto certo à 
 | Segunda pessoa treinada para operar e dar suporte | Se uma pessoa sai, o Hub continua | **Em andamento** |
 | Repositório sob a organização, com mais de um administrador | O repositório é o ativo; hoje o remoto está na conta do mantenedor | **Ação:** criar cópia/transferir para a organização |
 | Backup dos bancos com restauração testada | Backup sem teste de restauração não é backup | **Ação:** agendar e testar (RPO e RTO) |
-| Acessos de administração (servidor, bancos, DNS, gateway) com pelo menos duas pessoas | Se uma pessoa perde acesso, o Hub não pode parar | **Validar com a Tecnologia** |
+| Acessos de administração (servidor, bancos, DNS, gateway) com pelo menos duas pessoas | Se uma pessoa perde acesso, o Hub não pode parar | **Governança do time tech** |
 | Secrets em cofre, com rotação | Credencial de terceiros é risco de segurança | **Ação:** definir rotação (D3) |
-| Domínios e DNS na conta da empresa | Quem controla o endereço controla o acesso | **Validar com a Tecnologia** |
+| Domínios e DNS na conta da empresa | Quem controla o endereço controla o acesso | **Governança do time tech** |
 
-> Leitura rápida: **Ok** é o que já existe e dá para demonstrar. **Ação** é trabalho com dono e prazo a definir. **Validar** é o que provavelmente já está certo, mas ninguém confirmou por escrito.
+> Leitura rápida: **Ok** é o que já existe e dá para demonstrar. **Ação** é trabalho com dono e prazo a definir. **Governança do time tech** é o que o time de tecnologia mantém e comprova por escrito.
 
 ---
 
