@@ -739,8 +739,8 @@ order by d.start_time desc limit 20;</code></pre>
 <div class="nota cuidado"><p><code>hub_retencao</code> <strong>apaga de verdade</strong>. Só <code>ops.evento_sessao</code> está com prazo ativo, de 6 meses. Os outros prazos existem na tabela <code>app.retencao</code>, desligados. Ver <a href="#d11">D11</a>.</p></div>
 <h3>Convenções</h3>
 <ul>
-<li>Toda tabela tem <code>criado_em</code>, <code>atualizado_em</code> e <code>versao</code>, mantidos por gatilho.</li>
-<li>Toda tabela e coluna tem comentário no banco. O dicionário completo está na aba Estrutura de dados da <a href="../#dados">arquitetura anterior</a>.</li>
+<li><code>criado_em</code> existe em 68 das 89 tabelas, <code>atualizado_em</code> em 42 e <code>versao</code> (trava de concorrência) em 7: cliente, contrato, pessoa, squad, aprovação, fila e rotina.</li>
+<li>Toda tabela tem comentário no banco; nas colunas, a cobertura é parcial. O dicionário completo, gerado das migrações, está no repositório em <code>db/DICIONARIO.md</code>.</li>
 <li>Gatilho de auditoria em pessoa, cliente, contrato, atribuição, configuração, aprovação e rotina. Como o Hub usa a chave de serviço, o gatilho registra o serviço, não a pessoa. Quem fez o quê está em <code>hub_auditoria</code>.</li>
 </ul>
 </section>

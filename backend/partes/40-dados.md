@@ -67,8 +67,8 @@ order by d.start_time desc limit 20;
 ```
 @cuidado `hub_retencao` **apaga de verdade**. Só `ops.evento_sessao` está com prazo ativo, de 6 meses. Os outros prazos existem na tabela `app.retencao`, desligados. Ver [D11](#d11).
 ### Convenções
-- Toda tabela tem `criado_em`, `atualizado_em` e `versao`, mantidos por gatilho.
-- Toda tabela e coluna tem comentário no banco. O dicionário completo está na aba Estrutura de dados da [arquitetura anterior](../#dados).
+- `criado_em` existe em 68 das 89 tabelas, `atualizado_em` em 42 e `versao` (trava de concorrência) em 7: cliente, contrato, pessoa, squad, aprovação, fila e rotina.
+- Toda tabela tem comentário no banco; nas colunas, a cobertura é parcial. O dicionário completo, gerado das migrações, está no repositório em `db/DICIONARIO.md`.
 - Gatilho de auditoria em pessoa, cliente, contrato, atribuição, configuração, aprovação e rotina. Como o Hub usa a chave de serviço, o gatilho registra o serviço, não a pessoa. Quem fez o quê está em `hub_auditoria`.
 
 @sec metricas | Métricas | - | Métricas: o que vem pronto e o que é calculado na hora | O ponto de maior ganho para o Hub, e é seu.
