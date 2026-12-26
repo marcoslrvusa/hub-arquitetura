@@ -74,7 +74,7 @@ O corpo do erro é sempre `{ "error": "frase em português" }`. O front não rep
 Front | Casca, Início, Chat, Projetos, Rotinas, Decisões, Entregas, Estúdio, GT Commander, Ajustes. Escolha da função do agente na caixa de texto, visor de peças, aba de artes e vídeos em Entregas | Painel de arquivos do cliente, criar rotina com horário, tela de conexões de IA
 Conversa | Motor com ferramentas, web, documentos, aprovação, conectores. Especialista que responde na conversa, métodos carregados sob demanda, régua de qualidade, leitura de mídia por cliente, criação de artes e vídeos | Conversa do time, conversa retomada depois de recarregar a página
 Agentes | Fluxos de check-in, busca, estratégia, tráfego, copy e design. Três agentes novos (vídeo, dados e conversão, vendas), 35 métodos | Ferramentas filtradas por agente
-API e MCP | 16 ferramentas do MCP e a API `/api/v1`. `hub_metodos` e `hub_midia_cliente` no MCP | Métodos e mídia na API REST
+API e MCP | 18 ferramentas no MCP, com `hub_metodos` e `hub_midia_cliente`, e a API `/api/v1` | Métodos e mídia na API REST
 Dados | Schemas novos, views de compatibilidade, leitura mista | Escritores externos gravando no MEMORIA, métricas calculadas no banco
 Mídia | Painel com dado de anúncio que já existe no DADOS. Regra única de conversão (`modules/midia.js`) em conversa, check-in e entregas | Coletor oficial de Meta e Google, WhatsApp como conversão no painel
 Peças | Estúdio com exportação. Estúdio que decide quem faz (mesa, vídeo, peça, texto), fotos vindas do site do cliente, Oficina com artes e vídeo com voz | Geração de imagem por IA: não há modelo de imagem ligado
