@@ -6,7 +6,7 @@
 1 | Corrigir ou desligar as duas rotinas do servidor ([Rotinas](#rotinas)) | nada | Falham todos os dias
 2 | Chaves separadas, teto e identificação da pessoa ([Pote](#pote), passos 3 a 5) | etapa 1 | Dá medição e controle
 2 | [B1](#b1) | nada | Destrava as telas
-2 | [M1](#m1) | publicar o módulo de mídia | O número passa a bater em todas as telas
+2 | [M1](#m1) | nada | O número passa a bater em todas as telas
 2 | Pedidos de acesso na Meta e no Google | conta administradora | Leva tempo de calendário
 3 | [D1](#d1) e [B2](#b2) | D1 | Trabalho em equipe no projeto
 3 | [D3](#d3), primeira tabela de métricas | nada | Velocidade e um número só

@@ -86,7 +86,7 @@ Painel do squad: NPS, CSAT, ROI, saída, metas, semáforo | `obterPainelSquad`, 
 ROI mensal, com retirada de duplicata por cliente | rota `/api/roi-mensal` | 5 minutos
 Painel de tráfego: série, totais, campanhas, período anterior | rotas `/api/gt/*` | não encontrada
 Fila de aprovação: contagens | rotas de aprovação | 5 minutos
-Mídia do cliente para a IA | `modules/midia.js` {lo} | 10 minutos
+Mídia do cliente para a IA | `modules/midia.js` {ar} | 10 minutos
 Risco do cliente | revisão da carteira, no servidor | {co}
 Estatísticas de uso | rota `/api/estatisticas`. Os tokens são **estimados** por tamanho de texto | sim
 ### Quatro armadilhas dos dados de mídia

@@ -15,7 +15,6 @@
 <h3>O que cada etiqueta quer dizer</h3>
 <div class="tab"><table><thead><tr><th>Etiqueta</th><th>Significado</th></tr></thead><tbody>
 <tr><td data-c="Etiqueta"><span class="e ar">No ar</span></td><td data-c="Significado">Está em produção e foi conferido no código ou no servidor.</td></tr>
-<tr><td data-c="Etiqueta"><span class="e lo">Pronto, não publicado</span></td><td data-c="Significado">O código existe e funciona em ambiente local. Ainda não foi para o servidor.</td></tr>
 <tr><td data-c="Etiqueta"><span class="e pa">Em parte</span></td><td data-c="Significado">Uma parte existe. O texto diz qual.</td></tr>
 <tr><td data-c="Etiqueta"><span class="e fa">Falta</span></td><td data-c="Significado">Não existe. O que está escrito é o pedido, com rota e critério de pronto.</td></tr>
 <tr><td data-c="Etiqueta"><span class="e ex">Conferir</span></td><td data-c="Significado">Só se confirma no banco, no n8n ou com quem opera. O texto diz como conferir.</td></tr>
@@ -37,10 +36,10 @@
 <tr data-e="pronto"><td data-c="Assunto">Conversa com IA</td><td data-c="Estado"><span class="e ar">No ar</span></td><td data-c="O que é">Motor próprio dentro do Hub, com ferramentas, aprovação e resposta ao vivo.</td><td data-c="Onde ler"><a href="#motor">Uma pergunta por dentro</a></td></tr>
 <tr data-e="pronto"><td data-c="Assunto">Fluxos em segundo plano</td><td data-c="Estado"><span class="e ar">No ar</span></td><td data-c="O que é">Trabalhos longos com pausa para revisão humana.</td><td data-c="Onde ler"><a href="#fluxos">Agentes e fluxos</a></td></tr>
 <tr data-e="pronto"><td data-c="Assunto">API e MCP para agentes de fora</td><td data-c="Estado"><span class="e ar">No ar</span></td><td data-c="O que é">Token pessoal, com a permissão de quem é dono do token.</td><td data-c="Onde ler"><a href="#mcp">API e MCP</a></td></tr>
-<tr data-e="pronto"><td data-c="Assunto">35 métodos (skills) dos agentes</td><td data-c="Estado"><span class="e lo">Pronto, não publicado</span></td><td data-c="O que é">Um arquivo por método, usado na conversa, no fluxo e no MCP.</td><td data-c="Onde ler"><a href="#skills">Skills no servidor</a></td></tr>
-<tr data-e="pronto"><td data-c="Assunto">Agentes que respondem na conversa</td><td data-c="Estado"><span class="e lo">Pronto, não publicado</span></td><td data-c="O que é">Cada especialista com jeito próprio de pensar. Trabalho em segundo plano só quando a pessoa escolhe.</td><td data-c="Onde ler"><a href="#fluxos">Agentes e fluxos</a></td></tr>
-<tr data-e="pronto"><td data-c="Assunto">Estúdio que decide quem faz</td><td data-c="Estado"><span class="e lo">Pronto, não publicado</span></td><td data-c="O que é">Arte na mesa, vídeo, peça pronta e texto no mesmo pedido, com fotos reais do cliente. Lê o manual de marca em PDF.</td><td data-c="Onde ler"><a href="#estudio">Estúdio</a></td></tr>
-<tr data-e="pronto"><td data-c="Assunto">Oficina de artes e vídeos</td><td data-c="Estado"><span class="e lo">Pronto, não publicado</span></td><td data-c="O que é">Serviço à parte que transforma JSON em PNG e MP4.</td><td data-c="Onde ler"><a href="#oficina">Oficina</a></td></tr>
+<tr data-e="pronto"><td data-c="Assunto">35 métodos (skills) dos agentes</td><td data-c="Estado"><span class="e ar">No ar</span></td><td data-c="O que é">Um arquivo por método, usado na conversa, no fluxo e no MCP.</td><td data-c="Onde ler"><a href="#skills">Skills no servidor</a></td></tr>
+<tr data-e="pronto"><td data-c="Assunto">Agentes que respondem na conversa</td><td data-c="Estado"><span class="e ar">No ar</span></td><td data-c="O que é">Cada especialista com jeito próprio de pensar. Trabalho em segundo plano só quando a pessoa escolhe.</td><td data-c="Onde ler"><a href="#fluxos">Agentes e fluxos</a></td></tr>
+<tr data-e="pronto"><td data-c="Assunto">Estúdio que decide quem faz</td><td data-c="Estado"><span class="e ar">No ar</span></td><td data-c="O que é">Arte na mesa, vídeo, peça pronta e texto no mesmo pedido, com fotos reais do cliente. Lê o manual de marca em PDF.</td><td data-c="Onde ler"><a href="#estudio">Estúdio</a></td></tr>
+<tr data-e="pronto"><td data-c="Assunto">Oficina de artes e vídeos</td><td data-c="Estado"><span class="e ar">No ar</span></td><td data-c="O que é">Serviço à parte que transforma JSON em PNG e MP4.</td><td data-c="Onde ler"><a href="#oficina">Oficina</a></td></tr>
 <tr data-e="corrigir"><td data-c="Assunto">Modelos de IA no gateway</td><td data-c="Estado"><span class="e ar">No ar</span></td><td data-c="O que é">De seis nomes usados no código, só dois respondem com a chave do Hub.</td><td data-c="Onde ler"><a href="#modelos">Modelos e gateway</a></td></tr>
 <tr data-e="corrigir"><td data-c="Assunto">Duas rotinas agendadas no servidor</td><td data-c="Estado"><span class="e ar">No ar</span></td><td data-c="O que é">Rodam e falham todos os dias, por endereço e variável antigos.</td><td data-c="Onde ler"><a href="#rotinas">Rotinas</a></td></tr>
 <tr data-e="corrigir"><td data-c="Assunto">Pequenos desencontros entre tela e servidor</td><td data-c="Estado"><span class="e pa">Em parte</span></td><td data-c="O que é">Ajustes curtos, com arquivo e campo.</td><td data-c="Onde ler"><a href="#ajustes">Correções pequenas</a></td></tr>
@@ -141,9 +140,9 @@
 <tr><td data-c="Serviço">Qdrant</td><td data-c="Papel para o Hub">Banco vetorial. Uso pelo Hub novo não encontrado no código.</td><td data-c="Estado"><span class="e ex">Conferir</span></td></tr>
 <tr><td data-c="Serviço">Contêiner de sincronização em Python</td><td data-c="Papel para o Hub">Fica parado esperando comando manual.</td><td data-c="Estado"><span class="e ar">No ar</span></td></tr>
 <tr><td data-c="Serviço">Hub anterior</td><td data-c="Papel para o Hub">Parado, de reserva. Não ligue junto com o novo: as rotinas rodariam em dobro.</td><td data-c="Estado"><span class="e ar">No ar</span></td></tr>
-<tr><td data-c="Serviço">Oficina</td><td data-c="Papel para o Hub">Artes e vídeos.</td><td data-c="Estado"><span class="e lo">Pronto, não publicado</span></td></tr>
+<tr><td data-c="Serviço">Oficina</td><td data-c="Papel para o Hub">Artes e vídeos.</td><td data-c="Estado"><span class="e ar">No ar</span></td></tr>
 </tbody></table></div>
-<div class="nota"><p><strong>Capacidade:</strong> 2 processadores, cerca de 7,8 GB de memória com 4 GB livres, disco de 96 GB com 58 GB livres. Em repouso o Hub usa perto de 70 MB. O peso vem do Docker de terceiros e, quando a Oficina subir, do vídeo.</p></div>
+<div class="nota"><p><strong>Capacidade:</strong> 2 processadores, cerca de 7,8 GB de memória com 4 GB livres, disco de 96 GB com 58 GB livres. Em repouso o Hub usa perto de 70 MB. O peso vem do Docker de terceiros e da Oficina, quando monta vídeo.</p></div>
 </section>
 <section id="front" data-nome="Front novo"><h2>O front novo, tela por tela</h2><p class="sub">O que cada tela mostra e quais rotas ela chama. É o contrato vivo.</p>
 <p>O front é uma pasta de arquivos: <code>www/app</code>. Não há compilação, pacote nem chave de versão. O servidor entrega JavaScript e CSS com <code>no-cache</code> e ETag por conteúdo, então arquivo novo vale no próximo carregamento. O endereço é <code>#/tela/parte</code>.</p>
@@ -196,17 +195,17 @@
 </tbody></table></div>
 <p>O corpo do erro é sempre <code>{ "error": "frase em português" }</code>. O front não repete sozinho e não lê <code>Retry-After</code>. Só o Estúdio tenta salvar de novo, até 8 vezes.</p>
 </section>
-<section id="estado" data-nome="No ar, pronto e falta"><h2>O que está no ar, o que está pronto e o que falta</h2><p class="sub">Três colunas para ninguém supor errado.</p>
-<div class="tab"><table><thead><tr><th>Área</th><th><span class="e ar">No ar</span></th><th><span class="e lo">Pronto, não publicado</span></th><th><span class="e fa">Falta</span></th></tr></thead><tbody>
-<tr><td data-c="Área">Front</td><td data-c="">Casca, Início, Chat, Projetos, Rotinas, Decisões, Entregas, Estúdio, GT Commander, Ajustes</td><td data-c="">Escolha da função do agente na caixa de texto, visor de peças, aba de artes e vídeos em Entregas</td><td data-c="">Painel de arquivos do cliente, criar rotina com horário, tela de conexões de IA</td></tr>
-<tr><td data-c="Área">Conversa</td><td data-c="">Motor com ferramentas, web, documentos, aprovação, conectores</td><td data-c="">Especialista que responde na conversa, métodos carregados sob demanda, régua de qualidade, leitura de mídia por cliente, criação de artes e vídeos</td><td data-c="">Conversa do time, conversa retomada depois de recarregar a página</td></tr>
-<tr><td data-c="Área">Agentes</td><td data-c="">Fluxos de check-in, busca, estratégia, tráfego, copy e design</td><td data-c="">Três agentes novos (vídeo, dados e conversão, vendas), 35 métodos</td><td data-c="">Ferramentas filtradas por agente</td></tr>
-<tr><td data-c="Área">API e MCP</td><td data-c="">16 ferramentas do MCP e a API <code>/api/v1</code></td><td data-c=""><code>hub_metodos</code> e <code>hub_midia_cliente</code> no MCP</td><td data-c="">Métodos e mídia na API REST</td></tr>
-<tr><td data-c="Área">Dados</td><td data-c="">Schemas novos, views de compatibilidade, leitura mista</td><td data-c="">Nada pendente de publicação</td><td data-c="">Escritores externos gravando no MEMORIA, métricas calculadas no banco</td></tr>
-<tr><td data-c="Área">Mídia</td><td data-c="">Painel com dado de anúncio que já existe no DADOS</td><td data-c="">Regra única de conversão (<code>modules/midia.js</code>) em conversa, check-in e entregas</td><td data-c="">Coletor oficial de Meta e Google, WhatsApp como conversão no painel</td></tr>
-<tr><td data-c="Área">Peças</td><td data-c="">Estúdio com exportação</td><td data-c="">Estúdio que decide quem faz (mesa, vídeo, peça, texto), fotos vindas do site do cliente, Oficina com artes e vídeo com voz</td><td data-c="">Geração de imagem por IA: não há modelo de imagem ligado</td></tr>
+<section id="estado" data-nome="No ar e falta"><h2>O que está no ar e o que falta</h2><p class="sub">Duas colunas para ninguém supor errado.</p>
+<div class="tab"><table><thead><tr><th>Área</th><th><span class="e ar">No ar</span></th><th><span class="e fa">Falta</span></th></tr></thead><tbody>
+<tr><td data-c="Área">Front</td><td data-c="">Casca, Início, Chat, Projetos, Rotinas, Decisões, Entregas, Estúdio, GT Commander, Ajustes. Escolha da função do agente na caixa de texto, visor de peças, aba de artes e vídeos em Entregas</td><td data-c="">Painel de arquivos do cliente, criar rotina com horário, tela de conexões de IA</td></tr>
+<tr><td data-c="Área">Conversa</td><td data-c="">Motor com ferramentas, web, documentos, aprovação, conectores. Especialista que responde na conversa, métodos carregados sob demanda, régua de qualidade, leitura de mídia por cliente, criação de artes e vídeos</td><td data-c="">Conversa do time, conversa retomada depois de recarregar a página</td></tr>
+<tr><td data-c="Área">Agentes</td><td data-c="">Fluxos de check-in, busca, estratégia, tráfego, copy e design. Três agentes novos (vídeo, dados e conversão, vendas), 35 métodos</td><td data-c="">Ferramentas filtradas por agente</td></tr>
+<tr><td data-c="Área">API e MCP</td><td data-c="">16 ferramentas do MCP e a API <code>/api/v1</code>. <code>hub_metodos</code> e <code>hub_midia_cliente</code> no MCP</td><td data-c="">Métodos e mídia na API REST</td></tr>
+<tr><td data-c="Área">Dados</td><td data-c="">Schemas novos, views de compatibilidade, leitura mista</td><td data-c="">Escritores externos gravando no MEMORIA, métricas calculadas no banco</td></tr>
+<tr><td data-c="Área">Mídia</td><td data-c="">Painel com dado de anúncio que já existe no DADOS. Regra única de conversão (<code>modules/midia.js</code>) em conversa, check-in e entregas</td><td data-c="">Coletor oficial de Meta e Google, WhatsApp como conversão no painel</td></tr>
+<tr><td data-c="Área">Peças</td><td data-c="">Estúdio com exportação. Estúdio que decide quem faz (mesa, vídeo, peça, texto), fotos vindas do site do cliente, Oficina com artes e vídeo com voz</td><td data-c="">Geração de imagem por IA: não há modelo de imagem ligado</td></tr>
 </tbody></table></div>
-<div class="nota cuidado"><p>O que está em <span class="e lo">Pronto, não publicado</span> ainda não está todo no Git. Os arquivos <code>modules/habilidades.js</code>, <code>perfis.js</code>, <code>midia.js</code>, <code>oficina.js</code>, <code>fotos-cliente.js</code>, <code>pagina.js</code>, <code>qualidade.js</code>, a pasta <code>modules/skills</code> e a pasta da Oficina só existem na máquina de desenvolvimento até o próximo envio. Um clone do repositório hoje não traz esse conjunto.</p></div>
+<div class="nota cuidado"><p>O servidor está na frente do Git. Os arquivos <code>modules/habilidades.js</code>, <code>perfis.js</code>, <code>midia.js</code>, <code>oficina.js</code>, <code>fotos-cliente.js</code>, <code>pagina.js</code>, <code>qualidade.js</code>, a pasta <code>modules/skills</code> e a pasta da Oficina estão em produção, mas ainda não foram enviados ao repositório. Enquanto isso, a cópia certa é a do servidor.</p></div>
 </section>
 <section id="motor" data-nome="Uma pergunta por dentro" data-grupo="Motor de IA"><h2>Uma pergunta, do clique à resposta</h2><p class="sub">O caminho completo de um <code>POST /api/assistente/turno</code>, na ordem em que acontece.</p>
 <p>O motor é nosso. Fica em dois arquivos: <code>assistente.js</code> (o laço) e <code>assistente-ferramentas.js</code> (o que o modelo pode fazer). Não usa biblioteca de agente. Ele fala com o LiteLLM no formato da OpenAI (<code>/chat/completions</code>) e executa as ferramentas dentro do próprio Hub.</p>
@@ -279,7 +278,7 @@
 <h3>Resposta</h3>
 <p><code>Content-Type: text/event-stream</code>. Cada evento é uma linha <code>data: {json}</code>. O campo <code>t</code> diz o tipo. A cada 15 segundos vem uma linha <code>: ping</code>.</p>
 <div class="tab"><table><thead><tr><th>Campo t</th><th>Outros campos</th><th>O que a tela faz</th></tr></thead><tbody>
-<tr><td data-c="Campo t"><code>inicio</code></td><td data-c="Outros campos"><code>turno</code>, <code>conv</code>, <code>titulo</code>, <code>msgUser</code>, <code>modelo</code> e, com especialista, <code>agente</code> <span class="e lo">Pronto, não publicado</span></td><td data-c="O que a tela faz">Guarda os ids, cria a conversa na lista e assina a resposta com o rosto de quem fala.</td></tr>
+<tr><td data-c="Campo t"><code>inicio</code></td><td data-c="Outros campos"><code>turno</code>, <code>conv</code>, <code>titulo</code>, <code>msgUser</code>, <code>modelo</code> e, com especialista, <code>agente</code> <span class="e ar">No ar</span></td><td data-c="O que a tela faz">Guarda os ids, cria a conversa na lista e assina a resposta com o rosto de quem fala.</td></tr>
 <tr><td data-c="Campo t"><code>status</code></td><td data-c="Outros campos"><code>texto</code></td><td data-c="O que a tela faz">Troca o texto de "pensando".</td></tr>
 <tr><td data-c="Campo t"><code>texto</code></td><td data-c="Outros campos"><code>d</code></td><td data-c="O que a tela faz">Acrescenta o pedaço à resposta.</td></tr>
 <tr><td data-c="Campo t"><code>descartar</code></td><td data-c="Outros campos"><code>ate</code></td><td data-c="O que a tela faz">Corta a resposta naquela posição. Acontece quando o modelo escreveu algo e depois decidiu usar uma ferramenta.</td></tr>
@@ -300,8 +299,8 @@ POST /api/assistente/parar     { "turno": "..." }</code></pre>
 <tr><td data-c="Rota"><code>GET /api/assistente/conversas</code></td><td data-c="Para quê">Lista da pessoa.</td></tr>
 <tr><td data-c="Rota"><code>GET</code>, <code>PATCH</code>, <code>DELETE /api/assistente/conversas/:id</code></td><td data-c="Para quê">Abrir, renomear ou agrupar, apagar.</td></tr>
 <tr><td data-c="Rota"><code>POST /api/assistente/feedback</code></td><td data-c="Para quê">Voto e observação de até 500 caracteres. Vai para a conversa e para a auditoria.</td></tr>
-<tr><td data-c="Rota"><code>GET /api/assistente/metodo?id=</code></td><td data-c="Para quê">O texto de um método. <span class="e lo">Pronto, não publicado</span></td></tr>
-<tr><td data-c="Rota"><code>/api/assistente/oficina/*</code></td><td data-c="Para quê">Acompanhar, refazer e baixar peças. <span class="e lo">Pronto, não publicado</span></td></tr>
+<tr><td data-c="Rota"><code>GET /api/assistente/metodo?id=</code></td><td data-c="Para quê">O texto de um método. <span class="e ar">No ar</span></td></tr>
+<tr><td data-c="Rota"><code>/api/assistente/oficina/*</code></td><td data-c="Para quê">Acompanhar, refazer e baixar peças. <span class="e ar">No ar</span></td></tr>
 </tbody></table></div>
 <div class="nota cuidado"><p>O fluxo precisa passar sem ser acumulado no caminho. O Hub manda <code>X-Accel-Buffering: no</code>. Qualquer proxy novo na frente precisa respeitar isso e ter tempo limite maior que 6 minutos.</p></div>
 </section>
@@ -309,14 +308,14 @@ POST /api/assistente/parar     { "turno": "..." }</code></pre>
 <div class="tab"><table><thead><tr><th>Ferramenta</th><th>O que faz</th><th>Pede aprovação?</th><th>De onde vem</th></tr></thead><tbody>
 <tr><td data-c="Ferramenta"><code>calcular</code></td><td data-c="O que faz">Faz a conta. O modelo não calcula de cabeça.</td><td data-c="Pede aprovação?">não</td><td data-c="De onde vem">no próprio Hub</td></tr>
 <tr><td data-c="Ferramenta"><code>criar_documento</code>, <code>continuar_documento</code>, <code>ajustar_documento</code></td><td data-c="O que faz">Escreve um documento ao lado da conversa, até 240 mil caracteres</td><td data-c="Pede aprovação?">não</td><td data-c="De onde vem">memória da resposta</td></tr>
-<tr><td data-c="Ferramenta"><code>usar_metodo</code> <span class="e lo">Pronto, não publicado</span></td><td data-c="O que faz">Carrega o texto de um método</td><td data-c="Pede aprovação?">não</td><td data-c="De onde vem"><code>modules/habilidades.js</code></td></tr>
-<tr><td data-c="Ferramenta"><code>criar_artes</code>, <code>criar_video</code> <span class="e lo">Pronto, não publicado</span></td><td data-c="O que faz">Gera peças e guarda em Entregas</td><td data-c="Pede aprovação?">não</td><td data-c="De onde vem">Oficina</td></tr>
-<tr><td data-c="Ferramenta"><code>imagens_cliente</code> <span class="e lo">Pronto, não publicado</span></td><td data-c="O que faz">Marca e fotos já guardadas do cliente</td><td data-c="Pede aprovação?">não</td><td data-c="De onde vem">disco do Estúdio</td></tr>
+<tr><td data-c="Ferramenta"><code>usar_metodo</code> <span class="e ar">No ar</span></td><td data-c="O que faz">Carrega o texto de um método</td><td data-c="Pede aprovação?">não</td><td data-c="De onde vem"><code>modules/habilidades.js</code></td></tr>
+<tr><td data-c="Ferramenta"><code>criar_artes</code>, <code>criar_video</code> <span class="e ar">No ar</span></td><td data-c="O que faz">Gera peças e guarda em Entregas</td><td data-c="Pede aprovação?">não</td><td data-c="De onde vem">Oficina</td></tr>
+<tr><td data-c="Ferramenta"><code>imagens_cliente</code> <span class="e ar">No ar</span></td><td data-c="O que faz">Marca e fotos já guardadas do cliente</td><td data-c="Pede aprovação?">não</td><td data-c="De onde vem">disco do Estúdio</td></tr>
 <tr><td data-c="Ferramenta"><code>buscar_na_web</code>, <code>ler_pagina</code></td><td data-c="O que faz">Pesquisa e leitura de página pública</td><td data-c="Pede aprovação?">não</td><td data-c="De onde vem"><code>web-busca.js</code></td></tr>
 <tr><td data-c="Ferramenta"><code>listar_clientes</code></td><td data-c="O que faz">Carteira de quem pergunta</td><td data-c="Pede aprovação?">não</td><td data-c="De onde vem">banco</td></tr>
 <tr><td data-c="Ferramenta"><code>dados_cliente</code></td><td data-c="O que faz">Ficha e números do cliente</td><td data-c="Pede aprovação?">não</td><td data-c="De onde vem">banco</td></tr>
 <tr><td data-c="Ferramenta"><code>checkins_cliente</code></td><td data-c="O que faz">De 1 a 8 check-ins</td><td data-c="Pede aprovação?">não</td><td data-c="De onde vem">banco</td></tr>
-<tr><td data-c="Ferramenta"><code>midia_cliente</code> <span class="e lo">Pronto, não publicado</span></td><td data-c="O que faz">Meta e Google do cliente, com alertas</td><td data-c="Pede aprovação?">não</td><td data-c="De onde vem"><code>modules/midia.js</code></td></tr>
+<tr><td data-c="Ferramenta"><code>midia_cliente</code> <span class="e ar">No ar</span></td><td data-c="O que faz">Meta e Google do cliente, com alertas</td><td data-c="Pede aprovação?">não</td><td data-c="De onde vem"><code>modules/midia.js</code></td></tr>
 <tr><td data-c="Ferramenta"><code>ranking_risco</code></td><td data-c="O que faz">Clientes por risco</td><td data-c="Pede aprovação?">não</td><td data-c="De onde vem">banco</td></tr>
 <tr><td data-c="Ferramenta"><code>esquema_banco</code>, <code>consultar_banco</code></td><td data-c="O que faz">Lista as tabelas permitidas e roda uma consulta de leitura</td><td data-c="Pede aprovação?">não</td><td data-c="De onde vem">função de consulta no banco</td></tr>
 <tr><td data-c="Ferramenta"><code>hub_quem_sou</code>, <code>hub_dossie_cliente</code>, <code>hub_ler_planning</code>, <code>hub_listar_rituais</code>, <code>hub_listar_atas</code>, <code>hub_ler_ata</code>, <code>hub_acervo_listar</code>, <code>hub_acervo_ler</code></td><td data-c="O que faz">Leituras do Hub</td><td data-c="Pede aprovação?">não</td><td data-c="De onde vem"><code>agentes.js</code></td></tr>
@@ -330,7 +329,7 @@ POST /api/assistente/parar     { "turno": "..." }</code></pre>
 </section>
 <section id="skills" data-nome="Skills no servidor"><h2>Skills no servidor</h2><p class="sub">Onde ficam, como são lidas, quem usa e como criar uma nova sem reiniciar nada.</p>
 <p>Existem <strong>dois conjuntos de skills</strong> no servidor. São de épocas diferentes e atendem chats diferentes. Quase toda confusão vem de tratar os dois como um só.</p>
-<div class="tab"><table><thead><tr><th>Pergunta</th><th>Métodos do front novo <span class="e lo">Pronto, não publicado</span></th><th>Skills do chat antigo <span class="e ar">No ar</span></th></tr></thead><tbody>
+<div class="tab"><table><thead><tr><th>Pergunta</th><th>Métodos do front novo <span class="e ar">No ar</span></th><th>Skills do chat antigo <span class="e ar">No ar</span></th></tr></thead><tbody>
 <tr><td data-c="Pergunta">Pasta dentro do contêiner</td><td data-c="Métodos do front novo"><code>/app/modules/skills/&lt;id&gt;/SKILL.md</code></td><td data-c="Skills do chat antigo"><code>/app/hub/skills</code> (142 itens), <code>/app/hub/skills-claude</code> (116), <code>/app/hub/agents</code> (37)</td></tr>
 <tr><td data-c="Pergunta">De onde vem</td><td data-c="Métodos do front novo">Pasta <code>modules/</code> do código, montada só para leitura</td><td data-c="Skills do chat antigo">Pastas <code>.agents/skills</code>, <code>.claude/skills</code> e <code>.opencode/agents</code> do repositório, montadas só para leitura</td></tr>
 <tr><td data-c="Pergunta">Quem lê</td><td data-c="Métodos do front novo"><code>modules/habilidades.js</code></td><td data-c="Skills do chat antigo">O chat antigo, em <code>/api/chat</code></td></tr>
@@ -443,12 +442,12 @@ A soma dos efeitos explica a subida? Se explica menos da metade, diga que a caus
 <tr><td data-c="Agente">Mona</td><td data-c="Na tela (catalogo.js)"><code>mona</code></td><td data-c="Nos métodos (habilidades.js)"><code>mona</code></td><td data-c="No registro (agentes-registro.js)"><code>entrega-design</code></td><td data-c="Onde roda">conversa e fluxo</td></tr>
 <tr><td data-c="Agente">Rufino Padrinho</td><td data-c="Na tela (catalogo.js)"><code>rufino</code></td><td data-c="Nos métodos (habilidades.js)"><code>rufino</code></td><td data-c="No registro (agentes-registro.js)"><code>csm-account</code></td><td data-c="Onde roda">conversa e <strong>n8n</strong></td></tr>
 <tr><td data-c="Agente">Sentinela</td><td data-c="Na tela (catalogo.js)"><code>sentinela</code></td><td data-c="Nos métodos (habilidades.js)"><code>sentinela</code></td><td data-c="No registro (agentes-registro.js)"><code>sentinela-carteira</code></td><td data-c="Onde roda">conversa e fluxo com agenda</td></tr>
-<tr><td data-c="Agente">Glauber <span class="e lo">Pronto, não publicado</span></td><td data-c="Na tela (catalogo.js)"><code>glauber</code></td><td data-c="Nos métodos (habilidades.js)"><code>glauber</code></td><td data-c="No registro (agentes-registro.js)">não está</td><td data-c="Onde roda">conversa</td></tr>
-<tr><td data-c="Agente">Ada <span class="e lo">Pronto, não publicado</span></td><td data-c="Na tela (catalogo.js)"><code>ada</code></td><td data-c="Nos métodos (habilidades.js)"><code>ada</code></td><td data-c="No registro (agentes-registro.js)">não está</td><td data-c="Onde roda">conversa</td></tr>
-<tr><td data-c="Agente">Dale <span class="e lo">Pronto, não publicado</span></td><td data-c="Na tela (catalogo.js)"><code>dale</code></td><td data-c="Nos métodos (habilidades.js)"><code>dale</code></td><td data-c="No registro (agentes-registro.js)">não está</td><td data-c="Onde roda">conversa</td></tr>
+<tr><td data-c="Agente">Glauber <span class="e ar">No ar</span></td><td data-c="Na tela (catalogo.js)"><code>glauber</code></td><td data-c="Nos métodos (habilidades.js)"><code>glauber</code></td><td data-c="No registro (agentes-registro.js)">não está</td><td data-c="Onde roda">conversa</td></tr>
+<tr><td data-c="Agente">Ada <span class="e ar">No ar</span></td><td data-c="Na tela (catalogo.js)"><code>ada</code></td><td data-c="Nos métodos (habilidades.js)"><code>ada</code></td><td data-c="No registro (agentes-registro.js)">não está</td><td data-c="Onde roda">conversa</td></tr>
+<tr><td data-c="Agente">Dale <span class="e ar">No ar</span></td><td data-c="Na tela (catalogo.js)"><code>dale</code></td><td data-c="Nos métodos (habilidades.js)"><code>dale</code></td><td data-c="No registro (agentes-registro.js)">não está</td><td data-c="Onde roda">conversa</td></tr>
 </tbody></table></div>
 <h3>O que muda quando a pessoa escolhe um agente</h3>
-<p><span class="e lo">Pronto, não publicado</span> <strong>Chamou o agente na conversa, a resposta vem na conversa.</strong> Trabalho em segundo plano só acontece quando a pessoa troca o seletor da caixa de texto de "Conversar" para "Pedir um trabalho". São dois caminhos separados no servidor:</p>
+<p><span class="e ar">No ar</span> <strong>Chamou o agente na conversa, a resposta vem na conversa.</strong> Trabalho em segundo plano só acontece quando a pessoa troca o seletor da caixa de texto de "Conversar" para "Pedir um trabalho". São dois caminhos separados no servidor:</p>
 <div class="tab"><table><thead><tr><th>A pessoa escolhe</th><th>A tela chama</th><th>O que roda</th></tr></thead><tbody>
 <tr><td data-c="A pessoa escolhe">Conversar</td><td data-c="A tela chama"><code>POST /api/assistente/turno</code> com <code>agente</code></td><td data-c="O que roda">O motor da conversa, com a persona do especialista</td></tr>
 <tr><td data-c="A pessoa escolhe">Pedir um trabalho</td><td data-c="A tela chama"><code>POST /api/wf/jobs</code> ou, no Rufino, <code>POST /api/runs/start</code></td><td data-c="O que roda">Um fluxo do Hub, ou a rotina do n8n</td></tr>
@@ -501,7 +500,7 @@ GET    /api/wf/jobs/:id/html?v=2&amp;dl=1</code></pre>
 <tr><td data-c="Nome no código"><code>muse-spark-13-contrib</code></td><td data-c="Resposta">400, modelo inexistente no provedor</td><td data-c="O que significa">o nome de destino mudou ou saiu do catálogo</td></tr>
 <tr><td data-c="Nome no código"><code>gpt-6.1-terra</code></td><td data-c="Resposta">403</td><td data-c="O que significa">não está cadastrado para a chave do Hub</td></tr>
 <tr><td data-c="Nome no código"><code>gpt-5.6-terra</code></td><td data-c="Resposta">429, sem crédito no provedor</td><td data-c="O que significa">cadastrado, falta crédito</td></tr>
-<tr><td data-c="Nome no código"><code>jev</code></td><td data-c="Resposta">403</td><td data-c="O que significa">o apelido nunca foi criado. O código novo já não pede esse nome <span class="e lo">Pronto, não publicado</span></td></tr>
+<tr><td data-c="Nome no código"><code>jev</code></td><td data-c="Resposta">403</td><td data-c="O que significa">o apelido nunca foi criado. O código novo já não pede esse nome <span class="e ar">No ar</span></td></tr>
 </tbody></table></div>
 <div class="nota cuidado"><p><strong>Consequência hoje.</strong> Os fluxos e a leitura de imagem têm <code>gpt-6.1-terra</code> em primeiro lugar. Toda chamada perde uma tentativa antes de cair no DeepSeek. A leitura de imagem depende do DeepSeek, e não confirmamos que ele enxerga imagem. <span class="e ex">Conferir</span></p></div>
 <h3>Quem usa qual fila</h3>
@@ -510,8 +509,8 @@ GET    /api/wf/jobs/:id/html?v=2&amp;dl=1</code></pre>
 <tr><td data-c="Ponto do Hub">Conversa, rápido</td><td data-c="Fila padrão"><code>deepseek-v4-flash-0731</code>, <code>deepseek-v4-1-flash</code></td><td data-c="Variável"><code>ASSISTENTE_MODELOS_RAPIDO</code></td></tr>
 <tr><td data-c="Ponto do Hub">Fluxos e textos internos</td><td data-c="Fila padrão"><code>gpt-6.1-terra</code>, <code>deepseek-v4-flash-0731</code>, <code>deepseek-v4-1-flash</code></td><td data-c="Variável"><code>WORKFLOW_MODELS</code></td></tr>
 <tr><td data-c="Ponto do Hub">Leitura de imagem</td><td data-c="Fila padrão"><code>gpt-6.1-terra</code>, <code>deepseek-v4-1-flash</code></td><td data-c="Variável"><code>VISION_MODEL</code></td></tr>
-<tr><td data-c="Ponto do Hub">Estúdio, quem monta as artes <span class="e lo">Pronto, não publicado</span></td><td data-c="Fila padrão"><code>deepseek-v4-1-flash</code>, <code>deepseek-v4-flash-0731</code></td><td data-c="Variável"><code>ESTUDIO_AGENTE_MODELO</code></td></tr>
-<tr><td data-c="Ponto do Hub">Estúdio, roteador, e outros pedidos curtos em JSON <span class="e lo">Pronto, não publicado</span></td><td data-c="Fila padrão"><code>JEV_GATEWAY_MODEL</code>, <code>deepseek-v4-flash-0731</code>, <code>deepseek-v4-1-flash</code>, <code>gpt-6.1-terra</code></td><td data-c="Variável"><code>JEV_*</code></td></tr>
+<tr><td data-c="Ponto do Hub">Estúdio, quem monta as artes <span class="e ar">No ar</span></td><td data-c="Fila padrão"><code>deepseek-v4-1-flash</code>, <code>deepseek-v4-flash-0731</code></td><td data-c="Variável"><code>ESTUDIO_AGENTE_MODELO</code></td></tr>
+<tr><td data-c="Ponto do Hub">Estúdio, roteador, e outros pedidos curtos em JSON <span class="e ar">No ar</span></td><td data-c="Fila padrão"><code>JEV_GATEWAY_MODEL</code>, <code>deepseek-v4-flash-0731</code>, <code>deepseek-v4-1-flash</code>, <code>gpt-6.1-terra</code></td><td data-c="Variável"><code>JEV_*</code></td></tr>
 <tr><td data-c="Ponto do Hub">Chat antigo</td><td data-c="Fila padrão"><code>muse-spark-13-contrib</code>, <code>deepseek-v4-1-flash</code>, <code>deepseek-v4-flash-0731</code></td><td data-c="Variável"><code>MODEL_EXCLUDE</code></td></tr>
 </tbody></table></div>
 <p>Nenhuma dessas variáveis está definida em produção. Valem os padrões do código.</p>
@@ -544,7 +543,7 @@ body.metadata = { session_id: conversa,         // mantém a mesma conta na mesm
 </section>
 <section id="estudio" data-nome="Estúdio"><h2>Estúdio: quem faz cada pedido e o que fica guardado</h2><p class="sub">Uma mesa de criação com conversa. O JEV recebe o pedido e decide quem executa.</p>
 <h3>Quem faz o quê</h3>
-<p><span class="e lo">Pronto, não publicado</span> O JEV é o <strong>roteador</strong>. Ele lê o pedido, a conversa e se há artes na mesa, e escolhe uma de quatro rotas. É uma chamada curta ao modelo rápido. Ajuste simples ("deixe o título mais curto") nem passa por ela. Se o roteador falhar, uma regra por palavra-chave decide.</p>
+<p><span class="e ar">No ar</span> O JEV é o <strong>roteador</strong>. Ele lê o pedido, a conversa e se há artes na mesa, e escolhe uma de quatro rotas. É uma chamada curta ao modelo rápido. Ajuste simples ("deixe o título mais curto") nem passa por ela. Se o roteador falhar, uma regra por palavra-chave decide.</p>
 <div class="tab"><table><thead><tr><th>Rota</th><th>Quando</th><th>Quem executa</th><th>O que sai</th></tr></thead><tbody>
 <tr><td data-c="Rota"><code>mesa</code></td><td data-c="Quando">Criar ou mudar arte parada. É o caminho normal</td><td data-c="Quem executa">O modelo que raciocina, com os métodos de copy e de direção de arte e a lista de fotos</td><td data-c="O que sai">Artes editáveis na mesa</td></tr>
 <tr><td data-c="Rota"><code>video</code></td><td data-c="Quando">Vídeo ou animação para sair pronto</td><td data-c="Quem executa">Glauber, no motor da conversa, com a <a href="#oficina">Oficina</a></td><td data-c="O que sai">MP4 com voz, dentro da conversa do Estúdio</td></tr>
@@ -572,7 +571,7 @@ body.metadata = { session_id: conversa,         // mantém a mesma conta na mesm
 <tr><td data-c="Campo tipo"><code>erro</code></td><td data-c="Outros campos"><code>texto</code></td><td data-c="O que a tela faz">Mostra a mensagem</td></tr>
 </tbody></table></div>
 <h3>Manual de marca em PDF</h3>
-<p><span class="e lo">Pronto, não publicado</span> A pessoa solta o PDF na conversa do Estúdio, na mesa ou na janela da marca. A janela abre preenchida, ela confere e salva. Nada é gravado antes disso.</p>
+<p><span class="e ar">No ar</span> A pessoa solta o PDF na conversa do Estúdio, na mesa ou na janela da marca. A janela abre preenchida, ela confere e salva. Nada é gravado antes disso.</p>
 <div class="tab"><table><thead><tr><th>Passo</th><th>Onde roda</th><th>O que faz</th></tr></thead><tbody>
 <tr><td data-c="Passo">Abrir e ler</td><td data-c="Onde roda">Navegador, <code>www/app/js/estudio/manual.js</code></td><td data-c="O que faz">Texto por página, cores escritas (HEX, RGB e, na falta deles, CMYK) e desenhadas, nome real das fontes, miniaturas. Usa o leitor da Mozilla (pdf.js 6.5.438), servido pelo próprio Hub e baixado só nessa hora. Código dentro do PDF fica desligado</td></tr>
 <tr><td data-c="Passo">Organizar</td><td data-c="Onde roda">Servidor, <code>modules/marca-manual.js</code></td><td data-c="O que faz">Uma chamada curta ao modelo: ordem das cores, fonte de título e de texto, tom, regras e o que evitar</td></tr>
@@ -610,7 +609,7 @@ GET, POST /api/estudio/ativos             imagens. DELETE /api/estudio/ativos/:i
 <h3>Acesso</h3>
 <p>Toda rota confere se a pessoa tem o cliente do desenho. Fora da carteira, 403.</p>
 </section>
-<section id="oficina" data-nome="Oficina"><h2>Oficina: artes e vídeos</h2><p class="sub">Um serviço à parte que transforma JSON em PNG e MP4. Está pronto e ainda não foi publicado. <span class="e lo">Pronto, não publicado</span></p>
+<section id="oficina" data-nome="Oficina"><h2>Oficina: artes e vídeos</h2><p class="sub">Um serviço à parte que transforma JSON em PNG e MP4. Está no ar. <span class="e ar">No ar</span></p>
 <p>A IA descreve a peça em JSON. A Oficina desenha com navegador e monta vídeo com FFmpeg. Ela <strong>não tem chave de IA, não acessa o banco e não tem internet</strong>. Por isso é um contêiner separado.</p>
 <h3>Contrato</h3>
 <pre><code>POST   /trabalho        { "id": "...", "trabalho": {...}, "arquivos": [...] }     202
@@ -632,7 +631,7 @@ GET    /saude           a única sem chave</code></pre>
 <p>Medido em máquina local: 4 artes em cerca de 3 segundos, vídeo com voz entre 48 e 95 segundos. O servidor tem 2 processadores e será mais lento.</p>
 <h3>Como liga</h3>
 <p>O Hub só mostra as ferramentas de peça se <code>OFICINA_URL</code> e <code>OFICINA_CHAVE</code> existirem. Sem elas, tudo segue funcionando sem criar peças.</p>
-<div class="nota cuidado"><p>Publique a Oficina <strong>depois</strong> do Hub. O script de publicação do Hub sozinho ainda não inclui o arquivo de composição da Oficina, então recriar o Hub apaga essas duas variáveis até o script da Oficina rodar de novo.</p></div>
+<div class="nota cuidado"><p>O script de publicação do Hub inclui o arquivo de composição da Oficina. Se alguém recriar o Hub à mão sem esse arquivo, as duas variáveis somem e a criação de peças desliga.</p></div>
 </section>
 <section id="n8n" data-nome="Onde o n8n entra"><h2>Onde o n8n entra</h2><p class="sub">Agenda e ligação com sistemas de fora. O raciocínio fica no Hub.</p>
 <div class="tab"><table><thead><tr><th>Situação</th><th>Quem faz hoje</th></tr></thead><tbody>
@@ -658,7 +657,7 @@ GET    /saude           a única sem chave</code></pre>
 <tr><td data-c="Grupo">Cliente</td><td data-c="Ferramentas do MCP"><code>hub_dados_cliente</code>, <code>hub_dossie_cliente</code>, <code>hub_checkins_cliente</code>, <code>hub_ler_planning</code></td></tr>
 <tr><td data-c="Grupo">Atas</td><td data-c="Ferramentas do MCP"><code>hub_listar_rituais</code>, <code>hub_listar_atas</code>, <code>hub_ler_ata</code>, <code>hub_criar_ata</code>, <code>hub_atualizar_ata</code></td></tr>
 <tr><td data-c="Grupo">Notas</td><td data-c="Ferramentas do MCP"><code>hub_acervo_listar</code>, <code>hub_acervo_ler</code>, <code>hub_acervo_salvar</code></td></tr>
-<tr><td data-c="Grupo">Métodos e mídia <span class="e lo">Pronto, não publicado</span></td><td data-c="Ferramentas do MCP"><code>hub_metodos</code>, <code>hub_midia_cliente</code></td></tr>
+<tr><td data-c="Grupo">Métodos e mídia <span class="e ar">No ar</span></td><td data-c="Ferramentas do MCP"><code>hub_metodos</code>, <code>hub_midia_cliente</code></td></tr>
 </tbody></table></div>
 <p>Públicas, sem token: <code>/api/v1/saude</code>, <code>/api/v1/guia</code> e <code>/api/v1/openapi.json</code>. O contrato completo está na aba API e MCP da <a href="../#api">arquitetura anterior</a>.</p>
 <h3>Conectores que a pessoa liga</h3>
@@ -761,7 +760,7 @@ order by d.start_time desc limit 20;</code></pre>
 <tr><td data-c="Número">ROI mensal, com retirada de duplicata por cliente</td><td data-c="Onde">rota <code>/api/roi-mensal</code></td><td data-c="Memória curta">5 minutos</td></tr>
 <tr><td data-c="Número">Painel de tráfego: série, totais, campanhas, período anterior</td><td data-c="Onde">rotas <code>/api/gt/*</code></td><td data-c="Memória curta">não encontrada</td></tr>
 <tr><td data-c="Número">Fila de aprovação: contagens</td><td data-c="Onde">rotas de aprovação</td><td data-c="Memória curta">5 minutos</td></tr>
-<tr><td data-c="Número">Mídia do cliente para a IA</td><td data-c="Onde"><code>modules/midia.js</code> <span class="e lo">Pronto, não publicado</span></td><td data-c="Memória curta">10 minutos</td></tr>
+<tr><td data-c="Número">Mídia do cliente para a IA</td><td data-c="Onde"><code>modules/midia.js</code> <span class="e ar">No ar</span></td><td data-c="Memória curta">10 minutos</td></tr>
 <tr><td data-c="Número">Risco do cliente</td><td data-c="Onde">revisão da carteira, no servidor</td><td data-c="Memória curta"><span class="e ex">Conferir</span></td></tr>
 <tr><td data-c="Número">Estatísticas de uso</td><td data-c="Onde">rota <code>/api/estatisticas</code>. Os tokens são <strong>estimados</strong> por tamanho de texto</td><td data-c="Memória curta">sim</td></tr>
 </tbody></table></div>
@@ -890,7 +889,7 @@ node etl/migrar.js --so=nome_da_relacao --dry-run    # mostra o que faria, sem g
 <tr><td data-c="Grupo">IA</td><td data-c="Variáveis"><code>LITELLM_VIRTUAL_KEY</code>, <code>LITELLM_GATEWAY_URL</code>, <code>ASSISTENTE_MODELOS_*</code>, <code>WORKFLOW_MODELS</code>, <code>VISION_MODEL</code>, <code>JEV_*</code></td><td data-c="Observação">Só a chave está definida. A produção tem <code>LITELLM_BASE_URL</code>, que a conversa não lê: vale o endereço padrão do código</td></tr>
 <tr><td data-c="Grupo">Busca na web</td><td data-c="Variáveis"><code>EXA_API_KEY</code>, <code>TAVILY_API_KEY</code>, <code>BRAVE_API_KEY</code>, <code>SERPER_API_KEY</code></td><td data-c="Observação">Nenhuma definida. A busca usa a Exa sem chave, com limite. Se falhar, tenta DuckDuckGo e depois Bing</td></tr>
 <tr><td data-c="Grupo">Imagem por IA</td><td data-c="Variáveis"><code>ESTUDIO_IMAGE_KEY</code>, <code>OPENROUTER_API_KEY</code></td><td data-c="Observação">Não definidas. Por isso não há geração de imagem</td></tr>
-<tr><td data-c="Grupo">Peças</td><td data-c="Variáveis"><code>OFICINA_URL</code>, <code>OFICINA_CHAVE</code></td><td data-c="Observação">Não definidas. A Oficina ainda não subiu</td></tr>
+<tr><td data-c="Grupo">Peças</td><td data-c="Variáveis"><code>OFICINA_URL</code>, <code>OFICINA_CHAVE</code></td><td data-c="Observação">Definidas. Vêm do arquivo de composição da Oficina</td></tr>
 <tr><td data-c="Grupo">Rotinas</td><td data-c="Variáveis"><code>RUNNER_POS_CHECKIN</code>, <code>SWEEP_SEM_CHECKIN_ON</code>, <code>ESCALADA_ON</code>, <code>DIGEST_ON</code>, <code>APROV_EXPIRAR</code> ligadas por padrão. <code>AG_AGENDA</code>, <code>RUNS_EXPIRAR</code> desligadas por padrão</td><td data-c="Observação">Ver <a href="#rotinas">Rotinas</a></td></tr>
 <tr><td data-c="Grupo">Integrações</td><td data-c="Variáveis"><code>N8N_BASE_URL</code>, <code>N8N_API_KEY</code>, <code>N8N_DISJUNTOR</code>, <code>EKYTE_MCP_TOKEN</code> e um token do Ekyte por pessoa, <code>AISEARCH_*</code></td><td data-c="Observação">O token por pessoa é o que permite gravar no Ekyte em nome dela</td></tr>
 <tr><td data-c="Grupo">Google</td><td data-c="Variáveis"><code>GOOGLE_CLIENT_ID</code>, <code>GOOGLE_CLIENT_SECRET</code></td><td data-c="Observação">Não definidas. O Google Chat dentro do Hub fica desligado</td></tr>
@@ -946,7 +945,7 @@ docker compose ... up -d --no-build --no-deps hubia</code></pre>
 </ul>
 <h3>Testes</h3>
 <div class="tab"><table><thead><tr><th>Conjunto</th><th>Comando</th><th>Observação</th></tr></thead><tbody>
-<tr><td data-c="Conjunto">Painel</td><td data-c="Comando"><code>node --test test/ testes/</code></td><td data-c="Observação">Na sua máquina, sem rede. Em 26/12/2026: 202 de 202</td></tr>
+<tr><td data-c="Conjunto">Painel</td><td data-c="Comando"><code>node --test test/ testes/</code></td><td data-c="Observação">Na sua máquina, sem rede. Em 26/12/2026: 211 de 211</td></tr>
 <tr><td data-c="Conjunto">Banco</td><td data-c="Comando"><code>cd db &amp;&amp; npm ci &amp;&amp; npm test</code></td><td data-c="Observação">Postgres simulado. Aplica as 13 migrações, confere visões, carga e roteador</td></tr>
 <tr><td data-c="Conjunto">Login</td><td data-c="Comando"><code>node --test infra/auth/testes/</code></td><td data-c="Observação">14 casos</td></tr>
 <tr><td data-c="Conjunto">Conjunto antigo</td><td data-c="Comando"><code>testes/rodar-tests.sh</code></td><td data-c="Observação"><strong>Não use.</strong> Roda dentro da produção, chama modelo pago e aponta para o contêiner antigo</td></tr>
@@ -1009,10 +1008,10 @@ POST /api/assistente/conversas/:id/copiar     { "id": "conversa nova, minha" }</
 </section>
 <section id="b3" data-nome="B3. Conversar com um agente"><h2>B3. Conversar com um agente específico</h2><p class="sub"><span class="e pa">Em parte</span> O essencial funciona. Falta o acabamento do servidor.</p>
 <div class="tab"><table><thead><tr><th>Parte</th><th>Estado</th></tr></thead><tbody>
-<tr><td data-c="Parte">A tela escolhe o agente e a função e manda <code>agente</code> e <code>skill</code></td><td data-c="Estado"><span class="e lo">Pronto, não publicado</span></td></tr>
-<tr><td data-c="Parte">O agente continua o mesmo nas mensagens seguintes e quando a conversa é reaberta</td><td data-c="Estado"><span class="e lo">Pronto, não publicado</span></td></tr>
-<tr><td data-c="Parte">O motor troca a persona (<code>modules/perfis.js</code>) e carrega o método inteiro</td><td data-c="Estado"><span class="e lo">Pronto, não publicado</span></td></tr>
-<tr><td data-c="Parte">O evento <code>inicio</code> e a mensagem gravada dizem qual agente respondeu</td><td data-c="Estado"><span class="e lo">Pronto, não publicado</span></td></tr>
+<tr><td data-c="Parte">A tela escolhe o agente e a função e manda <code>agente</code> e <code>skill</code></td><td data-c="Estado"><span class="e ar">No ar</span></td></tr>
+<tr><td data-c="Parte">O agente continua o mesmo nas mensagens seguintes e quando a conversa é reaberta</td><td data-c="Estado"><span class="e ar">No ar</span></td></tr>
+<tr><td data-c="Parte">O motor troca a persona (<code>modules/perfis.js</code>) e carrega o método inteiro</td><td data-c="Estado"><span class="e ar">No ar</span></td></tr>
+<tr><td data-c="Parte">O evento <code>inicio</code> e a mensagem gravada dizem qual agente respondeu</td><td data-c="Estado"><span class="e ar">No ar</span></td></tr>
 <tr><td data-c="Parte">Id desconhecido responde 400</td><td data-c="Estado"><span class="e fa">Falta</span> Hoje é ignorado e quem responde é a Sofia</td></tr>
 <tr><td data-c="Parte">Só as ferramentas daquele agente</td><td data-c="Estado"><span class="e fa">Falta</span> Todas ficam disponíveis para todos</td></tr>
 </tbody></table></div>
@@ -1098,7 +1097,7 @@ GET    /api/conexoes-ia/uso
 <dl class="f">
 <dt>Onde mexer</dt><dd><p>As rotas <code>/api/gt/performance</code> e <code>/api/gt/criativos</code>. Usar <code>tipoDe()</code> e <code>objetivoDe()</code> de <code>modules/midia.js</code>.</p></dd>
 <dt>Regra</dt><dd><p>Cada campanha conta pelo próprio objetivo: compra, lead, conversa ou contato. Alcance, clique e visita não são conversão.</p></dd>
-<dt>Depende de</dt><dd><p>Publicar o módulo de mídia.</p></dd>
+<dt>Depende de</dt><dd><p>Nada. O módulo de mídia já está no ar.</p></dd>
 <dt>Pronto quando</dt><dd><p>A mesma conta e o mesmo período dão o mesmo número no painel, no check-in e na conversa.</p></dd>
 </dl>
 </section>
@@ -1290,10 +1289,10 @@ mensagem: id, conversa_id, papel, agente, metodo, conteudo jsonb, modelo, tokens
 <p><strong>Contexto.</strong> O Hub sabe trabalhar dos dois jeitos: a equipe inteira vê todos os clientes, ou cada pessoa vê a própria carteira. A situação atual e a variável estão no anexo.</p>
 <div class="tab"><table><thead><tr><th>Caminho</th><th>Ganha</th><th>Custa</th></tr></thead><tbody>
 <tr><td data-c="Caminho">A. Aberta</td><td data-c="Ganha">Ninguém fica sem ver um cliente por erro de cadastro</td><td data-c="Custa">Toda a equipe vê tudo, também pela IA e pelo MCP</td></tr>
-<tr><td data-c="Caminho">B. Fechada</td><td data-c="Ganha">Cada pessoa vê a própria carteira</td><td data-c="Custa">Exige atribuição correta. Quem estiver sem cadastro abre o Hub vazio</td></tr>
+<tr><td data-c="Caminho">B. Fechada</td><td data-c="Ganha">Cada pessoa vê a própria carteira</td><td data-c="Custa">Exige atribuição correta. Quem estiver sem cadastro precisa ser corrigido antes</td></tr>
 <tr><td data-c="Caminho">C. Aberta para ver, fechada para gravar</td><td data-c="Ganha">Meio termo</td><td data-c="Custa">Conferir rota por rota</td></tr>
 </tbody></table></div>
-<p><strong>Recomendação: B, com ensaio.</strong> Primeiro, liste para cada pessoa quantos clientes ela veria com a carteira fechada. Corrija quem ficou com zero. Só então ligue.</p>
+<p><strong>Recomendação: B, com ensaio.</strong> O ensaio já existe: <code>GET /api/carteira/ensaio</code>, só para administração, mostra quantos clientes cada pessoa veria com a carteira fechada e não muda nada. Corrija quem aparecer com zero ou com "todos" sem dever. Só então ligue.</p>
 <p><strong>Se não decidir:</strong> vale o padrão do código. As políticas do banco (D6) não mudam isso.</p>
 </section>
 <section id="pote" data-nome="D14. O pote de assinaturas"><h2>D14. O pote de assinaturas</h2><p class="sub"><span class="e de">Decisão sua</span> Várias fontes de IA, de vários provedores, atrás de uma porta só. Este capítulo traz os caminhos e o desenho.</p>
@@ -1381,10 +1380,9 @@ litellm_settings:
   "max_budget": 100, "budget_duration": "30d", "rpm_limit": 60, "max_parallel_requests": 4 }</code></pre>
 <p>Crie quatro: <code>hub-conversa</code>, <code>hub-fluxos</code>, <code>hub-estudio</code> e <code>hub-rotinas</code>. Um fluxo pesado deixa de consumir o limite da conversa de todos. O Hub hoje lê uma variável só: precisa passar a ler uma por uso, com a atual como padrão.</p>
 <h3>Caminho 2 em detalhe: assento por pessoa</h3>
-<p>Já funciona. A pessoa cria um token em Ajustes e cadastra o endereço <code>/mcp</code> no aplicativo dela. Passa a ter carteira, check-ins, atas e notas, com a permissão dela, e o consumo sai da assinatura dela.</p>
+<p>Já funciona. A pessoa cria um token em Ajustes e cadastra o endereço <code>/mcp</code> no aplicativo dela. Passa a ter carteira, check-ins, atas, notas, os métodos (<code>hub_metodos</code>) e a mídia do cliente (<code>hub_midia_cliente</code>), com a permissão dela, e o consumo sai da assinatura dela.</p>
 <p>O que falta para virar rotina da equipe:</p>
 <ul>
-<li>Publicar <code>hub_metodos</code> e <code>hub_midia_cliente</code>, para a pessoa ter os mesmos métodos fora do Hub. <span class="e lo">Pronto, não publicado</span></li>
 <li>Testar uma pessoa por provedor durante uma semana, anotando quanto trabalho cabe no assento.</li>
 <li>Gravar de volta: o resultado feito fora precisa virar entrega ou nota no Hub. Hoje só <code>hub_acervo_salvar</code> e as atas gravam.</li>
 </ul>
@@ -1480,7 +1478,7 @@ create index on ops.ia_uso (pessoa_id, criado_em desc);</code></pre>
 <tr><td data-c="Etapa">1</td><td data-c="Entrega">Corrigir ou desligar as duas rotinas do servidor (<a href="#rotinas">Rotinas</a>)</td><td data-c="Depende de">nada</td><td data-c="Por que agora">Falham todos os dias</td></tr>
 <tr><td data-c="Etapa">2</td><td data-c="Entrega">Chaves separadas, teto e identificação da pessoa (<a href="#pote">Pote</a>, passos 3 a 5)</td><td data-c="Depende de">etapa 1</td><td data-c="Por que agora">Dá medição e controle</td></tr>
 <tr><td data-c="Etapa">2</td><td data-c="Entrega"><a href="#b1">B1</a></td><td data-c="Depende de">nada</td><td data-c="Por que agora">Destrava as telas</td></tr>
-<tr><td data-c="Etapa">2</td><td data-c="Entrega"><a href="#m1">M1</a></td><td data-c="Depende de">publicar o módulo de mídia</td><td data-c="Por que agora">O número passa a bater em todas as telas</td></tr>
+<tr><td data-c="Etapa">2</td><td data-c="Entrega"><a href="#m1">M1</a></td><td data-c="Depende de">nada</td><td data-c="Por que agora">O número passa a bater em todas as telas</td></tr>
 <tr><td data-c="Etapa">2</td><td data-c="Entrega">Pedidos de acesso na Meta e no Google</td><td data-c="Depende de">conta administradora</td><td data-c="Por que agora">Leva tempo de calendário</td></tr>
 <tr><td data-c="Etapa">3</td><td data-c="Entrega"><a href="#d1">D1</a> e <a href="#b2">B2</a></td><td data-c="Depende de">D1</td><td data-c="Por que agora">Trabalho em equipe no projeto</td></tr>
 <tr><td data-c="Etapa">3</td><td data-c="Entrega"><a href="#d3">D3</a>, primeira tabela de métricas</td><td data-c="Depende de">nada</td><td data-c="Por que agora">Velocidade e um número só</td></tr>

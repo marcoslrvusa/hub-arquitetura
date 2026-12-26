@@ -84,9 +84,8 @@ POST /key/generate
 ```
 Crie quatro: `hub-conversa`, `hub-fluxos`, `hub-estudio` e `hub-rotinas`. Um fluxo pesado deixa de consumir o limite da conversa de todos. O Hub hoje lê uma variável só: precisa passar a ler uma por uso, com a atual como padrão.
 ### Caminho 2 em detalhe: assento por pessoa
-Já funciona. A pessoa cria um token em Ajustes e cadastra o endereço `/mcp` no aplicativo dela. Passa a ter carteira, check-ins, atas e notas, com a permissão dela, e o consumo sai da assinatura dela.
+Já funciona. A pessoa cria um token em Ajustes e cadastra o endereço `/mcp` no aplicativo dela. Passa a ter carteira, check-ins, atas, notas, os métodos (`hub_metodos`) e a mídia do cliente (`hub_midia_cliente`), com a permissão dela, e o consumo sai da assinatura dela.
 O que falta para virar rotina da equipe:
-- Publicar `hub_metodos` e `hub_midia_cliente`, para a pessoa ter os mesmos métodos fora do Hub. {lo}
 - Testar uma pessoa por provedor durante uma semana, anotando quanto trabalho cabe no assento.
 - Gravar de volta: o resultado feito fora precisa virar entrega ou nota no Hub. Hoje só `hub_acervo_salvar` e as atas gravam.
 ### Caminho 3 em detalhe: executor por pessoa

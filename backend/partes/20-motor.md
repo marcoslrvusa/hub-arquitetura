@@ -69,7 +69,7 @@ O método escolhido continua valendo nas duas mensagens seguintes da mesma conve
 ### Resposta
 `Content-Type: text/event-stream`. Cada evento é uma linha `data: {json}`. O campo `t` diz o tipo. A cada 15 segundos vem uma linha `: ping`.
 @tab Campo t | Outros campos | O que a tela faz
-`inicio` | `turno`, `conv`, `titulo`, `msgUser`, `modelo` e, com especialista, `agente` {lo} | Guarda os ids, cria a conversa na lista e assina a resposta com o rosto de quem fala.
+`inicio` | `turno`, `conv`, `titulo`, `msgUser`, `modelo` e, com especialista, `agente` {ar} | Guarda os ids, cria a conversa na lista e assina a resposta com o rosto de quem fala.
 `status` | `texto` | Troca o texto de "pensando".
 `texto` | `d` | Acrescenta o pedaço à resposta.
 `descartar` | `ate` | Corta a resposta naquela posição. Acontece quando o modelo escreveu algo e depois decidiu usar uma ferramenta.
@@ -91,22 +91,22 @@ POST /api/assistente/parar     { "turno": "..." }
 `GET /api/assistente/conversas` | Lista da pessoa.
 `GET`, `PATCH`, `DELETE /api/assistente/conversas/:id` | Abrir, renomear ou agrupar, apagar.
 `POST /api/assistente/feedback` | Voto e observação de até 500 caracteres. Vai para a conversa e para a auditoria.
-`GET /api/assistente/metodo?id=` | O texto de um método. {lo}
-`/api/assistente/oficina/*` | Acompanhar, refazer e baixar peças. {lo}
+`GET /api/assistente/metodo?id=` | O texto de um método. {ar}
+`/api/assistente/oficina/*` | Acompanhar, refazer e baixar peças. {ar}
 @cuidado O fluxo precisa passar sem ser acumulado no caminho. O Hub manda `X-Accel-Buffering: no`. Qualquer proxy novo na frente precisa respeitar isso e ter tempo limite maior que 6 minutos.
 
 @sec ferramentas | Ferramentas do modelo | - | O que o modelo pode fazer | Cada ferramenta roda com a permissão de quem perguntou. O modelo não tem acesso próprio.
 @tab Ferramenta | O que faz | Pede aprovação? | De onde vem
 `calcular` | Faz a conta. O modelo não calcula de cabeça. | não | no próprio Hub
 `criar_documento`, `continuar_documento`, `ajustar_documento` | Escreve um documento ao lado da conversa, até 240 mil caracteres | não | memória da resposta
-`usar_metodo` {lo} | Carrega o texto de um método | não | `modules/habilidades.js`
-`criar_artes`, `criar_video` {lo} | Gera peças e guarda em Entregas | não | Oficina
-`imagens_cliente` {lo} | Marca e fotos já guardadas do cliente | não | disco do Estúdio
+`usar_metodo` {ar} | Carrega o texto de um método | não | `modules/habilidades.js`
+`criar_artes`, `criar_video` {ar} | Gera peças e guarda em Entregas | não | Oficina
+`imagens_cliente` {ar} | Marca e fotos já guardadas do cliente | não | disco do Estúdio
 `buscar_na_web`, `ler_pagina` | Pesquisa e leitura de página pública | não | `web-busca.js`
 `listar_clientes` | Carteira de quem pergunta | não | banco
 `dados_cliente` | Ficha e números do cliente | não | banco
 `checkins_cliente` | De 1 a 8 check-ins | não | banco
-`midia_cliente` {lo} | Meta e Google do cliente, com alertas | não | `modules/midia.js`
+`midia_cliente` {ar} | Meta e Google do cliente, com alertas | não | `modules/midia.js`
 `ranking_risco` | Clientes por risco | não | banco
 `esquema_banco`, `consultar_banco` | Lista as tabelas permitidas e roda uma consulta de leitura | não | função de consulta no banco
 `hub_quem_sou`, `hub_dossie_cliente`, `hub_ler_planning`, `hub_listar_rituais`, `hub_listar_atas`, `hub_ler_ata`, `hub_acervo_listar`, `hub_acervo_ler` | Leituras do Hub | não | `agentes.js`

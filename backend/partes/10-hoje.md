@@ -20,8 +20,8 @@ Serviço de AI Search e painéis próprios | Auditoria de busca. O Hub cria o tr
 Qdrant | Banco vetorial. Uso pelo Hub novo não encontrado no código. | {co}
 Contêiner de sincronização em Python | Fica parado esperando comando manual. | {ar}
 Hub anterior | Parado, de reserva. Não ligue junto com o novo: as rotinas rodariam em dobro. | {ar}
-Oficina | Artes e vídeos. | {lo}
-@nota **Capacidade:** 2 processadores, cerca de 7,8 GB de memória com 4 GB livres, disco de 96 GB com 58 GB livres. Em repouso o Hub usa perto de 70 MB. O peso vem do Docker de terceiros e, quando a Oficina subir, do vídeo.
+Oficina | Artes e vídeos. | {ar}
+@nota **Capacidade:** 2 processadores, cerca de 7,8 GB de memória com 4 GB livres, disco de 96 GB com 58 GB livres. Em repouso o Hub usa perto de 70 MB. O peso vem do Docker de terceiros e da Oficina, quando monta vídeo.
 
 @sec front | Front novo | - | O front novo, tela por tela | O que cada tela mostra e quais rotas ela chama. É o contrato vivo.
 O front é uma pasta de arquivos: `www/app`. Não há compilação, pacote nem chave de versão. O servidor entrega JavaScript e CSS com `no-cache` e ETag por conteúdo, então arquivo novo vale no próximo carregamento. O endereço é `#/tela/parte`.
@@ -69,13 +69,13 @@ Sem rede, ou 60 s sem resposta | Mensagem de conexão.
 Lista vazia | Tela vazia com a próxima ação.
 O corpo do erro é sempre `{ "error": "frase em português" }`. O front não repete sozinho e não lê `Retry-After`. Só o Estúdio tenta salvar de novo, até 8 vezes.
 
-@sec estado | No ar, pronto e falta | - | O que está no ar, o que está pronto e o que falta | Três colunas para ninguém supor errado.
-@tab Área | {ar} | {lo} | {fa}
-Front | Casca, Início, Chat, Projetos, Rotinas, Decisões, Entregas, Estúdio, GT Commander, Ajustes | Escolha da função do agente na caixa de texto, visor de peças, aba de artes e vídeos em Entregas | Painel de arquivos do cliente, criar rotina com horário, tela de conexões de IA
-Conversa | Motor com ferramentas, web, documentos, aprovação, conectores | Especialista que responde na conversa, métodos carregados sob demanda, régua de qualidade, leitura de mídia por cliente, criação de artes e vídeos | Conversa do time, conversa retomada depois de recarregar a página
-Agentes | Fluxos de check-in, busca, estratégia, tráfego, copy e design | Três agentes novos (vídeo, dados e conversão, vendas), 35 métodos | Ferramentas filtradas por agente
-API e MCP | 16 ferramentas do MCP e a API `/api/v1` | `hub_metodos` e `hub_midia_cliente` no MCP | Métodos e mídia na API REST
-Dados | Schemas novos, views de compatibilidade, leitura mista | Nada pendente de publicação | Escritores externos gravando no MEMORIA, métricas calculadas no banco
-Mídia | Painel com dado de anúncio que já existe no DADOS | Regra única de conversão (`modules/midia.js`) em conversa, check-in e entregas | Coletor oficial de Meta e Google, WhatsApp como conversão no painel
-Peças | Estúdio com exportação | Estúdio que decide quem faz (mesa, vídeo, peça, texto), fotos vindas do site do cliente, Oficina com artes e vídeo com voz | Geração de imagem por IA: não há modelo de imagem ligado
-@cuidado O que está em {lo} ainda não está todo no Git. Os arquivos `modules/habilidades.js`, `perfis.js`, `midia.js`, `oficina.js`, `fotos-cliente.js`, `pagina.js`, `qualidade.js`, a pasta `modules/skills` e a pasta da Oficina só existem na máquina de desenvolvimento até o próximo envio. Um clone do repositório hoje não traz esse conjunto.
+@sec estado | No ar e falta | - | O que está no ar e o que falta | Duas colunas para ninguém supor errado.
+@tab Área | {ar} | {fa}
+Front | Casca, Início, Chat, Projetos, Rotinas, Decisões, Entregas, Estúdio, GT Commander, Ajustes. Escolha da função do agente na caixa de texto, visor de peças, aba de artes e vídeos em Entregas | Painel de arquivos do cliente, criar rotina com horário, tela de conexões de IA
+Conversa | Motor com ferramentas, web, documentos, aprovação, conectores. Especialista que responde na conversa, métodos carregados sob demanda, régua de qualidade, leitura de mídia por cliente, criação de artes e vídeos | Conversa do time, conversa retomada depois de recarregar a página
+Agentes | Fluxos de check-in, busca, estratégia, tráfego, copy e design. Três agentes novos (vídeo, dados e conversão, vendas), 35 métodos | Ferramentas filtradas por agente
+API e MCP | 16 ferramentas do MCP e a API `/api/v1`. `hub_metodos` e `hub_midia_cliente` no MCP | Métodos e mídia na API REST
+Dados | Schemas novos, views de compatibilidade, leitura mista | Escritores externos gravando no MEMORIA, métricas calculadas no banco
+Mídia | Painel com dado de anúncio que já existe no DADOS. Regra única de conversão (`modules/midia.js`) em conversa, check-in e entregas | Coletor oficial de Meta e Google, WhatsApp como conversão no painel
+Peças | Estúdio com exportação. Estúdio que decide quem faz (mesa, vídeo, peça, texto), fotos vindas do site do cliente, Oficina com artes e vídeo com voz | Geração de imagem por IA: não há modelo de imagem ligado
+@cuidado O servidor está na frente do Git. Os arquivos `modules/habilidades.js`, `perfis.js`, `midia.js`, `oficina.js`, `fotos-cliente.js`, `pagina.js`, `qualidade.js`, a pasta `modules/skills` e a pasta da Oficina estão em produção, mas ainda não foram enviados ao repositório. Enquanto isso, a cópia certa é a do servidor.

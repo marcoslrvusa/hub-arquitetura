@@ -46,10 +46,10 @@ Pronto quando :: Duas pessoas com o mesmo cliente veem a conversa uma da outra, 
 
 @sec b3 | B3. Conversar com um agente | - | B3. Conversar com um agente específico | {pa} O essencial funciona. Falta o acabamento do servidor.
 @tab Parte | Estado
-A tela escolhe o agente e a função e manda `agente` e `skill` | {lo}
-O agente continua o mesmo nas mensagens seguintes e quando a conversa é reaberta | {lo}
-O motor troca a persona (`modules/perfis.js`) e carrega o método inteiro | {lo}
-O evento `inicio` e a mensagem gravada dizem qual agente respondeu | {lo}
+A tela escolhe o agente e a função e manda `agente` e `skill` | {ar}
+O agente continua o mesmo nas mensagens seguintes e quando a conversa é reaberta | {ar}
+O motor troca a persona (`modules/perfis.js`) e carrega o método inteiro | {ar}
+O evento `inicio` e a mensagem gravada dizem qual agente respondeu | {ar}
 Id desconhecido responde 400 | {fa} Hoje é ignorado e quem responde é a Sofia
 Só as ferramentas daquele agente | {fa} Todas ficam disponíveis para todos
 Pronto quando: id desconhecido dá erro claro, e um agente de copy não recebe ferramentas de tráfego.
@@ -139,7 +139,7 @@ Campanha de mensagem gera conversa, não lead. Hoje o painel soma a coluna `resu
 @dl
 Onde mexer :: As rotas `/api/gt/performance` e `/api/gt/criativos`. Usar `tipoDe()` e `objetivoDe()` de `modules/midia.js`.
 Regra :: Cada campanha conta pelo próprio objetivo: compra, lead, conversa ou contato. Alcance, clique e visita não são conversão.
-Depende de :: Publicar o módulo de mídia.
+Depende de :: Nada. O módulo de mídia já está no ar.
 Pronto quando :: A mesma conta e o mesmo período dão o mesmo número no painel, no check-in e na conversa.
 
 @sec m2 | M2. Meta pela API oficial | - | M2. Meta pela API oficial | {fa} Um coletor diário que grava nas tabelas que já existem.

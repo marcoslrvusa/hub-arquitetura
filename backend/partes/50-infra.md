@@ -40,7 +40,7 @@ Segredos | `HUB_TOKEN_SECRET`, `MCP_VAULT_KEY`, `HUB_REPOS_KEY` | Trocar `MCP_VA
 IA | `LITELLM_VIRTUAL_KEY`, `LITELLM_GATEWAY_URL`, `ASSISTENTE_MODELOS_*`, `WORKFLOW_MODELS`, `VISION_MODEL`, `JEV_*` | Só a chave está definida. A produção tem `LITELLM_BASE_URL`, que a conversa não lê: vale o endereço padrão do código
 Busca na web | `EXA_API_KEY`, `TAVILY_API_KEY`, `BRAVE_API_KEY`, `SERPER_API_KEY` | Nenhuma definida. A busca usa a Exa sem chave, com limite. Se falhar, tenta DuckDuckGo e depois Bing
 Imagem por IA | `ESTUDIO_IMAGE_KEY`, `OPENROUTER_API_KEY` | Não definidas. Por isso não há geração de imagem
-Peças | `OFICINA_URL`, `OFICINA_CHAVE` | Não definidas. A Oficina ainda não subiu
+Peças | `OFICINA_URL`, `OFICINA_CHAVE` | Definidas. Vêm do arquivo de composição da Oficina
 Rotinas | `RUNNER_POS_CHECKIN`, `SWEEP_SEM_CHECKIN_ON`, `ESCALADA_ON`, `DIGEST_ON`, `APROV_EXPIRAR` ligadas por padrão. `AG_AGENDA`, `RUNS_EXPIRAR` desligadas por padrão | Ver [Rotinas](#rotinas)
 Integrações | `N8N_BASE_URL`, `N8N_API_KEY`, `N8N_DISJUNTOR`, `EKYTE_MCP_TOKEN` e um token do Ekyte por pessoa, `AISEARCH_*` | O token por pessoa é o que permite gravar no Ekyte em nome dela
 Google | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Não definidas. O Google Chat dentro do Hub fica desligado
@@ -92,7 +92,7 @@ Para voltar à versão anterior do Hub inteira há um comando de troca no servid
 - Um outro script mais antigo, `deploy-tudo.sh`, publica no contêiner antigo. Não use.
 ### Testes
 @tab Conjunto | Comando | Observação
-Painel | `node --test test/ testes/` | Na sua máquina, sem rede. Em 26/12/2026: 202 de 202
+Painel | `node --test test/ testes/` | Na sua máquina, sem rede. Em 26/12/2026: 211 de 211
 Banco | `cd db && npm ci && npm test` | Postgres simulado. Aplica as 13 migrações, confere visões, carga e roteador
 Login | `node --test infra/auth/testes/` | 14 casos
 Conjunto antigo | `testes/rodar-tests.sh` | **Não use.** Roda dentro da produção, chama modelo pago e aponta para o contêiner antigo

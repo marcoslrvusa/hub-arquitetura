@@ -1,6 +1,6 @@
 @sec skills | Skills no servidor | - | Skills no servidor | Onde ficam, como são lidas, quem usa e como criar uma nova sem reiniciar nada.
 Existem **dois conjuntos de skills** no servidor. São de épocas diferentes e atendem chats diferentes. Quase toda confusão vem de tratar os dois como um só.
-@tab Pergunta | Métodos do front novo {lo} | Skills do chat antigo {ar}
+@tab Pergunta | Métodos do front novo {ar} | Skills do chat antigo {ar}
 Pasta dentro do contêiner | `/app/modules/skills/<id>/SKILL.md` | `/app/hub/skills` (142 itens), `/app/hub/skills-claude` (116), `/app/hub/agents` (37)
 De onde vem | Pasta `modules/` do código, montada só para leitura | Pastas `.agents/skills`, `.claude/skills` e `.opencode/agents` do repositório, montadas só para leitura
 Quem lê | `modules/habilidades.js` | O chat antigo, em `/api/chat`
@@ -108,11 +108,11 @@ Agatha | `agatha` | `agatha` | `entrega-copy` | conversa e fluxo
 Mona | `mona` | `mona` | `entrega-design` | conversa e fluxo
 Rufino Padrinho | `rufino` | `rufino` | `csm-account` | conversa e **n8n**
 Sentinela | `sentinela` | `sentinela` | `sentinela-carteira` | conversa e fluxo com agenda
-Glauber {lo} | `glauber` | `glauber` | não está | conversa
-Ada {lo} | `ada` | `ada` | não está | conversa
-Dale {lo} | `dale` | `dale` | não está | conversa
+Glauber {ar} | `glauber` | `glauber` | não está | conversa
+Ada {ar} | `ada` | `ada` | não está | conversa
+Dale {ar} | `dale` | `dale` | não está | conversa
 ### O que muda quando a pessoa escolhe um agente
-{lo} **Chamou o agente na conversa, a resposta vem na conversa.** Trabalho em segundo plano só acontece quando a pessoa troca o seletor da caixa de texto de "Conversar" para "Pedir um trabalho". São dois caminhos separados no servidor:
+{ar} **Chamou o agente na conversa, a resposta vem na conversa.** Trabalho em segundo plano só acontece quando a pessoa troca o seletor da caixa de texto de "Conversar" para "Pedir um trabalho". São dois caminhos separados no servidor:
 @tab A pessoa escolhe | A tela chama | O que roda
 Conversar | `POST /api/assistente/turno` com `agente` | O motor da conversa, com a persona do especialista
 Pedir um trabalho | `POST /api/wf/jobs` ou, no Rufino, `POST /api/runs/start` | Um fluxo do Hub, ou a rotina do n8n
@@ -162,7 +162,7 @@ Uma pergunta mínima em cada nome usado no código, com a chave do Hub:
 `muse-spark-13-contrib` | 400, modelo inexistente no provedor | o nome de destino mudou ou saiu do catálogo
 `gpt-6.1-terra` | 403 | não está cadastrado para a chave do Hub
 `gpt-5.6-terra` | 429, sem crédito no provedor | cadastrado, falta crédito
-`jev` | 403 | o apelido nunca foi criado. O código novo já não pede esse nome {lo}
+`jev` | 403 | o apelido nunca foi criado. O código novo já não pede esse nome {ar}
 @cuidado **Consequência hoje.** Os fluxos e a leitura de imagem têm `gpt-6.1-terra` em primeiro lugar. Toda chamada perde uma tentativa antes de cair no DeepSeek. A leitura de imagem depende do DeepSeek, e não confirmamos que ele enxerga imagem. {co}
 ### Quem usa qual fila
 @tab Ponto do Hub | Fila padrão | Variável
@@ -170,8 +170,8 @@ Conversa, automático e profundo | `deepseek-v4-1-flash`, `deepseek-v4-flash-073
 Conversa, rápido | `deepseek-v4-flash-0731`, `deepseek-v4-1-flash` | `ASSISTENTE_MODELOS_RAPIDO`
 Fluxos e textos internos | `gpt-6.1-terra`, `deepseek-v4-flash-0731`, `deepseek-v4-1-flash` | `WORKFLOW_MODELS`
 Leitura de imagem | `gpt-6.1-terra`, `deepseek-v4-1-flash` | `VISION_MODEL`
-Estúdio, quem monta as artes {lo} | `deepseek-v4-1-flash`, `deepseek-v4-flash-0731` | `ESTUDIO_AGENTE_MODELO`
-Estúdio, roteador, e outros pedidos curtos em JSON {lo} | `JEV_GATEWAY_MODEL`, `deepseek-v4-flash-0731`, `deepseek-v4-1-flash`, `gpt-6.1-terra` | `JEV_*`
+Estúdio, quem monta as artes {ar} | `deepseek-v4-1-flash`, `deepseek-v4-flash-0731` | `ESTUDIO_AGENTE_MODELO`
+Estúdio, roteador, e outros pedidos curtos em JSON {ar} | `JEV_GATEWAY_MODEL`, `deepseek-v4-flash-0731`, `deepseek-v4-1-flash`, `gpt-6.1-terra` | `JEV_*`
 Chat antigo | `muse-spark-13-contrib`, `deepseek-v4-1-flash`, `deepseek-v4-flash-0731` | `MODEL_EXCLUDE`
 Nenhuma dessas variáveis está definida em produção. Valem os padrões do código.
 @cuidado Nos fluxos existe uma **lista fechada de nomes aceitos** no código. Se você puser em `WORKFLOW_MODELS` um nome fora dela, ele é descartado sem aviso. Para usar apelidos, essa lista precisa aceitar o prefixo `hub-`. É uma linha.
@@ -202,7 +202,7 @@ O pote de assinaturas inteiro se apoia nisso. Ver [o capítulo do pote](#pote).
 
 @sec estudio | Estúdio | - | Estúdio: quem faz cada pedido e o que fica guardado | Uma mesa de criação com conversa. O JEV recebe o pedido e decide quem executa.
 ### Quem faz o quê
-{lo} O JEV é o **roteador**. Ele lê o pedido, a conversa e se há artes na mesa, e escolhe uma de quatro rotas. É uma chamada curta ao modelo rápido. Ajuste simples ("deixe o título mais curto") nem passa por ela. Se o roteador falhar, uma regra por palavra-chave decide.
+{ar} O JEV é o **roteador**. Ele lê o pedido, a conversa e se há artes na mesa, e escolhe uma de quatro rotas. É uma chamada curta ao modelo rápido. Ajuste simples ("deixe o título mais curto") nem passa por ela. Se o roteador falhar, uma regra por palavra-chave decide.
 @tab Rota | Quando | Quem executa | O que sai
 `mesa` | Criar ou mudar arte parada. É o caminho normal | O modelo que raciocina, com os métodos de copy e de direção de arte e a lista de fotos | Artes editáveis na mesa
 `video` | Vídeo ou animação para sair pronto | Glauber, no motor da conversa, com a [Oficina](#oficina) | MP4 com voz, dentro da conversa do Estúdio
@@ -230,7 +230,7 @@ A resposta é uma linha de JSON por evento (`application/x-ndjson`). Tipo descon
 `fim` | `sugestoes`, `modelo`, `ms` | Encerra e mostra os próximos pedidos
 `erro` | `texto` | Mostra a mensagem
 ### Manual de marca em PDF
-{lo} A pessoa solta o PDF na conversa do Estúdio, na mesa ou na janela da marca. A janela abre preenchida, ela confere e salva. Nada é gravado antes disso.
+{ar} A pessoa solta o PDF na conversa do Estúdio, na mesa ou na janela da marca. A janela abre preenchida, ela confere e salva. Nada é gravado antes disso.
 @tab Passo | Onde roda | O que faz
 Abrir e ler | Navegador, `www/app/js/estudio/manual.js` | Texto por página, cores escritas (HEX, RGB e, na falta deles, CMYK) e desenhadas, nome real das fontes, miniaturas. Usa o leitor da Mozilla (pdf.js 6.5.438), servido pelo próprio Hub e baixado só nessa hora. Código dentro do PDF fica desligado
 Organizar | Servidor, `modules/marca-manual.js` | Uma chamada curta ao modelo: ordem das cores, fonte de título e de texto, tom, regras e o que evitar
@@ -270,7 +270,7 @@ Capa | 400 KB
 ### Acesso
 Toda rota confere se a pessoa tem o cliente do desenho. Fora da carteira, 403.
 
-@sec oficina | Oficina | - | Oficina: artes e vídeos | Um serviço à parte que transforma JSON em PNG e MP4. Está pronto e ainda não foi publicado. {lo}
+@sec oficina | Oficina | - | Oficina: artes e vídeos | Um serviço à parte que transforma JSON em PNG e MP4. Está no ar. {ar}
 A IA descreve a peça em JSON. A Oficina desenha com navegador e monta vídeo com FFmpeg. Ela **não tem chave de IA, não acessa o banco e não tem internet**. Por isso é um contêiner separado.
 ### Contrato
 ```
@@ -293,7 +293,7 @@ Por pessoa | 40 artes e 14 vídeos por hora
 Medido em máquina local: 4 artes em cerca de 3 segundos, vídeo com voz entre 48 e 95 segundos. O servidor tem 2 processadores e será mais lento.
 ### Como liga
 O Hub só mostra as ferramentas de peça se `OFICINA_URL` e `OFICINA_CHAVE` existirem. Sem elas, tudo segue funcionando sem criar peças.
-@cuidado Publique a Oficina **depois** do Hub. O script de publicação do Hub sozinho ainda não inclui o arquivo de composição da Oficina, então recriar o Hub apaga essas duas variáveis até o script da Oficina rodar de novo.
+@cuidado O script de publicação do Hub inclui o arquivo de composição da Oficina. Se alguém recriar o Hub à mão sem esse arquivo, as duas variáveis somem e a criação de peças desliga.
 
 @sec n8n | Onde o n8n entra | - | Onde o n8n entra | Agenda e ligação com sistemas de fora. O raciocínio fica no Hub.
 @tab Situação | Quem faz hoje
@@ -316,7 +316,7 @@ Quem sou e carteira | `hub_quem_sou`, `hub_listar_clientes`, `hub_dossie_carteir
 Cliente | `hub_dados_cliente`, `hub_dossie_cliente`, `hub_checkins_cliente`, `hub_ler_planning`
 Atas | `hub_listar_rituais`, `hub_listar_atas`, `hub_ler_ata`, `hub_criar_ata`, `hub_atualizar_ata`
 Notas | `hub_acervo_listar`, `hub_acervo_ler`, `hub_acervo_salvar`
-Métodos e mídia {lo} | `hub_metodos`, `hub_midia_cliente`
+Métodos e mídia {ar} | `hub_metodos`, `hub_midia_cliente`
 Públicas, sem token: `/api/v1/saude`, `/api/v1/guia` e `/api/v1/openapi.json`. O contrato completo está na aba API e MCP da [arquitetura anterior](../#api).
 ### Conectores que a pessoa liga
 O caminho contrário também existe: a pessoa cadastra um MCP dela em Plugins e a conversa passa a usar. O segredo é cifrado antes de gravar, com `MCP_VAULT_KEY`, na tabela `pia_mcp_servers`. **Se essa chave mudar, todos precisam conectar de novo.**

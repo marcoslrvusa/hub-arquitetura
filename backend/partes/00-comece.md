@@ -5,7 +5,6 @@ Leia nesta ordem: [o que falta e o que você decide](#resumo), [as perguntas que
 ### O que cada etiqueta quer dizer
 @tab Etiqueta | Significado
 {ar} | Está em produção e foi conferido no código ou no servidor.
-{lo} | O código existe e funciona em ambiente local. Ainda não foi para o servidor.
 {pa} | Uma parte existe. O texto diz qual.
 {fa} | Não existe. O que está escrito é o pedido, com rota e critério de pronto.
 {co} | Só se confirma no banco, no n8n ou com quem opera. O texto diz como conferir.
@@ -24,10 +23,10 @@ e:pronto >> Banco único | {ar} | Um banco só para o Hub desde 25/12/2026. O ou
 e:pronto >> Conversa com IA | {ar} | Motor próprio dentro do Hub, com ferramentas, aprovação e resposta ao vivo. | [Uma pergunta por dentro](#motor)
 e:pronto >> Fluxos em segundo plano | {ar} | Trabalhos longos com pausa para revisão humana. | [Agentes e fluxos](#fluxos)
 e:pronto >> API e MCP para agentes de fora | {ar} | Token pessoal, com a permissão de quem é dono do token. | [API e MCP](#mcp)
-e:pronto >> 35 métodos (skills) dos agentes | {lo} | Um arquivo por método, usado na conversa, no fluxo e no MCP. | [Skills no servidor](#skills)
-e:pronto >> Agentes que respondem na conversa | {lo} | Cada especialista com jeito próprio de pensar. Trabalho em segundo plano só quando a pessoa escolhe. | [Agentes e fluxos](#fluxos)
-e:pronto >> Estúdio que decide quem faz | {lo} | Arte na mesa, vídeo, peça pronta e texto no mesmo pedido, com fotos reais do cliente. Lê o manual de marca em PDF. | [Estúdio](#estudio)
-e:pronto >> Oficina de artes e vídeos | {lo} | Serviço à parte que transforma JSON em PNG e MP4. | [Oficina](#oficina)
+e:pronto >> 35 métodos (skills) dos agentes | {ar} | Um arquivo por método, usado na conversa, no fluxo e no MCP. | [Skills no servidor](#skills)
+e:pronto >> Agentes que respondem na conversa | {ar} | Cada especialista com jeito próprio de pensar. Trabalho em segundo plano só quando a pessoa escolhe. | [Agentes e fluxos](#fluxos)
+e:pronto >> Estúdio que decide quem faz | {ar} | Arte na mesa, vídeo, peça pronta e texto no mesmo pedido, com fotos reais do cliente. Lê o manual de marca em PDF. | [Estúdio](#estudio)
+e:pronto >> Oficina de artes e vídeos | {ar} | Serviço à parte que transforma JSON em PNG e MP4. | [Oficina](#oficina)
 e:corrigir >> Modelos de IA no gateway | {ar} | De seis nomes usados no código, só dois respondem com a chave do Hub. | [Modelos e gateway](#modelos)
 e:corrigir >> Duas rotinas agendadas no servidor | {ar} | Rodam e falham todos os dias, por endereço e variável antigos. | [Rotinas](#rotinas)
 e:corrigir >> Pequenos desencontros entre tela e servidor | {pa} | Ajustes curtos, com arquivo e campo. | [Correções pequenas](#ajustes)

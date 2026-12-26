@@ -125,7 +125,7 @@ C. A pessoa escolhe ao salvar | Respeita rascunho | Mais uma pergunta na tela
 **Contexto.** O Hub sabe trabalhar dos dois jeitos: a equipe inteira vê todos os clientes, ou cada pessoa vê a própria carteira. A situação atual e a variável estão no anexo.
 @tab Caminho | Ganha | Custa
 A. Aberta | Ninguém fica sem ver um cliente por erro de cadastro | Toda a equipe vê tudo, também pela IA e pelo MCP
-B. Fechada | Cada pessoa vê a própria carteira | Exige atribuição correta. Quem estiver sem cadastro abre o Hub vazio
+B. Fechada | Cada pessoa vê a própria carteira | Exige atribuição correta. Quem estiver sem cadastro precisa ser corrigido antes
 C. Aberta para ver, fechada para gravar | Meio termo | Conferir rota por rota
-**Recomendação: B, com ensaio.** Primeiro, liste para cada pessoa quantos clientes ela veria com a carteira fechada. Corrija quem ficou com zero. Só então ligue.
+**Recomendação: B, com ensaio.** O ensaio já existe: `GET /api/carteira/ensaio`, só para administração, mostra quantos clientes cada pessoa veria com a carteira fechada e não muda nada. Corrija quem aparecer com zero ou com "todos" sem dever. Só então ligue.
 **Se não decidir:** vale o padrão do código. As políticas do banco (D6) não mudam isso.
