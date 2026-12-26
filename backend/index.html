@@ -205,7 +205,7 @@
 <tr><td data-c="Área">Mídia</td><td data-c="">Painel com dado de anúncio que já existe no DADOS. Regra única de conversão (<code>modules/midia.js</code>) em conversa, check-in e entregas</td><td data-c="">Coletor oficial de Meta e Google, WhatsApp como conversão no painel</td></tr>
 <tr><td data-c="Área">Peças</td><td data-c="">Estúdio com exportação. Estúdio que decide quem faz (mesa, vídeo, peça, texto), fotos vindas do site do cliente, Oficina com artes e vídeo com voz</td><td data-c="">Geração de imagem por IA: não há modelo de imagem ligado</td></tr>
 </tbody></table></div>
-<div class="nota cuidado"><p>O servidor está na frente do Git. Os arquivos <code>modules/habilidades.js</code>, <code>perfis.js</code>, <code>midia.js</code>, <code>oficina.js</code>, <code>fotos-cliente.js</code>, <code>pagina.js</code>, <code>qualidade.js</code>, a pasta <code>modules/skills</code> e a pasta da Oficina estão em produção, mas ainda não foram enviados ao repositório. Enquanto isso, a cópia certa é a do servidor.</p></div>
+<div class="nota"><p>O código que está no ar também está no Git, no repositório da empresa, desde 26/12/2026. Ficam só no servidor os arquivos do Docker Compose, a configuração do gateway e os segredos. Comece pelo README do repositório.</p></div>
 </section>
 <section id="motor" data-nome="Uma pergunta por dentro" data-grupo="Motor de IA"><h2>Uma pergunta, do clique à resposta</h2><p class="sub">O caminho completo de um <code>POST /api/assistente/turno</code>, na ordem em que acontece.</p>
 <p>O motor é nosso. Fica em dois arquivos: <code>assistente.js</code> (o laço) e <code>assistente-ferramentas.js</code> (o que o modelo pode fazer). Não usa biblioteca de agente. Ele fala com o LiteLLM no formato da OpenAI (<code>/chat/completions</code>) e executa as ferramentas dentro do próprio Hub.</p>
@@ -339,7 +339,7 @@ POST /api/assistente/parar     { "turno": "..." }</code></pre>
 <tr><td data-c="Pergunta">Cache</td><td data-c="Métodos do front novo">15 segundos</td><td data-c="Skills do chat antigo">Pela data do arquivo</td></tr>
 </tbody></table></div>
 <p>O front novo <strong>não usa</strong> o segundo conjunto. Ele aparece apenas como lista na tela Plugins, por <code>/api/skills</code> e <code>/api/agentes</code>.</p>
-<div class="nota"><p>No servidor, em 26/12/2026, a pasta <code>/app/modules/skills</code> ainda não existe. Os 35 métodos chegam na próxima publicação completa. Até lá a conversa funciona sem método.</p></div>
+<div class="nota"><p>Os 35 métodos estão no ar desde 26/12/2026, em <code>/app/modules/skills</code>.</p></div>
 <h3>O formato de um método</h3>
 <p>Um arquivo de texto com um cabeçalho e cinco partes. Este é um dos reais, resumido:</p>
 <pre><code>---
@@ -1245,9 +1245,9 @@ mensagem: id, conversa_id, papel, agente, metodo, conteudo jsonb, modelo, tokens
 <div class="tab"><table><thead><tr><th>Caminho</th><th>Ganha</th><th>Custa</th></tr></thead><tbody>
 <tr><td data-c="Caminho">A. Manter o script e melhorar</td><td data-c="Ganha">Rápido: rodar testes antes, etiqueta com data, volta automática se a saúde falhar</td><td data-c="Custa">Continua dependendo de uma máquina</td></tr>
 <tr><td data-c="Caminho">B. Integração contínua: teste, imagem em registro, publicação com aprovação</td><td data-c="Ganha">Qualquer pessoa autorizada publica. Volta para qualquer versão</td><td data-c="Custa">Montagem inicial e segredos guardados no serviço</td></tr>
-<tr><td data-c="Caminho">C. Painel de contêineres que já está no servidor</td><td data-c="Ganha">Já instalado</td><td data-c="Custa">Precisa do código completo no Git</td></tr>
+<tr><td data-c="Caminho">C. Painel de contêineres que já está no servidor</td><td data-c="Ganha">Já instalado</td><td data-c="Custa">Precisa dos arquivos do Docker Compose no Git, sem segredos</td></tr>
 </tbody></table></div>
-<p><strong>Recomendação: A agora, B em seguida.</strong> Antes de tudo, o código inteiro no Git: hoje uma parte não está.</p>
+<p><strong>Recomendação: A agora, B em seguida.</strong> O código já está inteiro no Git desde 26/12/2026. Falta levar para lá os arquivos do Docker Compose, sem os segredos.</p>
 <p>Segredos: um cofre único, um por uso, com data de troca. Nada em arquivo de composição.</p>
 <p>Um ambiente de teste com banco separado evita que o primeiro teste de cada mudança seja na produção.</p>
 <p><strong>Se não decidir:</strong> cada publicação continua sendo manual e com um nível de volta.</p>
@@ -1474,7 +1474,7 @@ create index on ops.ia_uso (pessoa_id, criado_em desc);</code></pre>
 <div class="tab"><table><thead><tr><th>Etapa</th><th>Entrega</th><th>Depende de</th><th>Por que agora</th></tr></thead><tbody>
 <tr><td data-c="Etapa">1</td><td data-c="Entrega">Cópia de segurança do banco e dos volumes (<a href="#d7">D7</a>)</td><td data-c="Depende de">nada</td><td data-c="Por que agora">É o único risco sem volta</td></tr>
 <tr><td data-c="Etapa">1</td><td data-c="Entrega">Arrumar os modelos do gateway e fixar a versão (<a href="#pote">Pote</a>, passos 1 e 2)</td><td data-c="Depende de">nada</td><td data-c="Por que agora">Hoje a IA depende de um provedor só</td></tr>
-<tr><td data-c="Etapa">1</td><td data-c="Entrega">Código inteiro no Git (<a href="#d9">D9</a>)</td><td data-c="Depende de">nada</td><td data-c="Por que agora">Sem isso ninguém reproduz o sistema</td></tr>
+<tr><td data-c="Etapa">1</td><td data-c="Entrega">Arquivos do Docker Compose no Git, sem segredos (<a href="#d9">D9</a>). O código já está lá</td><td data-c="Depende de">nada</td><td data-c="Por que agora">Sem isso ninguém reproduz o sistema</td></tr>
 <tr><td data-c="Etapa">1</td><td data-c="Entrega">Corrigir ou desligar as duas rotinas do servidor (<a href="#rotinas">Rotinas</a>)</td><td data-c="Depende de">nada</td><td data-c="Por que agora">Falham todos os dias</td></tr>
 <tr><td data-c="Etapa">2</td><td data-c="Entrega">Chaves separadas, teto e identificação da pessoa (<a href="#pote">Pote</a>, passos 3 a 5)</td><td data-c="Depende de">etapa 1</td><td data-c="Por que agora">Dá medição e controle</td></tr>
 <tr><td data-c="Etapa">2</td><td data-c="Entrega"><a href="#b1">B1</a></td><td data-c="Depende de">nada</td><td data-c="Por que agora">Destrava as telas</td></tr>

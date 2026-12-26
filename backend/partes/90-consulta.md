@@ -2,7 +2,7 @@
 @tab Etapa | Entrega | Depende de | Por que agora
 1 | Cópia de segurança do banco e dos volumes ([D7](#d7)) | nada | É o único risco sem volta
 1 | Arrumar os modelos do gateway e fixar a versão ([Pote](#pote), passos 1 e 2) | nada | Hoje a IA depende de um provedor só
-1 | Código inteiro no Git ([D9](#d9)) | nada | Sem isso ninguém reproduz o sistema
+1 | Arquivos do Docker Compose no Git, sem segredos ([D9](#d9)). O código já está lá | nada | Sem isso ninguém reproduz o sistema
 1 | Corrigir ou desligar as duas rotinas do servidor ([Rotinas](#rotinas)) | nada | Falham todos os dias
 2 | Chaves separadas, teto e identificação da pessoa ([Pote](#pote), passos 3 a 5) | etapa 1 | Dá medição e controle
 2 | [B1](#b1) | nada | Destrava as telas

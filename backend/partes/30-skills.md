@@ -9,7 +9,7 @@ Como chega ao modelo | Uma linha por método no índice. O texto inteiro só qua
 Executa algo? | Sim, porque o modelo usa as ferramentas do Hub | Não. É só texto
 Cache | 15 segundos | Pela data do arquivo
 O front novo **não usa** o segundo conjunto. Ele aparece apenas como lista na tela Plugins, por `/api/skills` e `/api/agentes`.
-@nota No servidor, em 26/12/2026, a pasta `/app/modules/skills` ainda não existe. Os 35 métodos chegam na próxima publicação completa. Até lá a conversa funciona sem método.
+@nota Os 35 métodos estão no ar desde 26/12/2026, em `/app/modules/skills`.
 ### O formato de um método
 Um arquivo de texto com um cabeçalho e cinco partes. Este é um dos reais, resumido:
 ```

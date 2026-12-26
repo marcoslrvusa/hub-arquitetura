@@ -85,8 +85,8 @@ C. `pg_cron` chama o Hub | O disparo sobrevive ao Hub | Rede entre banco e servi
 @tab Caminho | Ganha | Custa
 A. Manter o script e melhorar | Rápido: rodar testes antes, etiqueta com data, volta automática se a saúde falhar | Continua dependendo de uma máquina
 B. Integração contínua: teste, imagem em registro, publicação com aprovação | Qualquer pessoa autorizada publica. Volta para qualquer versão | Montagem inicial e segredos guardados no serviço
-C. Painel de contêineres que já está no servidor | Já instalado | Precisa do código completo no Git
-**Recomendação: A agora, B em seguida.** Antes de tudo, o código inteiro no Git: hoje uma parte não está.
+C. Painel de contêineres que já está no servidor | Já instalado | Precisa dos arquivos do Docker Compose no Git, sem segredos
+**Recomendação: A agora, B em seguida.** O código já está inteiro no Git desde 26/12/2026. Falta levar para lá os arquivos do Docker Compose, sem os segredos.
 Segredos: um cofre único, um por uso, com data de troca. Nada em arquivo de composição.
 Um ambiente de teste com banco separado evita que o primeiro teste de cada mudança seja na produção.
 **Se não decidir:** cada publicação continua sendo manual e com um nível de volta.
