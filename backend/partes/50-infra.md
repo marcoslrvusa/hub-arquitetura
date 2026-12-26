@@ -92,7 +92,7 @@ Para voltar à versão anterior do Hub inteira há um comando de troca no servid
 - Um outro script mais antigo, `deploy-tudo.sh`, publica no contêiner antigo. Não use.
 ### Testes
 @tab Conjunto | Comando | Observação
-Painel | `node --test test/ testes/` | Na sua máquina, sem rede. Em 26/12/2026: 194 de 194
+Painel | `node --test test/ testes/` | Na sua máquina, sem rede. Em 26/12/2026: 202 de 202
 Banco | `cd db && npm ci && npm test` | Postgres simulado. Aplica as 13 migrações, confere visões, carga e roteador
 Login | `node --test infra/auth/testes/` | 14 casos
 Conjunto antigo | `testes/rodar-tests.sh` | **Não use.** Roda dentro da produção, chama modelo pago e aponta para o contêiner antigo

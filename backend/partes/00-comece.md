@@ -26,7 +26,7 @@ e:pronto >> Fluxos em segundo plano | {ar} | Trabalhos longos com pausa para rev
 e:pronto >> API e MCP para agentes de fora | {ar} | Token pessoal, com a permissão de quem é dono do token. | [API e MCP](#mcp)
 e:pronto >> 35 métodos (skills) dos agentes | {lo} | Um arquivo por método, usado na conversa, no fluxo e no MCP. | [Skills no servidor](#skills)
 e:pronto >> Agentes que respondem na conversa | {lo} | Cada especialista com jeito próprio de pensar. Trabalho em segundo plano só quando a pessoa escolhe. | [Agentes e fluxos](#fluxos)
-e:pronto >> Estúdio que decide quem faz | {lo} | Arte na mesa, vídeo, peça pronta e texto no mesmo pedido, com fotos reais do cliente. | [Estúdio](#estudio)
+e:pronto >> Estúdio que decide quem faz | {lo} | Arte na mesa, vídeo, peça pronta e texto no mesmo pedido, com fotos reais do cliente. Lê o manual de marca em PDF. | [Estúdio](#estudio)
 e:pronto >> Oficina de artes e vídeos | {lo} | Serviço à parte que transforma JSON em PNG e MP4. | [Oficina](#oficina)
 e:corrigir >> Modelos de IA no gateway | {ar} | De seis nomes usados no código, só dois respondem com a chave do Hub. | [Modelos e gateway](#modelos)
 e:corrigir >> Duas rotinas agendadas no servidor | {ar} | Rodam e falham todos os dias, por endereço e variável antigos. | [Rotinas](#rotinas)

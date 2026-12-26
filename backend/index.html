@@ -39,7 +39,7 @@
 <tr data-e="pronto"><td data-c="Assunto">API e MCP para agentes de fora</td><td data-c="Estado"><span class="e ar">No ar</span></td><td data-c="O que é">Token pessoal, com a permissão de quem é dono do token.</td><td data-c="Onde ler"><a href="#mcp">API e MCP</a></td></tr>
 <tr data-e="pronto"><td data-c="Assunto">35 métodos (skills) dos agentes</td><td data-c="Estado"><span class="e lo">Pronto, não publicado</span></td><td data-c="O que é">Um arquivo por método, usado na conversa, no fluxo e no MCP.</td><td data-c="Onde ler"><a href="#skills">Skills no servidor</a></td></tr>
 <tr data-e="pronto"><td data-c="Assunto">Agentes que respondem na conversa</td><td data-c="Estado"><span class="e lo">Pronto, não publicado</span></td><td data-c="O que é">Cada especialista com jeito próprio de pensar. Trabalho em segundo plano só quando a pessoa escolhe.</td><td data-c="Onde ler"><a href="#fluxos">Agentes e fluxos</a></td></tr>
-<tr data-e="pronto"><td data-c="Assunto">Estúdio que decide quem faz</td><td data-c="Estado"><span class="e lo">Pronto, não publicado</span></td><td data-c="O que é">Arte na mesa, vídeo, peça pronta e texto no mesmo pedido, com fotos reais do cliente.</td><td data-c="Onde ler"><a href="#estudio">Estúdio</a></td></tr>
+<tr data-e="pronto"><td data-c="Assunto">Estúdio que decide quem faz</td><td data-c="Estado"><span class="e lo">Pronto, não publicado</span></td><td data-c="O que é">Arte na mesa, vídeo, peça pronta e texto no mesmo pedido, com fotos reais do cliente. Lê o manual de marca em PDF.</td><td data-c="Onde ler"><a href="#estudio">Estúdio</a></td></tr>
 <tr data-e="pronto"><td data-c="Assunto">Oficina de artes e vídeos</td><td data-c="Estado"><span class="e lo">Pronto, não publicado</span></td><td data-c="O que é">Serviço à parte que transforma JSON em PNG e MP4.</td><td data-c="Onde ler"><a href="#oficina">Oficina</a></td></tr>
 <tr data-e="corrigir"><td data-c="Assunto">Modelos de IA no gateway</td><td data-c="Estado"><span class="e ar">No ar</span></td><td data-c="O que é">De seis nomes usados no código, só dois respondem com a chave do Hub.</td><td data-c="Onde ler"><a href="#modelos">Modelos e gateway</a></td></tr>
 <tr data-e="corrigir"><td data-c="Assunto">Duas rotinas agendadas no servidor</td><td data-c="Estado"><span class="e ar">No ar</span></td><td data-c="O que é">Rodam e falham todos os dias, por endereço e variável antigos.</td><td data-c="Onde ler"><a href="#rotinas">Rotinas</a></td></tr>
@@ -571,6 +571,22 @@ body.metadata = { session_id: conversa,         // mantém a mesma conta na mesm
 <tr><td data-c="Campo tipo"><code>fim</code></td><td data-c="Outros campos"><code>sugestoes</code>, <code>modelo</code>, <code>ms</code></td><td data-c="O que a tela faz">Encerra e mostra os próximos pedidos</td></tr>
 <tr><td data-c="Campo tipo"><code>erro</code></td><td data-c="Outros campos"><code>texto</code></td><td data-c="O que a tela faz">Mostra a mensagem</td></tr>
 </tbody></table></div>
+<h3>Manual de marca em PDF</h3>
+<p><span class="e lo">Pronto, não publicado</span> A pessoa solta o PDF na conversa do Estúdio, na mesa ou na janela da marca. A janela abre preenchida, ela confere e salva. Nada é gravado antes disso.</p>
+<div class="tab"><table><thead><tr><th>Passo</th><th>Onde roda</th><th>O que faz</th></tr></thead><tbody>
+<tr><td data-c="Passo">Abrir e ler</td><td data-c="Onde roda">Navegador, <code>www/app/js/estudio/manual.js</code></td><td data-c="O que faz">Texto por página, cores escritas (HEX, RGB e, na falta deles, CMYK) e desenhadas, nome real das fontes, miniaturas. Usa o leitor da Mozilla (pdf.js 6.5.438), servido pelo próprio Hub e baixado só nessa hora. Código dentro do PDF fica desligado</td></tr>
+<tr><td data-c="Passo">Organizar</td><td data-c="Onde roda">Servidor, <code>modules/marca-manual.js</code></td><td data-c="O que faz">Uma chamada curta ao modelo: ordem das cores, fonte de título e de texto, tom, regras e o que evitar</td></tr>
+<tr><td data-c="Passo">Conferir</td><td data-c="Onde roda">Servidor</td><td data-c="O que faz">Cor que não saiu do PDF é descartada. Regra só passa se a página citada fala daquilo. Se o modelo não responder, cores e fontes seguem valendo</td></tr>
+<tr><td data-c="Passo">Logo</td><td data-c="Onde roda">Navegador</td><td data-c="O que faz">A pessoa escolhe a página, o recorte vem sugerido e o fundo é retirado</td></tr>
+<tr><td data-c="Passo">Guardar</td><td data-c="Onde roda">Servidor</td><td data-c="O que faz">O PDF original fica em <code>ESTUDIO_DIR/manuais/&lt;cliente&gt;.pdf</code>, gravado direto no disco, até 60 MB</td></tr>
+</tbody></table></div>
+<pre><code>POST /api/estudio/manual/ler               { "cliente", "nome", "paginas", "texto": [ { "p", "t" } ],
+                                             "cores": [ { "hex", "escrita", "peso", "p" } ], "fontes": [ { "nome", "uso", "parte" } ] }
+  -&gt; { "ok", "lido": { "cores", "fonte_titulo", "fonte_texto", "tom", "regras", "evitar", "logo_paginas", "ia" } }
+POST /api/estudio/manual?cliente=ID&amp;nome=…&amp;paginas=N   corpo: o PDF. 415 se não for PDF, 413 se passar de 60 MB
+GET  /api/estudio/manual?cliente=ID        baixa o PDF guardado. 404 se não há</code></pre>
+<p>A marca (<code>POST /api/estudio/marca</code>) ganhou <code>regras</code> e <code>evitar</code>, listas de frases. Quem não manda esses campos não apaga os que já existem. As regras entram no pedido ao modelo da mesa e na lista de material dos agentes.</p>
+<p>Os limites do gateway já comportam o arquivo (100 MB). Se a pasta do Estúdio for para outro armazenamento, os manuais vão junto. São documentos de cliente: mesma regra de acesso das artes.</p>
 <h3>Rotas de desenho</h3>
 <pre><code>GET    /api/estudio/desenhos?cliente=NOME
 POST   /api/estudio/desenhos              { "cliente": "...", "nome": "...", "doc": {...} }
@@ -930,7 +946,7 @@ docker compose ... up -d --no-build --no-deps hubia</code></pre>
 </ul>
 <h3>Testes</h3>
 <div class="tab"><table><thead><tr><th>Conjunto</th><th>Comando</th><th>Observação</th></tr></thead><tbody>
-<tr><td data-c="Conjunto">Painel</td><td data-c="Comando"><code>node --test test/ testes/</code></td><td data-c="Observação">Na sua máquina, sem rede. Em 26/12/2026: 194 de 194</td></tr>
+<tr><td data-c="Conjunto">Painel</td><td data-c="Comando"><code>node --test test/ testes/</code></td><td data-c="Observação">Na sua máquina, sem rede. Em 26/12/2026: 202 de 202</td></tr>
 <tr><td data-c="Conjunto">Banco</td><td data-c="Comando"><code>cd db &amp;&amp; npm ci &amp;&amp; npm test</code></td><td data-c="Observação">Postgres simulado. Aplica as 13 migrações, confere visões, carga e roteador</td></tr>
 <tr><td data-c="Conjunto">Login</td><td data-c="Comando"><code>node --test infra/auth/testes/</code></td><td data-c="Observação">14 casos</td></tr>
 <tr><td data-c="Conjunto">Conjunto antigo</td><td data-c="Comando"><code>testes/rodar-tests.sh</code></td><td data-c="Observação"><strong>Não use.</strong> Roda dentro da produção, chama modelo pago e aponta para o contêiner antigo</td></tr>

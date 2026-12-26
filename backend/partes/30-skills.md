@@ -229,6 +229,23 @@ A resposta é uma linha de JSON por evento (`application/x-ndjson`). Tipo descon
 `vivo` | nenhum | Sinal a cada 15 segundos, para a conexão não cair
 `fim` | `sugestoes`, `modelo`, `ms` | Encerra e mostra os próximos pedidos
 `erro` | `texto` | Mostra a mensagem
+### Manual de marca em PDF
+{lo} A pessoa solta o PDF na conversa do Estúdio, na mesa ou na janela da marca. A janela abre preenchida, ela confere e salva. Nada é gravado antes disso.
+@tab Passo | Onde roda | O que faz
+Abrir e ler | Navegador, `www/app/js/estudio/manual.js` | Texto por página, cores escritas (HEX, RGB e, na falta deles, CMYK) e desenhadas, nome real das fontes, miniaturas. Usa o leitor da Mozilla (pdf.js 6.5.438), servido pelo próprio Hub e baixado só nessa hora. Código dentro do PDF fica desligado
+Organizar | Servidor, `modules/marca-manual.js` | Uma chamada curta ao modelo: ordem das cores, fonte de título e de texto, tom, regras e o que evitar
+Conferir | Servidor | Cor que não saiu do PDF é descartada. Regra só passa se a página citada fala daquilo. Se o modelo não responder, cores e fontes seguem valendo
+Logo | Navegador | A pessoa escolhe a página, o recorte vem sugerido e o fundo é retirado
+Guardar | Servidor | O PDF original fica em `ESTUDIO_DIR/manuais/<cliente>.pdf`, gravado direto no disco, até 60 MB
+```
+POST /api/estudio/manual/ler               { "cliente", "nome", "paginas", "texto": [ { "p", "t" } ],
+                                             "cores": [ { "hex", "escrita", "peso", "p" } ], "fontes": [ { "nome", "uso", "parte" } ] }
+  -> { "ok", "lido": { "cores", "fonte_titulo", "fonte_texto", "tom", "regras", "evitar", "logo_paginas", "ia" } }
+POST /api/estudio/manual?cliente=ID&nome=…&paginas=N   corpo: o PDF. 415 se não for PDF, 413 se passar de 60 MB
+GET  /api/estudio/manual?cliente=ID        baixa o PDF guardado. 404 se não há
+```
+A marca (`POST /api/estudio/marca`) ganhou `regras` e `evitar`, listas de frases. Quem não manda esses campos não apaga os que já existem. As regras entram no pedido ao modelo da mesa e na lista de material dos agentes.
+Os limites do gateway já comportam o arquivo (100 MB). Se a pasta do Estúdio for para outro armazenamento, os manuais vão junto. São documentos de cliente: mesma regra de acesso das artes.
 ### Rotas de desenho
 ```
 GET    /api/estudio/desenhos?cliente=NOME
